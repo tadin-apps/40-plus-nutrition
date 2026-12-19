@@ -717,7 +717,7 @@ nav.tabs, section.view { display:none !important; }
 @media(prefers-reduced-motion:reduce){.profile-unified-circle::before{transition:none!important}}
 </style>
 <style id="natfc-sequential-circle-reveal">
-/* Profile circles appear one after another, in form order. */
+/* The 11 profile stars pop in one at a time, not all at once. */
 @keyframes natfcCircleArrival {
   0% { opacity:0; transform:translateY(20px) scale(.78); filter:blur(3px); }
   65% { opacity:1; transform:translateY(-3px) scale(1.035); filter:blur(0); }
@@ -732,7 +732,7 @@ nav.tabs, section.view { display:none !important; }
  .profile-unified-circle.natfc-reveal-start .profile-grid > .field,
  .profile-unified-circle.natfc-reveal-start .profile-second-row > .field,
  .profile-unified-circle.natfc-reveal-start .profile-second-row > .bmi-result {
-   animation:natfcCircleArrival .65s cubic-bezier(.2,.8,.2,1) both !important;
+   animation:natfcCircleArrival .82s cubic-bezier(.18,.8,.22,1.12) both !important;
    animation-delay:var(--circle-order-delay,0ms) !important;
  }
  .profile-unified-circle.natfc-reveal-start .field:focus-within {
@@ -1272,7 +1272,7 @@ resetForm();renderHistory();
   if(!globe || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var circles=globe.querySelectorAll('.profile-grid > .field, .profile-second-row > .field, .profile-second-row > .bmi-result');
   circles.forEach(function(el,index){
-    el.style.setProperty('--circle-order-delay',String(Math.min(index*115,1400))+'ms');
+    el.style.setProperty('--circle-order-delay',String(index*560)+'ms');
   });
   globe.classList.add('natfc-reveal-ready');
   function start(){globe.classList.add('natfc-reveal-start');}
