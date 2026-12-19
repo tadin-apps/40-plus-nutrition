@@ -1163,7 +1163,7 @@ resetForm();renderHistory();
   background-size:cover !important;
   background-repeat:no-repeat !important;
   background-position:center center !important;
-  animation:natfcEarthTurn 100s linear infinite !important;
+  animation:natfcEarthTurn 240s linear infinite !important;
   animation-play-state:running !important;
   transform-origin:center center;
   will-change:transform;
@@ -1193,7 +1193,7 @@ resetForm();renderHistory();
   content:'✦';position:absolute;top:7%;right:18%;z-index:0;pointer-events:none;
   font-size:clamp(18px,2.5vw,28px);line-height:1;color:#fff;
   text-shadow:0 0 4px #fff,0 0 15px rgba(255,255,255,.98),0 0 26px rgba(112,214,255,.95);
-  animation:natfcStarTwinkle 1.85s ease-in-out infinite alternate;
+  animation:natfcStarTwinkle 3.8s ease-in-out infinite alternate;
   animation-delay:var(--circle-order-delay,0ms);
 }
 .profile-unified-circle .profile-grid>.field::after,
@@ -1202,7 +1202,7 @@ resetForm();renderHistory();
   content:'✧';position:absolute;left:13%;bottom:13%;z-index:0;pointer-events:none;
   font-size:23px;line-height:1;color:rgba(255,255,255,.96);
   text-shadow:0 0 9px white,0 0 15px rgba(167,240,255,.85);
-  animation:natfcStarTwinkle 2.55s ease-in-out infinite alternate-reverse;
+  animation:natfcStarTwinkle 4.7s ease-in-out infinite alternate-reverse;
   animation-delay:var(--circle-order-delay,0ms);
 }
 .profile-unified-circle .field>label,
@@ -1211,9 +1211,9 @@ resetForm();renderHistory();
 .profile-unified-circle .field>select,
 .profile-unified-circle .bmi-result>*{position:relative;z-index:1}
 @keyframes natfcStarTwinkle{
-  0%{opacity:.18;transform:scale(.62) rotate(-16deg);filter:brightness(.8)}
-  45%{opacity:1;transform:scale(1.28) rotate(7deg);filter:brightness(1.7)}
-  100%{opacity:.30;transform:scale(.8) rotate(16deg);filter:brightness(1)}
+  0%{opacity:.34;transform:scale(.83) rotate(-6deg);filter:brightness(.9)}
+  50%{opacity:.93;transform:scale(1.14) rotate(3deg);filter:brightness(1.35)}
+  100%{opacity:.5;transform:scale(.94) rotate(6deg);filter:brightness(1.05)}
 }
 @media(max-width:650px){
   .profile-unified-circle::before{background-size:cover !important}
@@ -1327,14 +1327,14 @@ resetForm();renderHistory();
     element.addEventListener('change',function () {
       if (current === index && hasValidValue(index)) {
         clearTimeout(timer);
-        timer = setTimeout(function(){revealNext(false);}, id === 'playerGender' ? 160 : 360);
+        timer = setTimeout(function(){revealNext(false);}, 6600);
       }
     });
     // Respond to number entry when users press Tab or Enter, but avoid advancing mid-typing.
     element.addEventListener('blur',function () {
       if (current === index && hasValidValue(index)) {
         clearTimeout(timer);
-        timer = setTimeout(function(){revealNext(false);},360);
+        timer = setTimeout(function(){revealNext(false);},6600);
       }
     });
   });
@@ -1413,7 +1413,7 @@ resetForm();renderHistory();
     {transform:move(x1+(x2-x1)*.64,y1+(y2-y1)*.64-peak*.72,255,1.08),opacity:1,offset:.65},
     {transform:move(x2,y2,375,.92),opacity:1,offset:.92},
     {transform:move(x2,y2,390,1),opacity:0,offset:1}
-   ],{duration:3600,easing:'cubic-bezier(.35,.05,.42,1)',fill:'forwards'});
+   ],{duration:6500,easing:'cubic-bezier(.38,.08,.44,.94)',fill:'forwards'});
    const anim=running;
    anim.onfinish=function(){
       if(running!==anim)return;
@@ -1422,7 +1422,7 @@ resetForm();renderHistory();
       setTimeout(()=>{if(highlighted===target){target.classList.remove('natfc-ball-target');highlighted=null;}},850);
       running=null;
       // Move keyboard focus to the next entry without automatically submitting the form.
-      next.focus({preventScroll:true});
+      if (next.closest('.field').classList.contains('star-unlocked')) next.focus({preventScroll:true});
       if(!window.matchMedia('(max-width: 820px)').matches){
         target.scrollIntoView({behavior:'smooth',block:'nearest',inline:'nearest'});
       }
@@ -1474,12 +1474,12 @@ resetForm();renderHistory();
 }
 .profile-unified-circle.natfc-stepwise .star-unlocked{
   visibility:visible!important;opacity:1!important;
-  animation:natfcAnswerStar .85s cubic-bezier(.16,1,.25,1) both!important;
+  animation:natfcAnswerStar 2.4s cubic-bezier(.21,.67,.25,1) both!important;
   animation-delay:0s!important;
 }
 @keyframes natfcAnswerStar{
-  0%{opacity:0;transform:scale(.48) rotate(-22deg);filter:brightness(2) blur(3px)}
-  65%{opacity:1;transform:scale(1.075) rotate(5deg);filter:brightness(1.25)}
+  0%{opacity:0;transform:scale(.66) rotate(-9deg);filter:brightness(1.65) blur(2px)}
+  55%{opacity:1;transform:scale(1.035) rotate(2deg);filter:brightness(1.22)}
   100%{opacity:1;transform:scale(1) rotate(0);filter:brightness(1)}
 }
 /* Metallic five-point silhouette, with luminous center and irregular star highlights. */
@@ -1487,9 +1487,15 @@ resetForm();renderHistory();
 .profile-unified-circle .profile-second-row>.field,
 .profile-unified-circle .profile-second-row>.bmi-result{
  clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,80% 94%,50% 72%,20% 94%,32% 57%,2% 35%,39% 35%)!important;
- background-image:radial-gradient(circle at 35% 22%,rgba(255,255,255,.91),rgba(255,255,255,.24) 25%,transparent 48%),
- linear-gradient(137deg,rgba(254,247,187,.94),rgba(250,185,67,.87) 36%,rgba(229,128,39,.94) 65%,rgba(255,219,112,.93))!important;
- text-shadow:0 1px 2px rgba(255,255,255,.3);
+ /* Layered specular highlights, warm-gold facets and shadow give the star depth. */
+ background-color:#efb94c!important;
+ background-image:
+  radial-gradient(ellipse at 35% 21%,rgba(255,255,255,.95) 0%,rgba(255,249,197,.55) 14%,transparent 37%),
+  radial-gradient(ellipse at 75% 78%,rgba(106,56,11,.53),transparent 50%),
+  conic-gradient(from 210deg at 50% 52%,#c87726 0deg,#ffeeb4 42deg,#f4c553 83deg,#b8661d 130deg,#ffec9d 171deg,#dfa43d 222deg,#fff7c8 265deg,#bc6c25 320deg,#c87726 360deg)!important;
+ box-shadow:inset 2px 3px 10px rgba(255,255,255,.82),inset -5px -9px 16px rgba(98,51,8,.45)!important;
+ text-shadow:0 1px 1px rgba(255,255,255,.65);
+ filter:drop-shadow(0 7px 8px rgba(2,23,36,.48)) drop-shadow(0 0 10px rgba(255,233,155,.52));
 }
 .natfc-star-controls{display:flex;align-items:center;justify-content:center;gap:13px;flex-wrap:wrap;text-align:center;margin:12px 0;font-size:12px;color:#3c655b}
 .natfc-star-next{min-height:42px;padding:9px 17px;border:1px solid #92c8a7;border-radius:999px;color:#155b43;background:#eef9f1;font-weight:750;cursor:pointer}
