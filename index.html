@@ -1404,18 +1404,22 @@ $('playerHeight').placeholder=priorHeightUnit==='ft'?'e.g., 5.8':'e.g., 68';upda
 // Keep the entire Health Snapshot and trends hidden until Submit is clicked, even when older saved history exists.
 $('profileInsights').hidden=true;
 $('savePlayerProfile').addEventListener('click',()=>{
- const age=num('playerAge'),spo=num('playerSpO2'),sys=num('playerSys'),dia=num('playerDia'),a1c=num('playerA1c'),hemoglobin=num('playerHemoglobin'),cholesterol=num('playerCholesterol'),gender=$('playerGender').value,w=num('playerWeight'),h=num('playerHeight');
+ const age=num('playerAge'),spo=num('playerSpO2');let sys=num('playerSys'),dia=num('playerDia');const a1c=num('playerA1c'),hemoglobin=num('playerHemoglobin'),cholesterol=num('playerCholesterol'),gender=$('playerGender').value,w=num('playerWeight'),h=num('playerHeight');
  if(age!==null&&(!Number.isInteger(age)||age<18||age>120)){alert('Please enter an age between 18 and 120.');return}
  if((w!==null&&(!Number.isFinite(w)||w<=0))||(h!==null&&(!Number.isFinite(h)||h<=0))){alert('Please enter valid height and weight measurements.');return}
  if(spo!==null&&(!Number.isInteger(spo)||spo<50||spo>100)){alert('Please enter blood oxygen between 50 and 100%, or leave blank.');return}
- if((sys===null)!==(dia===null)){alert('Enter both blood pressure numbers or leave both blank.');return}
- if(sys!==null&&(!Number.isInteger(sys)||sys<50||sys>260||!Number.isInteger(dia)||dia<30||dia>160||sys<=dia)){alert('Please check systolic and diastolic blood pressure values.');return}
+ // Blood pressure is optional. A skipped, incomplete or implausible BP pair
+ // should not prevent Submit from opening the Result dashboard.
+ // Never save an invalid pair as an actual health measurement.
+ const bpOmitted=(sys===null)!==(dia===null)||
+   (sys!==null&&(!Number.isInteger(sys)||sys<50||sys>260||!Number.isInteger(dia)||dia<30||dia>160||sys<=dia));
+ if(bpOmitted){sys=null;dia=null;}
  if(a1c!==null&&(!Number.isFinite(a1c)||a1c<3||a1c>20)){alert('Please enter HbA1c between 3% and 20%, or leave blank.');return}
  if(hemoglobin!==null&&(!Number.isFinite(hemoglobin)||hemoglobin<3||hemoglobin>25)){alert('Please enter hemoglobin between 3 and 25 g/dL, or leave blank.');return}
  if(cholesterol!==null&&(!Number.isInteger(cholesterol)||cholesterol<50||cholesterol>600)){alert('Please enter total cholesterol between 50 and 600 mg/dL, or leave blank.');return}
  const data={};ids.forEach(id=>data[id]=$(id).value);
  const entry={at:new Date().toISOString(),spo2:spo,sys,dia,a1c,hemoglobin,cholesterol,gender,bmi:getBmi(),weight:w,height:h,weightUnit:$('playerWeightUnit').value,heightUnit:$('playerHeightUnit').value};
- try{localStorage.setItem(storeKey,JSON.stringify(data));const history=loadHistory();history.push(entry);const limited=history.slice(-60);localStorage.setItem(historyKey,JSON.stringify(limited));showInsights(limited);document.body.classList.add('natfc-dashboard-mode');$('natfcDashboardReturn').hidden=false;$('profileInsights').scrollIntoView({behavior:'smooth',block:'start'});}catch{alert('The browser could not save your profile. Check storage settings.');}
+ try{localStorage.setItem(storeKey,JSON.stringify(data));const history=loadHistory();history.push(entry);const limited=history.slice(-60);localStorage.setItem(historyKey,JSON.stringify(limited));showInsights(limited);if(bpOmitted){$('profileSavedNotice').textContent+=' · Blood pressure omitted: please check both readings before your next submission.';}document.body.classList.add('natfc-dashboard-mode');$('natfcDashboardReturn').hidden=false;$('profileInsights').scrollIntoView({behavior:'smooth',block:'start'});}catch{alert('The browser could not save your profile. Check storage settings.');}
 });
 $('natfcBackToQuestions').addEventListener('click',()=>{document.body.classList.remove('natfc-dashboard-mode');$('natfcDashboardReturn').hidden=true;$('profileInsights').hidden=true;document.querySelector('.natfc-orbit-wrapper')?.scrollIntoView({behavior:'smooth',block:'start'});});
 $('clearPlayerProfile').addEventListener('click',()=>{if(!confirm('Clear your profile AND saved measurement history on this device?'))return;localStorage.removeItem(storeKey);localStorage.removeItem(historyKey);ids.forEach(id=>$(id).value='');$('playerWeightUnit').value='kg';$('playerHeightUnit').value='in';priorHeightUnit='in';$('playerHeight').placeholder='e.g., 68';update();showInsights([]);document.body.classList.remove('natfc-dashboard-mode');$('natfcDashboardReturn').hidden=true;});
@@ -2239,6 +2243,13 @@ resetForm();renderHistory();
 .natfc-star-controls .natfc-sound-toggle:focus-visible{
   outline:3px solid #237e68;outline-offset:3px;
 }
+#natfcStartFirstStar{margin-right:8px;background:#d5f8e9!important;color:#063e33!important}
+#natfcStartFirstStar[hidden]{display:none!important}
+/* The initial star waits for a user gesture. Otherwise mobile browsers will
+   silently block its whoosh even though the animation starts automatically. */
+html:not(.natfc-first-flight-started) .profile-unified-circle.natfc-stepwise #playerGender.field.star-unlocked{
+  animation-play-state:paused!important;
+}
 </style>
 <script id="natfc-whoosh-audio">
 /* Native Web Audio playback, with visible speaker diagnostics and user gesture unlock. */
@@ -2250,6 +2261,17 @@ resetForm();renderHistory();
     const globe=document.querySelector('.profile-unified-circle');
     const next=document.getElementById('natfcNextStar');
     if(!toggle||!status) return;
+    // Browsers prohibit audible autoplay. Keep the FIRST star in its starting
+    // position until a deliberate tap unlocks audio and starts the animation.
+    const firstStar=document.getElementById('playerGender')?.closest('.field');
+    const start=document.createElement('button');
+    start.type='button';
+    start.id='natfcStartFirstStar';
+    start.className='natfc-sound-toggle';
+    start.textContent='▶ Start star journey';
+    start.setAttribute('aria-label','Start the first star traveling with a whoosh sound');
+    toggle.parentNode.insertBefore(start,toggle);
+    let firstFlightStarted=false;
     let enabled=true;
     let ctx=null;
     let lastMovement=0;
@@ -2329,6 +2351,24 @@ resetForm();renderHistory();
       try{const ac=await getContext();whoosh(ac,ac.currentTime,.11,.43);}
       catch(error){report('Audio error: '+error.message);}
     }
+    async function startFirstFlight(){
+      if(firstFlightStarted)return;
+      firstFlightStarted=true;
+      // This function is called directly by a click/touch, so unlocking Web
+      // Audio here satisfies Chrome, Safari/iOS, and Android gesture rules.
+      if(enabled){
+        try{
+          const ac=await getContext();
+          // Start the sustained whoosh as the first star departs, not on an
+          // unrelated answer selection or after its landing.
+          whoosh(ac,ac.currentTime+.015,.68,5.65);
+        }catch(error){report('Sound unavailable: '+error.message);}
+      }
+      document.documentElement.classList.add('natfc-first-flight-started');
+      start.hidden=true;
+      start.remove();
+    }
+    start.addEventListener('click',()=>{void startFirstFlight();});
     toggle.addEventListener('click',async()=>{
       enabled=!enabled;showToggle();
       if(!enabled){report('Sound muted');if(ctx&&ctx.state==='running')await ctx.suspend();}
