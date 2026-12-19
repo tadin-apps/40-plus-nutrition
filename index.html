@@ -40,6 +40,10 @@
 .trend-chart-caption{display:flex;justify-content:space-between;align-items:center;gap:6px 14px;flex-wrap:wrap;border-top:1px solid #edf1ee;padding-top:8px;color:#647b70;font-size:11px}
 .trend-chart-caption .trend-legend-item{font-weight:700;color:#305b4b}
 @media(max-width:650px){.trend-legend{padding:11px 12px;gap:7px 13px;font-size:11px}.trend-chart-caption{font-size:10px}}
+.profile-header-meta{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.bmi-live-pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 12px;background:#e5f6ec;border:1px solid #cfe9d9;color:#195c49;font-weight:650;font-size:12px;white-space:nowrap}
+.bmi-live-pill strong{font-size:17px;letter-spacing:-.4px}
+@media(max-width:560px){.profile-header-meta{justify-content:flex-start}.bmi-live-pill{padding:7px 10px}}
 </style><style>.rec-card{background:#f4f9f3;border:1px solid #dbe8d9;border-radius:13px;padding:14px 16px;margin:12px 0}.rec-card h4{margin:0 0 6px;color:#105b50;font-size:15px}.rec-card p{margin:0;color:#3b6257}.rec-note{font-size:12px;color:#6a8077;margin-top:12px}</style><style>
 .profile-panel{margin-top:18px;background:#fff;border:1px solid #dce8df;border-radius:22px;padding:22px;box-shadow:var(--shadow)}
 .profile-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
@@ -271,7 +275,7 @@ body{background:linear-gradient(180deg,#fafbfb 0%,#f4f6f5 520px,#f5f6f7 100%);fo
 <div class="hero-tags"><span>🥗 Nutrition</span><span>🫀 Wellness checks</span><span>Match day</span><span>📈 Progress</span></div></div>
 <div aria-hidden="true" class="hero-art"><div class="hero-art-ring"><div class="hero-field"><span class="field-mid"></span><span class="field-circle"></span><span class="field-goal field-goal-top"></span><span class="field-goal field-goal-bottom"></span></div><span class="hero-ball">⚽</span></div><div class="hero-art-label">STRONGER, EVERY SEASON <span>✦</span></div></div>
 </section><section aria-labelledby="profileTitle" class="profile-panel">
-<div class="profile-header"><div><h2 id="profileTitle">My player profile</h2><p>Track your key measurements. BMI calculates instantly from height and weight. Age and gender are saved for your profile and context.</p></div><span class="pill">Private · Saved on this device</span></div>
+<div class="profile-header"><div><h2 id="profileTitle">My player profile</h2><p>Track your key measurements. BMI calculates instantly from height and weight. Age and gender are saved for your profile and context.</p></div><div class="profile-header-meta"><span class="pill">Private · Saved on this device</span><span class="bmi-live-pill" aria-live="polite">Live BMI: <strong id="playerBmiLive">—</strong></span></div></div>
 <div aria-label="Player measurements, scroll horizontally on smaller screens" class="profile-scroll" role="region" tabindex="0"><div class="profile-grid">
 <div class="field"><label for="playerGender">Gender</label><select id="playerGender" aria-label="Select gender"><option value="">Select gender</option><option value="male">Male</option><option value="female">Female</option><option value="nonbinary">Non-binary</option><option value="other">Another identity</option><option value="private">Prefer not to say</option></select></div>
 <div class="field"><label for="playerAge">Age (years)</label><input id="playerAge" inputmode="numeric" max="120" min="18" placeholder="e.g., 45" type="number"/></div>
@@ -285,7 +289,7 @@ body{background:linear-gradient(180deg,#fafbfb 0%,#f4f6f5 520px,#f5f6f7 100%);fo
 <div class="field"><label for="playerSys">🩺 Blood pressure · Systolic (mmHg)</label><input id="playerSys" inputmode="numeric" max="260" min="50" placeholder="e.g., 120" step="1" type="number"/></div>
 <div class="field"><label for="playerDia">🩺 Blood pressure · Diastolic (mmHg)</label><input id="playerDia" inputmode="numeric" max="160" min="30" placeholder="e.g., 80" step="1" type="number"/></div>
 <div class="field"><label for="playerA1c">🧪 HbA1c (%)</label><input id="playerA1c" inputmode="decimal" max="20" min="3" placeholder="e.g., 5.7" step="0.1" type="number"/><small class="tiny muted">Enter your latest laboratory result, if available.</small></div>
-<div aria-live="polite" class="bmi-result" role="status"><small>Body mass index (BMI) · Auto-calculated</small><strong id="playerBmi">—</strong><small id="playerBmiStatus">Enter weight and height</small><small style="display:block;margin-top:5px">BMI = weight (kg) ÷ height (m)² · Age and gender do not change the adult BMI formula.</small></div>
+<div aria-live="polite" class="bmi-result" role="status"><small>Body mass index (BMI) · Auto-calculated</small><strong id="playerBmi">—</strong><small id="playerBmiStatus">Enter weight and height to calculate</small><small style="display:block;margin-top:5px">BMI = weight (kg) ÷ height (m)² · Age and gender do not change the adult BMI formula.</small></div>
 </div>
 <div class="profile-actions"><button class="primary" id="savePlayerProfile" type="button">Submit</button><button class="secondary" id="clearPlayerProfile" type="button">Clear</button><span>BMI is an adult screening measure, not a diagnosis or a fitness clearance. Age and gender do not change the standard adult BMI formula; they may inform clinical interpretation.</span></div>
 <section aria-live="polite" class="profile-insights" hidden="" id="profileInsights">
@@ -415,13 +419,23 @@ const num=id=>$(id).value.trim()===''?null:Number($(id).value);
 const nice=n=>Number.isFinite(n)?Number(n).toFixed(1):'—';
 function getBmi(){const w=num('playerWeight'),h=num('playerHeight');if(w===null||h===null||w<=0||h<=0)return null;const kg=$('playerWeightUnit').value==='lb'?w*0.45359237:w,m=($('playerHeightUnit').value==='in'?h*2.54:h)/100, bmi=kg/(m*m);return Number.isFinite(bmi)&&bmi>=5&&bmi<=100?bmi:null;}
 function update(){
- const bmi=getBmi(),out=$('playerBmi'),status=$('playerBmiStatus');
- const age=num('playerAge');
- out.textContent=bmi===null?'—':bmi.toFixed(1);
- if(bmi===null){status.textContent='Enter weight and height to calculate BMI';return;}
- if(age!==null&&(age<18||age>120)){status.textContent='BMI: '+bmi.toFixed(1)+' · Adult categories are not applicable to this age';return;}
+ const bmi=getBmi(),out=$('playerBmi'),status=$('playerBmiStatus'),live=$('playerBmiLive');
+ const age=num('playerAge'), gender=$('playerGender').value;
+ const text=bmi===null?'—':bmi.toFixed(1);
+ out.textContent=text;
+ if(live)live.textContent=text;
+ if(bmi===null){
+   const missing=[];
+   if(num('playerWeight')===null)missing.push('weight');
+   if(num('playerHeight')===null)missing.push('height');
+   status.textContent=missing.length?'Enter '+missing.join(' and ')+' to calculate BMI':'Check weight, height and selected units';
+   return;
+ }
+ if(age!==null&&(age<18||age>120)){
+   status.textContent='Calculated BMI · Adult categories are not applicable to this age';return;
+ }
  const category=bmi<18.5?'Underweight':bmi<25?'Healthy weight':bmi<30?'Overweight':'Obesity';
- status.textContent=category+' · Auto-updated from weight and height';
+ status.textContent=category+' · Calculated automatically'+(age!==null?' · Age '+age:'')+(gender?' · Gender recorded':'');
 }
 ids.forEach(id=>{ $(id).addEventListener('input',update); $(id).addEventListener('change',update); });
 function loadHistory(){try{const a=JSON.parse(localStorage.getItem(historyKey)||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x==='object').slice(-60):[]}catch{return []}}
