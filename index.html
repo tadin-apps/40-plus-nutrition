@@ -1138,6 +1138,23 @@ body.natfc-dashboard-mode .profile-panel {max-width:1100px;margin:16px auto;padd
 }
 @media(prefers-reduced-motion:reduce){#profileInsights .natfc-gauge-ring{animation:none!important}}
 </style>
+
+<style id="natfc-clear-result-interpretation-2026">
+/* High-contrast, accessible interpretation labels in the Result dashboard. */
+#profileInsights .natfc-range-verdict{
+  display:block; width:100%; box-sizing:border-box;
+  margin:12px 0 8px; padding:10px 11px;
+  border:2px solid #93a4bc; border-radius:12px;
+  background:#22324b; color:#f5f8ff;
+  font:900 clamp(13px,2.8vw,16px)/1.4 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  text-align:center; letter-spacing:.02em; overflow-wrap:anywhere;
+}
+#profileInsights .natfc-range-verdict.ok{background:#0d4637;color:#b6ffe0;border-color:#69f4bd}
+#profileInsights .natfc-range-verdict.caution{background:#543d10;color:#ffe69a;border-color:#ffc857}
+#profileInsights .natfc-range-verdict.high{background:#5b242a;color:#ffe0e0;border-color:#ff9e9e}
+#profileInsights .natfc-range-verdict.neutral{background:#273449;color:#f0f3f9;border-color:#92a2b7}
+#profileInsights .reading-label{display:inline-block;max-width:100%;overflow-wrap:anywhere;line-height:1.4}
+</style>
 </head><body><main class="app"><header class="top"><div class="brand"><div class="mark">⚽</div><div><strong>North American Tibetan FC · 40+ NUTRITION</strong><small>Fuel well. Play strong. Recover smart.</small></div></div><div class="badge">PERSONAL TRACKER · OFFLINE READY</div></header>
 <section class="natfc-welcome-copy" aria-label="North American Tibetan FC welcome">
   <p class="natfc-welcome-description">A focused wellness for players 40+. Track your measurements and understand changes over time.</p>
@@ -1360,6 +1377,7 @@ function refreshBmiCard(){
  const cat=category('bmi',live);
  if(numLabel)numLabel.textContent=nice(live);
  if(chip){chip.textContent=cat[0]+' · Live';chip.className='reading-label '+cat[1];}
+ const verdict=card.querySelector('.natfc-range-verdict');if(verdict){verdict.className='natfc-range-verdict '+cat[1];verdict.textContent=cat[1]==='ok'?'✓ WITHIN HEALTHY BMI RANGE':'! OUTSIDE HEALTHY BMI RANGE';}
  if(detail)detail.textContent=cat[2]+' This live value will be saved to the graph when you tap Submit.';
  card.dataset.tone=cat[1];
 }
@@ -1482,6 +1500,27 @@ function showInsights(history){
   const value=document.createElement('div');value.className='snapshot-value';
   const number=document.createElement('span');number.textContent=val===null?'—':key==='bp'?`${val} / ${extra}`:nice(val);
   value.appendChild(number);if(val!==null){const u=document.createElement('span');u.className='snapshot-unit';u.textContent=unit;value.appendChild(u)}card.appendChild(value);
+  // State the interpretation clearly above the more detailed clinical category.
+  // A measurement can be outside a screening range without being a diagnosis.
+  const interpretation=document.createElement('div');
+  interpretation.className='natfc-range-verdict '+cat[1];
+  const readingAvailable=val!==null && Number.isFinite(val) && (key!=='bp'||Number.isFinite(extra));
+  if(!readingAvailable){
+    interpretation.textContent='NOT ASSESSED · NO COMPLETE READING';
+  }else if(cat[1]==='neutral'){
+    interpretation.textContent='REFERENCE RANGE NOT DETERMINED';
+  }else if(key==='bmi'){
+    interpretation.textContent=cat[1]==='ok'?'✓ WITHIN HEALTHY BMI RANGE':'! OUTSIDE HEALTHY BMI RANGE';
+  }else if(key==='cholesterol'){
+    interpretation.textContent=cat[1]==='ok'?'✓ DESIRABLE RANGE':'! ABOVE DESIRABLE RANGE';
+  }else if(key==='bp'){
+    interpretation.textContent=cat[1]==='ok'?'✓ NORMAL BLOOD PRESSURE RANGE':'! OUTSIDE NORMAL BP RANGE';
+  }else if(key==='a1c'){
+    interpretation.textContent=cat[1]==='ok'?'✓ NORMAL SCREENING RANGE':'! OUTSIDE NORMAL SCREENING RANGE';
+  }else{
+    interpretation.textContent=cat[1]==='ok'?'✓ WITHIN TYPICAL RANGE':'! OUTSIDE TYPICAL RANGE';
+  }
+  card.appendChild(interpretation);
   const chip=document.createElement('span');chip.className='reading-label '+cat[1];chip.textContent=cat[0];card.appendChild(chip);
   // These rings indicate location on a labeled DISPLAY scale, not a health score.
   const ranges={bmi:[10,40],spo2:[85,100],a1c:[3,12],cholesterol:[100,300],hb:[8,20]};
