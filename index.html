@@ -1272,7 +1272,7 @@ resetForm();renderHistory();
 })();
 </script>
 <script id="natfc-sequential-circle-reveal-script">
-/* Unlock one realistic star per completed answer. Optional steps can be skipped. */
+/* Show exactly one realistic star at a time. Advance after each answer; optional steps can be skipped. */
 (function () {
   'use strict';
   var globe = document.querySelector('.profile-unified-circle');
@@ -1295,17 +1295,17 @@ resetForm();renderHistory();
   function render() {
     stars.forEach(function (star, index) {
       if (!star) return;
-      var revealed = index <= current;
+      var revealed = index === current;
       star.classList.toggle('star-unlocked', revealed);
       star.setAttribute('aria-hidden', revealed ? 'false' : 'true');
-      // Hide unopened stars from keyboard navigation as well.
+      // Only the current star can be reached from the keyboard.
       star.querySelectorAll('input,select,button').forEach(function(el) {
         if (!revealed) { el.setAttribute('tabindex','-1'); }
         else { el.removeAttribute('tabindex'); }
       });
     });
     if (progress) progress.textContent = current >= ids.length
-      ? 'All stars unlocked · Your BMI calculates automatically.'
+      ? 'Final star · Your BMI calculates automatically.'
       : 'Star ' + (current + 1) + ' of 11 · Complete this field or choose Next.';
     if (nextButton) {
       nextButton.hidden = current >= ids.length;
@@ -1314,6 +1314,7 @@ resetForm();renderHistory();
   }
   function revealNext(moveFocus) {
     if (current >= ids.length) return;
+    clearTimeout(timer);
     current++;
     render();
     if (moveFocus) {
@@ -1464,7 +1465,7 @@ resetForm();renderHistory();
 </style>
 
 <style id="natfc-answer-reveal-realistic-stars">
-/* The star-shaped form itself stays accessible; only unrevealed steps are hidden. */
+/* Display just the active star; hide previous and upcoming questions. */
 .profile-unified-circle.natfc-stepwise .profile-grid>.field:not(.star-unlocked),
 .profile-unified-circle.natfc-stepwise .profile-second-row>.field:not(.star-unlocked),
 .profile-unified-circle.natfc-stepwise .profile-second-row>.bmi-result:not(.star-unlocked){
