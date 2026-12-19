@@ -981,6 +981,21 @@ body::after {
   #profileInsights .profile-range-card .snapshot-reference{font-size:11px !important;}
 }
 </style>
+
+<style id="natfc-submit-dashboard-only-2026">
+/* After Submit, show the saved Health Snapshot instead of the interactive Earth globe. */
+body.natfc-dashboard-mode .natfc-welcome-copy,
+body.natfc-dashboard-mode .top,
+body.natfc-dashboard-mode .footer,
+body.natfc-dashboard-mode .tabs,
+body.natfc-dashboard-mode .app > .view {display:none!important;}
+body.natfc-dashboard-mode .profile-panel > :not(#profileInsights):not(#natfcDashboardReturn) {display:none!important;}
+body.natfc-dashboard-mode #profileInsights {display:block!important;margin-top:0!important;}
+body.natfc-dashboard-mode #natfcDashboardReturn {display:flex!important;justify-content:flex-end;margin:0 0 16px;}
+#natfcDashboardReturn[hidden] {display:none!important;}
+#natfcBackToQuestions {border-radius:999px;padding:10px 17px;font-weight:750;background:#173453;color:#fff;border:1px solid #87bce1;}
+body.natfc-dashboard-mode .profile-panel {max-width:1100px;margin:16px auto;padding:clamp(12px,2.6vw,28px);}
+</style>
 </head><body><main class="app"><header class="top"><div class="brand"><div class="mark">⚽</div><div><strong>North American Tibetan FC · 40+ NUTRITION</strong><small>Fuel well. Play strong. Recover smart.</small></div></div><div class="badge">PERSONAL TRACKER · OFFLINE READY</div></header>
 <section class="natfc-welcome-copy" aria-label="North American Tibetan FC welcome">
   <p class="natfc-welcome-description">A focused wellness for players 40+. Track your measurements and understand changes over time.</p>
@@ -1021,6 +1036,7 @@ body::after {
 </div><!-- end slogan orbit wrapper -->
 <p class="tiny muted" style="text-align:center;margin:0 0 10px">Earth-inspired globe • NASA Blue Marble background</p>
 <div class="profile-actions"><button class="primary" id="savePlayerProfile" type="button">Submit</button><button class="secondary" id="clearPlayerProfile" type="button">Clear</button><span>BMI is an adult screening measure, not a diagnosis or a fitness clearance. Age and gender do not change the standard adult BMI formula; they may inform clinical interpretation.</span></div>
+<div class="natfc-dashboard-return" hidden id="natfcDashboardReturn"><button type="button" class="secondary" id="natfcBackToQuestions">← Back to questions</button></div>
 <section aria-live="polite" class="profile-insights" hidden="" id="profileInsights">
 <div class="profile-insights-head"><div><span class="snapshot-eyebrow">NATFC · Wellness dashboard</span><h3>✦ Your health snapshot</h3><p id="profileSavedNotice">Saved measurements and reference ranges</p></div><span class="pill">On-device history</span></div>
 <div class="profile-range-cards" id="profileRangeCards"></div>
@@ -1293,9 +1309,10 @@ $('savePlayerProfile').addEventListener('click',()=>{
  if(cholesterol!==null&&(!Number.isInteger(cholesterol)||cholesterol<50||cholesterol>600)){alert('Please enter total cholesterol between 50 and 600 mg/dL, or leave blank.');return}
  const data={};ids.forEach(id=>data[id]=$(id).value);
  const entry={at:new Date().toISOString(),spo2:spo,sys,dia,a1c,hemoglobin,cholesterol,gender,bmi:getBmi(),weight:w,height:h,weightUnit:$('playerWeightUnit').value,heightUnit:$('playerHeightUnit').value};
- try{localStorage.setItem(storeKey,JSON.stringify(data));const history=loadHistory();history.push(entry);const limited=history.slice(-60);localStorage.setItem(historyKey,JSON.stringify(limited));showInsights(limited);$('profileInsights').scrollIntoView({behavior:'smooth',block:'start'});}catch{alert('The browser could not save your profile. Check storage settings.');}
+ try{localStorage.setItem(storeKey,JSON.stringify(data));const history=loadHistory();history.push(entry);const limited=history.slice(-60);localStorage.setItem(historyKey,JSON.stringify(limited));showInsights(limited);document.body.classList.add('natfc-dashboard-mode');$('natfcDashboardReturn').hidden=false;$('profileInsights').scrollIntoView({behavior:'smooth',block:'start'});}catch{alert('The browser could not save your profile. Check storage settings.');}
 });
-$('clearPlayerProfile').addEventListener('click',()=>{if(!confirm('Clear your profile AND saved measurement history on this device?'))return;localStorage.removeItem(storeKey);localStorage.removeItem(historyKey);ids.forEach(id=>$(id).value='');$('playerWeightUnit').value='kg';$('playerHeightUnit').value='in';priorHeightUnit='in';$('playerHeight').placeholder='e.g., 68';update();showInsights([])});
+$('natfcBackToQuestions').addEventListener('click',()=>{document.body.classList.remove('natfc-dashboard-mode');$('natfcDashboardReturn').hidden=true;$('profileInsights').hidden=true;document.querySelector('.natfc-orbit-wrapper')?.scrollIntoView({behavior:'smooth',block:'start'});});
+$('clearPlayerProfile').addEventListener('click',()=>{if(!confirm('Clear your profile AND saved measurement history on this device?'))return;localStorage.removeItem(storeKey);localStorage.removeItem(historyKey);ids.forEach(id=>$(id).value='');$('playerWeightUnit').value='kg';$('playerHeightUnit').value='in';priorHeightUnit='in';$('playerHeight').placeholder='e.g., 68';update();showInsights([]);document.body.classList.remove('natfc-dashboard-mode');$('natfcDashboardReturn').hidden=true;});
 })();
 </script><script>
 /* Time-linked activity checks: browser-local records; no diagnostic or clearance claims. */
@@ -2772,6 +2789,48 @@ resetForm();renderHistory();
 @media(prefers-reduced-motion:reduce) {
   #playerBmiStatus,
   #profileInsights .profile-range-card[data-snapshot-metric="bmi"] .reading-label {animation:none !important}
+}
+</style>
+
+
+<style id="natfc-bmi-description-fit-circle-2026">
+/* Keep the bright yellow BMI category completely inside its small measurement tile. */
+.profile-unified-circle .profile-second-row > .bmi-result {
+  box-sizing:border-box !important;
+  padding:23px 19px !important;
+  gap:3px !important;
+}
+.profile-unified-circle .bmi-result #playerBmiStatus {
+  width:100% !important;
+  max-width:138px !important;
+  margin:0 auto !important;
+  padding:0 5px !important;
+  box-sizing:border-box !important;
+  text-align:center !important;
+  font-size:clamp(11px,1.65vw,17px) !important;
+  font-weight:900 !important;
+  line-height:1.12 !important;
+  letter-spacing:0 !important;
+  overflow-wrap:break-word !important;
+  word-break:normal !important;
+  hyphens:auto !important;
+  color:#ffed59 !important;
+}
+.profile-unified-circle .bmi-result #playerBmi {
+  font-size:clamp(23px,3vw,34px) !important;
+  line-height:1 !important;
+  margin:0 !important;
+}
+.profile-unified-circle .bmi-result small:first-child {
+  max-width:140px !important;
+  font-size:clamp(9px,1.1vw,11px) !important;
+  line-height:1.1 !important;
+}
+@media(max-width:650px){
+  .profile-unified-circle .profile-second-row > .bmi-result {padding:16px 11px !important;gap:2px !important}
+  .profile-unified-circle .bmi-result #playerBmiStatus {font-size:clamp(10px,2.7vw,13px) !important;max-width:115px !important}
+  .profile-unified-circle .bmi-result #playerBmi {font-size:clamp(19px,5.1vw,27px) !important}
+  .profile-unified-circle .bmi-result small:first-child {font-size:9px !important}
 }
 </style>
 
