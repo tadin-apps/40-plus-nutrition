@@ -776,7 +776,23 @@ nav.tabs, section.view { display:none !important; }
 .hero-upgraded .natfc-external-heading p{color:#f0fff5;margin:0;max-width:560px;font-size:clamp(14px,1.3vw,16px);line-height:1.6}
 @media(max-width:580px){.hero-upgraded .natfc-external-heading{margin:0;padding:0}.hero-upgraded .natfc-external-heading h1{font-size:clamp(29px,8vw,40px)}}
 .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
-</style></head><body><main class="app"><header class="top"><div class="brand"><div class="mark">⚽</div><div><strong>North American Tibetan FC · 40+ NUTRITION</strong><small>Fuel well. Play strong. Recover smart.</small></div></div><div class="badge">PERSONAL TRACKER · OFFLINE READY</div></header><section aria-labelledby="profileTitle" class="profile-panel">
+</style><style id="natfc-welcome-stationary-outside-sphere">
+/* Stationary page heading: sibling of the globe's section, not part of rotating globe. */
+.natfc-welcome-copy {position:relative;z-index:1;max-width:980px;margin:25px auto 24px;padding:20px 18px 24px;text-align:center;color:#103e3a;background:#fff;border-radius:20px;}
+.natfc-welcome-description {font-size:clamp(14px,1.7vw,17px);line-height:1.6;color:#536c69;max-width:680px;margin:0 auto 24px;}
+.natfc-welcome-kicker {font-size:clamp(11px,1.5vw,14px);letter-spacing:.10em;font-weight:800;color:#0c7463;margin:0 auto 12px;line-height:1.6;}
+.natfc-welcome-kicker span {padding:0 .25em;color:#709a92;}
+.natfc-welcome-copy h1 {font-size:clamp(28px,4.5vw,52px);line-height:1.15;letter-spacing:-.035em;font-weight:820;margin:0;color:#103e3a;}
+.natfc-welcome-copy h1 em {font-style:italic;color:#0b8778;}
+@media(max-width:600px){.natfc-welcome-copy {margin:14px auto 16px;padding:18px 11px 20px;}.natfc-welcome-description{margin-bottom:17px;}}
+</style>
+</head><body><main class="app"><header class="top"><div class="brand"><div class="mark">⚽</div><div><strong>North American Tibetan FC · 40+ NUTRITION</strong><small>Fuel well. Play strong. Recover smart.</small></div></div><div class="badge">PERSONAL TRACKER · OFFLINE READY</div></header>
+<section class="natfc-welcome-copy" aria-label="North American Tibetan FC welcome">
+  <p class="natfc-welcome-description">A focused wellness for players 40+. Track your measurements and understand changes over time.</p>
+  <p class="natfc-welcome-kicker">NORTH AMERICAN TIBETAN FC <span>/</span> ACTIVE LIVING 40+</p>
+  <h1>Fuel your health. <em>Elevate your game.</em></h1>
+</section>
+<section aria-labelledby="profileTitle" class="profile-panel">
 <h2 class="visually-hidden" id="profileTitle">Profile</h2><strong aria-hidden="true" hidden="" id="playerBmiLive">—</strong>
 <div aria-label="Optional globe personalization" class="globe-location-controls">
 <button class="loc-primary" id="useProfileLocation" type="button">🌍 Use my location</button>
@@ -1732,7 +1748,7 @@ resetForm();renderHistory();
 /* Brighter natural starlight: no drawn symbol, badge, cross or visible star shape. */
 .profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open)::before{
   content:""!important;
-  width:14px!important;height:14px!important;
+  width:28px!important;height:28px!important;
   background:#fff!important;
   border:0!important;border-radius:50%!important;
   box-shadow:0 0 5px 2px rgba(255,255,255,.98),
