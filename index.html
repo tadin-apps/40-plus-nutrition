@@ -786,6 +786,111 @@ nav.tabs, section.view { display:none !important; }
 .natfc-welcome-copy h1 em {font-style:italic;color:#0b8778;}
 @media(max-width:600px){.natfc-welcome-copy {margin:14px auto 16px;padding:18px 11px 20px;}.natfc-welcome-description{margin-bottom:17px;}}
 </style>
+
+<style id="natfc-deep-space-theme-2026">
+/* Star-filled deep-space backdrop, independent from the rotating Earth. */
+:root {
+  --bg:#040817;
+  --ink:#eaf3ff;
+  --muted:#a8bbd7;
+  --card:rgba(13,25,53,.88);
+  --line:rgba(169,199,238,.20);
+  --shadow:0 14px 42px rgba(0,0,0,.32);
+}
+html {background:#040817;}
+body {
+  color:var(--ink);
+  background:
+    radial-gradient(ellipse 65% 35% at 15% 8%,rgba(47,74,145,.32),transparent 75%),
+    radial-gradient(ellipse 70% 35% at 88% 54%,rgba(72,39,128,.30),transparent 73%),
+    radial-gradient(ellipse 75% 30% at 36% 87%,rgba(16,89,122,.22),transparent 76%),
+    #040817 !important;
+  min-height:100vh;
+  isolation:isolate;
+}
+/* Fixed sky: thousands of tiny distant stars, no image downloads. */
+body::before,body::after {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+}
+body::before {
+  background-image:
+    radial-gradient(1.1px 1.1px at 7% 12%,#fff 70%,transparent),
+    radial-gradient(1px 1px at 18% 67%,#bdd5ff 75%,transparent),
+    radial-gradient(1.4px 1.4px at 29% 24%,#fff 65%,transparent),
+    radial-gradient(1px 1px at 41% 83%,#fff 70%,transparent),
+    radial-gradient(1.2px 1.2px at 56% 14%,#b9ddff 70%,transparent),
+    radial-gradient(1.5px 1.5px at 65% 58%,#fff 65%,transparent),
+    radial-gradient(1px 1px at 78% 31%,#d0d9ff 70%,transparent),
+    radial-gradient(1.4px 1.4px at 93% 77%,#fff 70%,transparent),
+    radial-gradient(1px 1px at 86% 9%,#fff 70%,transparent),
+    radial-gradient(1.2px 1.2px at 12% 93%,#c6eaff 70%,transparent);
+  background-size:347px 389px,419px 331px,467px 421px,541px 349px,379px 457px,503px 403px,367px 493px,443px 371px,557px 431px,397px 529px;
+  opacity:.85;
+}
+body::after {
+  background-image:
+    radial-gradient(2px 2px at 15% 33%,#fff 65%,transparent),
+    radial-gradient(1.8px 1.8px at 72% 64%,#c6dcff 65%,transparent),
+    radial-gradient(1.6px 1.6px at 36% 85%,#fff 65%,transparent),
+    radial-gradient(2px 2px at 91% 18%,#e9edff 65%,transparent);
+  background-size:613px 521px,751px 611px,691px 769px,853px 587px;
+  opacity:.45;
+  animation:natfcSpaceStarsBreathe 7s ease-in-out infinite alternate;
+}
+@keyframes natfcSpaceStarsBreathe{from{opacity:.24}to{opacity:.8}}
+.app {position:relative;z-index:0;}
+.top,.top .brand,.brand strong {color:#ecf7ff !important;}
+.brand small,.top small {color:#b4c6e3!important;}
+.badge{background:rgba(36,58,93,.75)!important;color:#d2e5ff!important;border-color:rgba(174,202,239,.35)!important;}
+.natfc-welcome-copy,.natfc-external-heading {
+  background:linear-gradient(150deg,rgba(12,27,57,.91),rgba(12,23,48,.80))!important;
+  border:1px solid rgba(136,175,234,.25)!important;
+  box-shadow:0 12px 45px rgba(0,0,0,.22);
+  color:#eef5ff!important;
+}
+.natfc-welcome-description{color:#c5d5ed!important;}
+.natfc-welcome-kicker,.natfc-external-kicker{color:#81d4e7!important;}
+.natfc-welcome-kicker span{color:#a7bada!important;}
+.natfc-welcome-copy h1,.natfc-external-heading h1{color:#f3f8ff!important;}
+.natfc-welcome-copy h1 em,.natfc-external-heading h1 em{color:#a2e4ff!important;}
+.profile-panel {
+  background:linear-gradient(170deg,rgba(10,21,48,.78),rgba(8,15,34,.78))!important;
+  border-color:rgba(139,174,219,.24)!important;
+  box-shadow:0 18px 65px rgba(0,0,0,.24)!important;
+  color:#e7f0ff;
+}
+.globe-location-note,.profile-medical-note,.profile-actions span,.profile-sources,.profile-insights-head p,.profile-chart-head p,
+.profile-insights .profile-medical-note,#natfcStarProgress,.profile-swipe-hint{color:#afc4e2!important;}
+#natfcSoundStatus{color:#a9dcff!important;}
+.profile-insights{border-top-color:rgba(153,190,236,.24)!important;}
+.profile-insights h3,.profile-chart-head h3,.profile-insights-head h3{color:#e9f4ff!important;}
+.profile-range-card,.profile-trend-item,.card,.trend-legend,.trend-legend-item {
+  background:rgba(18,34,68,.88)!important;
+  border-color:rgba(158,189,231,.24)!important;
+  color:#e6f0ff!important;
+}
+.profile-range-card .snapshot-value,.profile-range-card .snapshot-metric-title,
+.profile-range-card .reading-label,.profile-trend-item h4{color:#eff7ff!important;}
+.profile-range-card .snapshot-value .snapshot-unit,.profile-range-card .snapshot-icon{color:#bdd1eb!important;}
+.profile-panel .field label,.profile-panel .field .unit-caption{color:#e8f3ff;}
+/* Keep form fields visibly usable against the night sky. */
+.profile-panel input,.profile-panel select {background:#f5f8ff;color:#172841;}
+.profile-panel input::placeholder{color:#687a90;}
+.profile-sources a,.sources a{color:#90d9ff!important;}
+.pill{background:rgba(28,63,94,.9)!important;color:#d3eaff!important;border-color:rgba(165,209,240,.25)!important;}
+.loc-secondary,.natfc-star-next,.natfc-sound-toggle {
+  background:rgba(28,50,86,.96)!important;
+  color:#e8f4ff!important;
+  border-color:rgba(162,200,244,.35)!important;
+}
+.footer{color:#afc4df!important;border-top-color:rgba(163,199,240,.22)!important;}
+@media(prefers-reduced-motion:reduce){body::after{animation:none;opacity:.52;}}
+@media print{body{background:#fff!important;color:#111!important}body::before,body::after{display:none!important}}
+</style>
 </head><body><main class="app"><header class="top"><div class="brand"><div class="mark">⚽</div><div><strong>North American Tibetan FC · 40+ NUTRITION</strong><small>Fuel well. Play strong. Recover smart.</small></div></div><div class="badge">PERSONAL TRACKER · OFFLINE READY</div></header>
 <section class="natfc-welcome-copy" aria-label="North American Tibetan FC welcome">
   <p class="natfc-welcome-description">A focused wellness for players 40+. Track your measurements and understand changes over time.</p>
@@ -802,7 +907,9 @@ nav.tabs, section.view { display:none !important; }
 <div class="natfc-star-controls" aria-live="polite">
   <span id="natfcStarProgress">Star 1 of 11 · Answer each question to reveal the next star.</span>
   <button type="button" id="natfcNextStar" class="natfc-star-next">Skip / Next star ✦</button>
-  <button type="button" id="natfcSoundToggle" class="natfc-sound-toggle" aria-pressed="false" title="Enable soft whoosh sound effects">🔇 Sound off</button>
+  <button type="button" id="natfcSoundToggle" class="natfc-sound-toggle" aria-pressed="true" title="Turn sound effects on or off">🔊 Sound on</button>
+  <button type="button" id="natfcSoundTest" class="natfc-sound-toggle" title="Play the whoosh sound to test audio">▶ Test whoosh</button>
+  <span id="natfcSoundStatus" role="status" aria-live="polite" style="font-size:12px; color:#195b51; display:inline-block; margin-left:7px">Click Test whoosh to check your speakers.</span>
 </div>
 <div aria-label="Profile globe" class="natfc-orbit-wrapper">
 <div aria-label="Profile measurements in one circle" class="profile-unified-circle">
@@ -1362,6 +1469,23 @@ resetForm();renderHistory();
         try { element.showPicker(); } catch(e) { /* Focused native select remains usable. */ }
       }
     }
+    // After the incoming star touches Earth, it sparkles briefly and then
+    // automatically reveals the rounded question / answer control.
+    // Keep the original click-to-open interaction for anyone who prefers tapping.
+    star.addEventListener('animationend',function(event) {
+      if (event.target !== star || event.animationName !== 'natfcStarlightLand' ||
+          current !== index || star.classList.contains('natfc-question-open')) return;
+      star.classList.add('natfc-landing-sparkle');
+      window.setTimeout(function() {
+        star.classList.remove('natfc-landing-sparkle');
+        if (current === index && star.classList.contains('star-unlocked')) openAnswer();
+      }, 1250);
+    });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.setTimeout(function() {
+        if (current === index && star.classList.contains('star-unlocked')) openAnswer();
+      }, 50);
+    }
     star.addEventListener('click',function(event) {
       if (current === index && !star.classList.contains('natfc-question-open')) {
         event.preventDefault();openAnswer();
@@ -1477,6 +1601,7 @@ resetForm();renderHistory();
    const peak=Math.max(30,Math.min(76,Math.abs(x2-x1)*.13+30));
    const move=(x,y,angle,scale)=>`translate(${x-23}px, ${y-23}px) rotate(${angle}deg) scale(${scale})`;
    ball.classList.add('is-active');
+   document.dispatchEvent(new CustomEvent('natfc:ball-move'));
    running=ball.animate([
     {transform:move(x1,y1,0,.78),opacity:0,offset:0},
     {transform:move(x1+(x2-x1)*.30,y1+(y2-y1)*.30-peak,110,1.15),opacity:1,offset:.30},
@@ -1853,88 +1978,91 @@ resetForm();renderHistory();
 }
 </style>
 <script id="natfc-whoosh-audio">
-/* Gentle synthesized airy whoosh. Generated locally without downloading audio files.
-   Sound is OFF by default and only starts after the user explicitly enables it. */
-(function(){
+/* Native Web Audio playback, with visible speaker diagnostics and user gesture unlock. */
+(()=>{
   'use strict';
-  const toggle=document.getElementById('natfcSoundToggle');
-  const globe=document.querySelector('.profile-unified-circle');
-  const next=document.getElementById('natfcNextStar');
-  if(!toggle||!globe)return;
-  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-  let enabled=false,ctx=null,noise=null,lastPlayed=0;
-  function label(){
-    toggle.textContent=enabled?'🔊 Sound on':'🔇 Sound off';
-    toggle.setAttribute('aria-pressed',String(enabled));
-    toggle.title=enabled?'Mute whoosh effects':'Enable soft whoosh sound effects';
-  }
-  function getAudio(){
-    if(!AudioContextClass)return null;
-    try{
-      if(!ctx)ctx=new AudioContextClass();
-      if(ctx.state==='suspended')ctx.resume().catch(()=>{});
-      if(!noise){
-        const seconds=1.5;
-        noise=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*seconds),ctx.sampleRate);
-        const data=noise.getChannelData(0);
-        // Soft filtered air-noise texture, with no abrupt clicks.
-        let prev=0;
-        for(let i=0;i<data.length;i++){
-          prev=(prev*.86)+(Math.random()*2-1)*.14;
-          data[i]=prev;
-        }
-      }
-      return ctx;
-    }catch(e){return null;}
-  }
-  function whoosh(kind='movement'){
-    if(!enabled||document.hidden)return;
-    const now=performance.now();
-    if(now-lastPlayed<(kind==='landing'?350:550))return;
-    lastPlayed=now;
-    const audio=getAudio();if(!audio)return;
-    try{
-      const t=audio.currentTime+.02,d=kind==='landing'?.48:1.25;
-      const source=audio.createBufferSource();source.buffer=noise;
-      const filter=audio.createBiquadFilter();filter.type='bandpass';filter.Q=.55;
-      filter.frequency.setValueAtTime(240,t);
-      filter.frequency.exponentialRampToValueAtTime(1300,t+d*.47);
-      filter.frequency.exponentialRampToValueAtTime(280,t+d);
-      const gain=audio.createGain();
-      gain.gain.setValueAtTime(.0001,t);
-      // Louder travel sound, gently tapering as the star reaches Earth.
-      const peak=kind==='landing'?.035:.38; // 2× travel whoosh level; keep landing soft
-      gain.gain.exponentialRampToValueAtTime(peak,t+(kind==='landing'?.12:.28));
-      if(kind!=='landing')gain.gain.exponentialRampToValueAtTime(.065,t+d*.68);
-      gain.gain.exponentialRampToValueAtTime(.0001,t+d);
-      source.connect(filter);filter.connect(gain);gain.connect(audio.destination);
-      source.start(t);source.stop(t+d+.02);
-      source.onended=()=>{source.disconnect();filter.disconnect();gain.disconnect();};
-    }catch(e){/* Browser declined audio; keep all profile interactions usable. */}
-  }
-  toggle.addEventListener('click',function(){
-    if(!AudioContextClass){toggle.textContent='Sound unavailable';toggle.disabled=true;return;}
-    enabled=!enabled;
-    if(enabled)getAudio();
-    label();
-    if(enabled)whoosh();
-  });
-  // Trigger with answering a question, opening its star, or skipping to the next.
-  globe.addEventListener('change',e=>{
-    if(e.target.matches('input,select'))whoosh();
-  });
-  globe.addEventListener('click',e=>{
-    if(e.target.closest('.star-unlocked:not(.natfc-question-open)'))whoosh();
-  });
-  if(next)next.addEventListener('click',()=>whoosh('movement'));
-  // The landing cue is much quieter than the traveling whoosh.
-  globe.addEventListener('animationend',e=>{
-    if(e.animationName==='natfcStarlightLand' && e.target.matches('.star-unlocked')){
-      whoosh('landing');
+  function init(){
+    const toggle=document.getElementById('natfcSoundToggle');
+    const test=document.getElementById('natfcSoundTest');
+    const status=document.getElementById('natfcSoundStatus');
+    const globe=document.querySelector('.profile-unified-circle');
+    const next=document.getElementById('natfcNextStar');
+    if(!toggle||!test||!status) return;
+    let enabled=true;
+    let ctx=null;
+    let lastMovement=0;
+    let scheduledTest=0;
+    function report(msg){status.textContent=msg;}
+    function showToggle(){
+      toggle.textContent=enabled?'🔊 Sound on':'🔇 Sound off';
+      toggle.setAttribute('aria-pressed',String(enabled));
     }
-  });
-  window.addEventListener('pagehide',()=>{if(ctx)ctx.suspend().catch(()=>{});});
-  label();
+    async function getContext(){
+      const AudioCtor=window.AudioContext||window.webkitAudioContext;
+      if(!AudioCtor) throw new Error('Browser does not support Web Audio');
+      if(!ctx) ctx=new AudioCtor({latencyHint:'interactive'});
+      if(ctx.state!=='running')await ctx.resume();
+      if(ctx.state!=='running') throw new Error('Audio still '+ctx.state+'; tap Test audio again');
+      return ctx;
+    }
+    function whoosh(ac,when=ac.currentTime,volume=.72,duration=1.65){
+      const length=Math.ceil(ac.sampleRate*duration);
+      const buffer=ac.createBuffer(1,length,ac.sampleRate);
+      const data=buffer.getChannelData(0);
+      for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*.88;
+      const src=ac.createBufferSource();src.buffer=buffer;
+      const filter=ac.createBiquadFilter();filter.type='bandpass';filter.Q.value=.65;
+      filter.frequency.setValueAtTime(260,when);
+      filter.frequency.exponentialRampToValueAtTime(1700,when+duration*.52);
+      filter.frequency.exponentialRampToValueAtTime(250,when+duration);
+      const env=ac.createGain();
+      env.gain.setValueAtTime(.0001,when);
+      env.gain.linearRampToValueAtTime(volume,when+duration*.25);
+      env.gain.setValueAtTime(volume*.75,when+duration*.55);
+      env.gain.exponentialRampToValueAtTime(.0001,when+duration);
+      src.connect(filter);filter.connect(env);env.connect(ac.destination);
+      src.start(when);src.stop(when+duration);
+    }
+    async function playMovement(){
+      if(!enabled||document.hidden||performance.now()-lastMovement<900)return;
+      lastMovement=performance.now();
+      try{const ac=await getContext();whoosh(ac,ac.currentTime,.78,1.55);}
+      catch(error){report('Audio error: '+error.message);}
+    }
+    async function playLanding(){
+      if(!enabled||document.hidden)return;
+      try{const ac=await getContext();whoosh(ac,ac.currentTime,.11,.43);}
+      catch(error){report('Audio error: '+error.message);}
+    }
+    test.addEventListener('click',async()=>{
+      enabled=true;showToggle();report('Starting sound test…');
+      try{
+        const ac=await getContext();
+        const now=ac.currentTime+.03;
+        whoosh(ac,now,.85,1.65);
+        report('✓ Browser audio is '+ac.state+'. Playing whoosh only.');
+        clearTimeout(scheduledTest);
+        scheduledTest=setTimeout(()=>report('If you heard nothing: check Windows Volume Mixer output device, Chrome site sound, and refresh the latest app.'),3300);
+      }catch(error){report('Audio error: '+error.message);console.error('NATFC sound test:',error);}
+    });
+    toggle.addEventListener('click',async()=>{
+      enabled=!enabled;showToggle();
+      if(!enabled){report('Sound muted');if(ctx&&ctx.state==='running')await ctx.suspend();}
+      else{report('Sound enabled. Click ▶ Test whoosh to hear it.');try{await getContext();}catch(error){report('Audio error: '+error.message);}}
+    });
+    if(globe){
+      globe.addEventListener('change',event=>{if(event.target.matches('input,select'))void playMovement();});
+      globe.addEventListener('click',event=>{if(event.target.closest('.star-unlocked'))void playMovement();});
+      globe.addEventListener('animationend',event=>{
+        if(event.animationName==='natfcStarlightLand'&&event.target.matches('.star-unlocked'))void playLanding();
+      });
+    }
+    if(next)next.addEventListener('click',()=>void playMovement());
+    document.addEventListener('natfc:ball-move',()=>void playMovement());
+    showToggle();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
 })();
 </script>
 
@@ -2165,6 +2293,142 @@ resetForm();renderHistory();
 }
 .profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open)::after{
  filter:brightness(4) drop-shadow(2px 3px 3px rgba(85,90,100,.68))!important;
+}
+</style>
+
+<style id="natfc-landed-sparkle-auto-question-v1">
+/* Once the incoming star has landed, give it a crisp celestial sparkle,
+   not a round glow. Then the round input question opens automatically. */
+.profile-unified-circle.natfc-stepwise .star-unlocked.natfc-landing-sparkle:not(.natfc-question-open)::before {
+  background:radial-gradient(circle at center,#ffffff 0 5%,#fff5cf 6% 10%,transparent 20%)!important;
+  border-radius:0!important;
+  filter:brightness(5) drop-shadow(1px 2px 2px rgba(80,85,90,.45))!important;
+  animation:natfcLandingCoreFlash 1.25s ease-out both!important;
+}
+.profile-unified-circle.natfc-stepwise .star-unlocked.natfc-landing-sparkle:not(.natfc-question-open)::after {
+  background:
+    linear-gradient(90deg,transparent 2%,rgba(255,255,255,.05) 30%,#fff 49%,#fff 51%,rgba(255,255,255,.05) 70%,transparent 98%),
+    linear-gradient(0deg,transparent 2%,rgba(255,255,255,.05) 30%,#fff 49%,#fff 51%,rgba(255,255,255,.05) 70%,transparent 98%),
+    linear-gradient(45deg,transparent 24%,rgba(255,255,255,.07) 40%,#fff 50%,rgba(255,255,255,.07) 60%,transparent 76%),
+    linear-gradient(-45deg,transparent 24%,rgba(255,255,255,.07) 40%,#fff 50%,rgba(255,255,255,.07) 60%,transparent 76%)!important;
+  -webkit-mask-image:radial-gradient(circle,#000 0 10%,rgba(0,0,0,.9) 25%,transparent 74%)!important;
+  mask-image:radial-gradient(circle,#000 0 10%,rgba(0,0,0,.9) 25%,transparent 74%)!important;
+  filter:brightness(5) drop-shadow(1px 2px 2px rgba(80,85,90,.4))!important;
+  animation:natfcLandingRayFlash 1.25s ease-out both!important;
+}
+@keyframes natfcLandingCoreFlash {
+  0%{opacity:.6;transform:translate(-50%,-50%) scale(.68)}
+  28%{opacity:1;transform:translate(-50%,-50%) scale(1.4)}
+  60%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}
+  100%{opacity:.78;transform:translate(-50%,-50%) scale(.85)}
+}
+@keyframes natfcLandingRayFlash {
+  0%{opacity:.3;transform:translate(-50%,-50%) rotate(-12deg) scale(.65)}
+  30%{opacity:1;transform:translate(-50%,-50%) rotate(8deg) scale(1.48)}
+  65%{opacity:.92;transform:translate(-50%,-50%) rotate(-5deg) scale(1.12)}
+  100%{opacity:0;transform:translate(-50%,-50%) rotate(8deg) scale(.75)}
+}
+@media(prefers-reduced-motion:reduce) {
+ .profile-unified-circle.natfc-stepwise .natfc-landing-sparkle::before,
+ .profile-unified-circle.natfc-stepwise .natfc-landing-sparkle::after {animation:none!important}
+}
+</style>
+
+<style id="natfc-sparkling-answer-instead-of-round-v2">
+/* The question blooms from the landed star as an illuminated stellar burst.
+   Its controls stay native, readable and tappable; no large round bubble. */
+.profile-unified-circle.natfc-stepwise .star-unlocked.natfc-question-open {
+  position:relative!important;
+  overflow:visible!important;
+  clip-path:none!important;
+  border-radius:0!important;
+  width:clamp(210px,24vw,248px)!important;
+  min-width:0!important;
+  height:auto!important;
+  min-height:205px!important;
+  aspect-ratio:auto!important;
+  padding:32px 24px!important;
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  filter:none!important;
+  isolation:isolate;
+  animation:natfcQuestionSparkAppear 1.15s ease-out both!important;
+}
+/* Crisp starburst halo, rather than a circular disk. */
+.profile-unified-circle.natfc-stepwise .star-unlocked.natfc-question-open::before {
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  inset:-24px!important;
+  width:auto!important;height:auto!important;
+  transform:none!important;
+  border:0!important;border-radius:0!important;
+  pointer-events:none!important;
+  z-index:-2!important;
+  opacity:.95;
+  background:
+    linear-gradient(90deg,transparent 1%,rgba(173,224,255,.13) 42%,#fff 49.6%,#fff 50.4%,rgba(173,224,255,.13) 58%,transparent 99%),
+    linear-gradient(0deg,transparent 1%,rgba(173,224,255,.12) 42%,#fff 49.6%,#fff 50.4%,rgba(173,224,255,.12) 58%,transparent 99%),
+    linear-gradient(45deg,transparent 12%,rgba(191,231,255,.12) 43%,#fff 49.7%,#fff 50.3%,rgba(191,231,255,.12) 57%,transparent 88%),
+    linear-gradient(-45deg,transparent 12%,rgba(191,231,255,.12) 43%,#fff 49.7%,#fff 50.3%,rgba(191,231,255,.12) 57%,transparent 88%)!important;
+  -webkit-mask-image:radial-gradient(ellipse at center, #000 0 8%,rgba(0,0,0,.9) 22%,transparent 74%)!important;
+  mask-image:radial-gradient(ellipse at center,#000 0 8%,rgba(0,0,0,.9) 22%,transparent 74%)!important;
+  filter:drop-shadow(0 0 8px rgba(210,242,255,.9))!important;
+  animation:natfcQuestionRaysTwinkle 3.2s ease-in-out infinite alternate!important;
+}
+/* Faceted starlight center: square/diamond spark, no circular shadow. */
+.profile-unified-circle.natfc-stepwise .star-unlocked.natfc-question-open::after {
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  inset:12px 5px!important;
+  width:auto!important;height:auto!important;
+  transform:none!important;
+  border:1px solid rgba(198,229,255,.5)!important;
+  border-radius:14px!important;
+  pointer-events:none!important;
+  z-index:-1!important;
+  background:linear-gradient(155deg,rgba(9,22,49,.94),rgba(21,44,74,.93))!important;
+  box-shadow:0 0 15px rgba(122,207,255,.35), inset 0 0 18px rgba(122,207,255,.15)!important;
+  filter:none!important;
+  animation:natfcQuestionInnerShimmer 3.1s ease-in-out infinite alternate!important;
+}
+.profile-unified-circle.natfc-stepwise .star-unlocked.natfc-question-open>label {
+  position:relative!important;z-index:1!important;
+  color:#f5fbff!important;
+  text-shadow:0 0 8px rgba(180,225,255,.38)!important;
+}
+.profile-unified-circle.natfc-stepwise .star-unlocked.natfc-question-open>.profile-twocol,
+.profile-unified-circle.natfc-stepwise .star-unlocked.natfc-question-open>input,
+.profile-unified-circle.natfc-stepwise .star-unlocked.natfc-question-open>select,
+.profile-unified-circle.natfc-stepwise .star-unlocked.natfc-question-open>.field-hint {
+  position:relative!important;z-index:1!important;
+}
+@keyframes natfcQuestionSparkAppear {
+  0% {opacity:0;transform:scale(.72);filter:brightness(2.4)}
+  58% {opacity:1;transform:scale(1.04);filter:brightness(1.35)}
+  100% {opacity:1;transform:scale(1);filter:brightness(1)}
+}
+@keyframes natfcQuestionRaysTwinkle {
+  0% {opacity:.48;filter:brightness(.8) drop-shadow(0 0 4px rgba(194,230,255,.4))}
+  50% {opacity:1;filter:brightness(2) drop-shadow(0 0 13px rgba(194,230,255,.9))}
+  100% {opacity:.64;filter:brightness(1.15) drop-shadow(0 0 7px rgba(194,230,255,.6))}
+}
+@keyframes natfcQuestionInnerShimmer {
+  from {box-shadow:0 0 12px rgba(122,207,255,.25),inset 0 0 13px rgba(122,207,255,.08)}
+  to {box-shadow:0 0 21px rgba(122,207,255,.55),inset 0 0 20px rgba(122,207,255,.22)}
+}
+@media(max-width:650px){
+  .profile-unified-circle.natfc-stepwise .star-unlocked.natfc-question-open {
+    width:clamp(185px,52vw,228px)!important;min-height:185px!important;padding:25px 21px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .profile-unified-circle.natfc-stepwise .star-unlocked.natfc-question-open,
+  .profile-unified-circle.natfc-stepwise .star-unlocked.natfc-question-open::before,
+  .profile-unified-circle.natfc-stepwise .star-unlocked.natfc-question-open::after{animation:none!important}
 }
 </style>
 </body></html>
