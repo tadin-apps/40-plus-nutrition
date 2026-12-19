@@ -1360,4 +1360,33 @@ resetForm();renderHistory();
  });
 })();
 </script>
+
+<style id="natfc-profile-star-shapes-v1">
+/* Star-shaped measurement tiles, preserving their accessible input controls. */
+.profile-unified-circle .profile-grid > .field,
+.profile-unified-circle .profile-second-row > .field,
+.profile-unified-circle .profile-second-row > .bmi-result {
+  /* Eight rounded-looking star points, not a clipped square or circle. */
+  clip-path: polygon(50% 0%, 60% 14%, 76% 6%, 79% 24%, 94% 24%, 86% 40%, 100% 50%, 86% 60%, 94% 76%, 76% 76%, 76% 94%, 60% 86%, 50% 100%, 40% 86%, 24% 94%, 24% 76%, 6% 76%, 14% 60%, 0% 50%, 14% 40%, 6% 24%, 24% 24%, 24% 6%, 40% 14%);
+  border:0 !important;
+  border-radius:0 !important;
+  padding:24px 19px !important;
+  box-shadow:inset 0 0 18px rgba(255,255,255,.9) !important;
+  filter:drop-shadow(0 0 5px rgba(255,255,255,.6));
+}
+.profile-unified-circle .profile-grid > .field:focus-within,
+.profile-unified-circle .profile-second-row > .field:focus-within {
+  filter:drop-shadow(0 0 12px rgba(226,255,245,.98));
+  outline:0 !important;
+}
+/* Existing small ✦ and ✧ sparkle effects continue within each star. */
+.profile-unified-circle .field > label,
+.profile-unified-circle .field input,
+.profile-unified-circle .field select {z-index:2}
+@media(max-width:650px){
+  .profile-unified-circle .profile-grid > .field,
+  .profile-unified-circle .profile-second-row > .field,
+  .profile-unified-circle .profile-second-row > .bmi-result{padding:17px 12px !important}
+}
+</style>
 </body></html>
