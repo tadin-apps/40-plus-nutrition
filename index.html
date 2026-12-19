@@ -794,9 +794,17 @@ nav.tabs, section.view { display:none !important; }
 }
 @media(prefers-reduced-motion:reduce){.natfc-orbit-mobile svg{animation:none!important}}
 </style>
+<style id="natfc-heading-outside-globe">
+.natfc-external-heading{text-align:center;margin:30px auto 18px;max-width:940px;padding:0 16px;position:relative;z-index:6}
+.natfc-external-kicker{font-size:clamp(10px,1.5vw,13px);font-weight:800;letter-spacing:.15em;color:#0c7463;line-height:1.6}
+.natfc-external-kicker span{padding:0 .3em;color:#6f9990}
+.natfc-external-heading h1{font-size:clamp(29px,4.5vw,54px);line-height:1.13;letter-spacing:-.045em;margin:12px 0 0;color:#0b3e38;font-weight:830}
+.natfc-external-heading h1 em{color:#0b8778;font-style:normal}
+.natfc-orbit-wrapper{margin-top:10px!important}
+@media(max-width:650px){.natfc-external-heading{margin:26px auto 12px}.natfc-orbit-wrapper{margin-top:0!important}}
+</style>
 </head><body><main class="app"><header class="top"><div class="brand"><div class="mark">⚽</div><div><strong>North American Tibetan FC · 40+ NUTRITION</strong><small>Fuel well. Play strong. Recover smart.</small></div></div><div class="badge">PERSONAL TRACKER · OFFLINE READY</div></header><section aria-label="North American Tibetan FC 40 Plus Nutrition welcome" class="hero hero-upgraded">
-<div class="hero-content"><div class="eyebrow"><span class="hero-dot"></span> NORTH AMERICAN TIBETAN FC <span class="eyebrow-divider">/</span> ACTIVE LIVING 40+</div>
-<h1>Fuel your health.<br/><em>Elevate your game.</em></h1>
+<div class="hero-content">
 <p>A focused wellness profile for players 40+. Track your measurements and understand changes over time.</p>
 <div class="hero-tags"><span>🫀 Health profile</span><span>📈 Measurement trends</span><span>⚽ Active living 40+</span></div></div>
 <div aria-hidden="true" class="hero-art"><div class="hero-art-ring"><div class="hero-field"><span class="field-mid"></span><span class="field-circle"></span><span class="field-goal field-goal-top"></span><span class="field-goal field-goal-bottom"></span></div><span class="hero-ball">⚽</span></div><div class="hero-art-label">STRONGER, EVERY SEASON <span>✦</span></div></div>
@@ -807,15 +815,11 @@ nav.tabs, section.view { display:none !important; }
 <button class="loc-secondary" id="resetProfileGlobe" type="button">Reset globe</button>
 </div>
 <p class="globe-location-note" id="profileLocationStatus" role="status" aria-live="polite">Earth rotates until you select your location. Your precise coordinates are not displayed, stored, or sent.</p>
-<div class="natfc-orbit-wrapper" aria-label="Profile globe and orbiting slogan">
-<svg class="natfc-sphere-motto" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-  <defs><path id="natfc-motto-orbit" d="M 500,29 A 471,471 0 1,1 499.99,29" /></defs>
-  <text><textPath href="#natfc-motto-orbit" startOffset="0%" textLength="2820" lengthAdjust="spacing">FUEL YOUR HEALTH. ✦ ELEVATE YOUR GAME. ✦ FUEL YOUR HEALTH. ✦ ELEVATE YOUR GAME. ✦ FUEL YOUR HEALTH. ✦ ELEVATE YOUR GAME. ✦ FUEL YOUR HEALTH. ✦ ELEVATE YOUR GAME. ✦</textPath></text>
-</svg>
-<div class="natfc-orbit-mobile" aria-label="Fuel your health, elevate your game, circling the globe">
-<svg viewBox="0 0 260 260" aria-hidden="true" focusable="false"><defs><path id="natfc-mobile-orbit-v4" d="M130 14 A116 116 0 1 1 129.999 14"/></defs><text><textPath href="#natfc-mobile-orbit-v4" textLength="700" lengthAdjust="spacingAndGlyphs">FUEL YOUR HEALTH. ✦ ELEVATE YOUR GAME. ✦ FUEL YOUR HEALTH. ✦ ELEVATE YOUR GAME. ✦</textPath></text></svg>
-<div class="natfc-orbit-mobile-earth" aria-hidden="true">🌎</div>
+<div class="natfc-external-heading">
+<div class="natfc-external-kicker">NORTH AMERICAN TIBETAN FC <span>/</span> ACTIVE LIVING 40+</div>
+<h1>Fuel your health. <em>Elevate your game.</em></h1>
 </div>
+<div class="natfc-orbit-wrapper" aria-label="Profile globe">
 <div class="profile-unified-circle" aria-label="Profile measurements in one circle">
 <div aria-label="Player measurements" class="profile-scroll" role="region" tabindex="0"><div class="profile-grid">
 <div class="field"><label for="playerGender">Gender</label><select id="playerGender" aria-label="Select gender"><option value="">Select gender</option><option value="male">Male</option><option value="female">Female</option></select></div>
