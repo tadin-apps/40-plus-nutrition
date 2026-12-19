@@ -2012,11 +2012,11 @@ resetForm();renderHistory();
       const a=points[i-1],b=points[i];
       const age=(now-b.t)/1850;
       const k=Math.max(0,1-age);
-      // Soft airplane-like white-blue wake, tapered and fading backward.
+      // Dark charcoal-grey flight trail, tapered and fading backward.
       ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
-      ctx.lineWidth=9*k+1;ctx.strokeStyle='rgba(172,222,255,'+(0.18*k)+')';ctx.stroke();
+      ctx.lineWidth=9*k+1;ctx.strokeStyle='rgba(34,38,44,'+(0.28*k)+')';ctx.stroke();
       ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
-      ctx.lineWidth=3*k+.35;ctx.strokeStyle='rgba(255,255,255,'+(0.72*k)+')';ctx.stroke();
+      ctx.lineWidth=3*k+.35;ctx.strokeStyle='rgba(53,57,63,'+(0.78*k)+')';ctx.stroke();
     }
   }
   frame=requestAnimationFrame(render);
