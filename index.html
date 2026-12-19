@@ -358,6 +358,104 @@ input,select{font-variant-numeric:tabular-nums}
 /* Development mode: show the polished core profile only. Other modules are
    retained in source for future development, but not exposed as active features. */
 nav.tabs, section.view { display:none !important; }
+
+/* Circular input edition: each profile measurement is a genuinely round entry surface. */
+.profile-scroll{overflow:visible!important;padding-bottom:0!important}
+.profile-grid,.profile-second-row{
+ display:grid!important;
+ grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ gap:clamp(10px,1.5vw,22px)!important;
+ min-width:0!important;
+ width:100%!important;
+ align-items:start;
+}
+.profile-second-row{grid-template-columns:repeat(5,minmax(0,1fr))!important;margin-top:22px}
+.profile-grid>.field,.profile-second-row>.field{
+ box-sizing:border-box!important;
+ width:100%;min-width:0!important;aspect-ratio:1 / 1;
+ grid-column:auto!important;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ text-align:center;padding:13px 8px!important;
+ border:1.5px solid #d8e9e0;border-radius:50%!important;
+ background:radial-gradient(circle at 40% 25%,#fff 14%,#f4faf6 100%);
+ box-shadow:0 5px 16px rgba(18,86,61,.035);
+ transition:border-color .18s,box-shadow .18s;
+}
+.profile-grid>.field:focus-within,.profile-second-row>.field:focus-within{
+ border-color:#17745d;box-shadow:0 0 0 3px rgba(16,105,77,.12)
+}
+.profile-grid>.field>label,.profile-second-row>.field>label{
+ display:block;min-height:0!important;margin:0 0 5px!important;
+ font-size:clamp(10px,1.08vw,13px)!important;line-height:1.2!important;
+ color:#355d4d;font-weight:750;overflow-wrap:anywhere;
+}
+.profile-grid .unit-caption,.profile-second-row .unit-caption{
+ display:block;font-weight:550;color:#6f8a7c;font-size:10px;margin-top:2px;
+}
+.profile-grid>.field>input,.profile-second-row>.field>input,
+.profile-grid>.field>select{
+ box-sizing:border-box;display:block;width:90%!important;max-width:100%!important;min-width:0!important;
+ min-height:33px!important;height:33px!important;
+ border:0!important;border-radius:12px!important;background:transparent!important;
+ box-shadow:none!important;outline-offset:0;text-align:center;
+ padding:2px 3px!important;font-size:clamp(16px,1.6vw,22px)!important;font-weight:700;color:#0c5145;
+}
+.profile-grid>.field>select{font-size:clamp(11px,1.15vw,14px)!important;font-weight:650;padding:2px 0!important}
+.profile-grid>.field>input:focus-visible,.profile-second-row>.field>input:focus-visible,
+.profile-grid>.field>select:focus-visible,.profile-twocol select:focus-visible{
+ outline:2px solid #26836c!important;outline-offset:1px;
+}
+.profile-grid>.field input::placeholder,.profile-second-row>.field input::placeholder{
+ font-size:12px;font-weight:450;color:#a4b6ac;
+}
+.profile-grid .profile-twocol{
+ display:flex!important;flex-direction:column!important;align-items:center;justify-content:center;
+ width:100%;min-width:0!important;gap:0!important;
+}
+.profile-grid .profile-twocol input{
+ box-sizing:border-box;flex:0 0 auto!important;height:30px!important;min-height:30px!important;
+ width:92%!important;min-width:0!important;border:0!important;background:transparent!important;
+ box-shadow:none!important;text-align:center;padding:1px 0!important;
+ font-size:clamp(16px,1.6vw,22px)!important;font-weight:700;color:#0c5145;
+}
+.profile-grid .profile-twocol select{
+ box-sizing:border-box;flex:0 0 auto!important;width:81px!important;max-width:90%!important;
+ min-width:0!important;min-height:27px!important;height:27px!important;
+ border:0!important;border-radius:10px!important;background:rgba(205,229,214,.55)!important;
+ padding:2px 6px!important;text-align:center;text-align-last:center;
+ font-size:12px!important;color:#235c4b;
+}
+.profile-grid>.field>small,.profile-second-row>.field>small{
+ display:none!important; /* Keep aria-describedby content in the DOM for accessibility. */
+}
+.profile-second-row>.bmi-result{grid-column:5!important;align-self:stretch;min-width:0!important;
+ border-radius:50%!important;aspect-ratio:1 / 1;padding:14px 8px!important;
+ display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+}
+.profile-second-row>.bmi-result small:first-child{font-size:11px;line-height:1.2}
+.profile-second-row>.bmi-result small:last-child{display:none!important}
+.profile-second-row>.bmi-result strong{font-size:clamp(24px,3vw,35px)}
+.profile-swipe-hint{display:none!important}
+@media(max-width:820px){
+ .profile-grid,.profile-second-row{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+ .profile-grid>.field:first-child,.profile-grid>.field:nth-child(4),.profile-grid>.field:nth-child(5),
+ .profile-second-row>.field:first-child,.profile-second-row>.field:nth-child(4),
+ .profile-second-row>.bmi-result{grid-column:auto!important}
+ .profile-grid>.field>label,.profile-second-row>.field>label{font-size:12px!important}
+ .profile-grid>.field>select{font-size:12px!important}
+}
+@media(max-width:520px){
+ .profile-grid,.profile-second-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+ .profile-grid>.field,.profile-second-row>.field{padding:9px 6px!important}
+ .profile-grid>.field>label,.profile-second-row>.field>label{font-size:12px!important}
+ .profile-grid .profile-twocol select{width:76px!important}
+ .profile-second-row>.bmi-result{grid-column:auto!important}
+}
+@media(max-width:350px){
+ .profile-grid,.profile-second-row{gap:8px!important}
+ .profile-grid>.field>label,.profile-second-row>.field>label{font-size:11px!important}
+ .profile-grid>.field,.profile-second-row>.field{padding:7px 4px!important}
+}
 </style></head><body><main class="app"><header class="top"><div class="brand"><div class="mark">⚽</div><div><strong>North American Tibetan FC · 40+ NUTRITION</strong><small>Fuel well. Play strong. Recover smart.</small></div></div><div class="badge">PERSONAL TRACKER · OFFLINE READY</div></header><section aria-label="North American Tibetan FC 40 Plus Nutrition welcome" class="hero hero-upgraded">
 <div class="hero-content"><div class="eyebrow"><span class="hero-dot"></span> NORTH AMERICAN TIBETAN FC <span class="eyebrow-divider">/</span> ACTIVE LIVING 40+</div>
 <h1>Fuel your health.<br/><em>Elevate your game.</em></h1>
@@ -368,17 +466,17 @@ nav.tabs, section.view { display:none !important; }
 <div class="profile-header"><div><h2 id="profileTitle">Profile</h2><p>Track your key measurements. BMI calculates instantly from height and weight. Age and gender are saved for your profile and context.</p></div><div class="profile-header-meta"><span class="pill">Private · Saved on this device</span><span class="bmi-live-pill" aria-live="polite">Live BMI: <strong id="playerBmiLive">—</strong></span></div></div>
 <div aria-label="Player measurements" class="profile-scroll" role="region" tabindex="0"><div class="profile-grid">
 <div class="field"><label for="playerGender">Gender</label><select id="playerGender" aria-label="Select gender"><option value="">Select gender</option><option value="male">Male</option><option value="female">Female</option><option value="nonbinary">Non-binary</option><option value="other">Another identity</option><option value="private">Prefer not to say</option></select></div>
-<div class="field"><label for="playerAge">Age (years)</label><input id="playerAge" inputmode="numeric" max="120" min="18" placeholder="e.g., 45" type="number"/></div>
+<div class="field"><label for="playerAge">Age <span class="unit-caption">years</span></label><input id="playerAge" inputmode="numeric" max="120" min="18" placeholder="e.g., 45" type="number"/></div>
 <div class="field"><label for="playerWeight">Weight</label><div class="profile-twocol"><input id="playerWeight" inputmode="decimal" min="1" placeholder="e.g., 80" step="0.1" type="number"/><select aria-label="Weight unit" id="playerWeightUnit"><option value="kg">kg</option><option value="lb">lb</option></select></div></div>
 <div class="field"><label for="playerHeight">Height</label><div class="profile-twocol"><input id="playerHeight" inputmode="decimal" min="1" placeholder="e.g., 175" step="0.1" type="number"/><select aria-label="Height unit" id="playerHeightUnit"><option value="cm">cm</option><option value="in">inches</option></select></div></div>
-<div class="field"><label for="playerSpO2">🫁 Blood oxygen (SpO₂ %)</label><input aria-describedby="playerSpO2Note" id="playerSpO2" inputmode="numeric" max="100" min="50" placeholder="e.g., 98" step="1" type="number"/><small class="tiny muted" id="playerSpO2Note">Enter a fingertip oximeter reading; optional. Not a fitness clearance.</small></div>
+<div class="field"><label for="playerSpO2">Blood oxygen <span class="unit-caption">SpO₂ %</span></label><input aria-describedby="playerSpO2Note" id="playerSpO2" inputmode="numeric" max="100" min="50" placeholder="e.g., 98" step="1" type="number"/><small class="tiny muted" id="playerSpO2Note">Enter a fingertip oximeter reading; optional. Not a fitness clearance.</small></div>
 </div></div>
 <p class="profile-swipe-hint">Gender · Age · Weight · Height · Blood oxygen</p>
 <div aria-label="Additional player health measurements" class="profile-second-row">
-<div class="field"><label for="playerHemoglobin">🩸 Hemoglobin (Hb, g/dL)</label><input id="playerHemoglobin" type="number" inputmode="decimal" min="3" max="25" step="0.1" placeholder="e.g., 14.5"/><small class="tiny muted">From a blood test; different from HbA1c.</small></div>
-<div class="field"><label for="playerSys">🩺 Blood pressure · Systolic (mmHg)</label><input id="playerSys" inputmode="numeric" max="260" min="50" placeholder="e.g., 120" step="1" type="number"/></div>
-<div class="field"><label for="playerDia">🩺 Blood pressure · Diastolic (mmHg)</label><input id="playerDia" inputmode="numeric" max="160" min="30" placeholder="e.g., 80" step="1" type="number"/></div>
-<div class="field"><label for="playerA1c">🧪 HbA1c (%)</label><input id="playerA1c" inputmode="decimal" max="20" min="3" placeholder="e.g., 5.7" step="0.1" type="number"/><small class="tiny muted">Enter your latest laboratory result, if available.</small></div>
+<div class="field"><label for="playerHemoglobin">Hemoglobin <span class="unit-caption">g/dL</span></label><input id="playerHemoglobin" type="number" inputmode="decimal" min="3" max="25" step="0.1" placeholder="e.g., 14.5"/><small class="tiny muted">From a blood test; different from HbA1c.</small></div>
+<div class="field"><label for="playerSys">BP · Systolic <span class="unit-caption">mmHg</span></label><input id="playerSys" inputmode="numeric" max="260" min="50" placeholder="e.g., 120" step="1" type="number"/></div>
+<div class="field"><label for="playerDia">BP · Diastolic <span class="unit-caption">mmHg</span></label><input id="playerDia" inputmode="numeric" max="160" min="30" placeholder="e.g., 80" step="1" type="number"/></div>
+<div class="field"><label for="playerA1c">HbA1c <span class="unit-caption">%</span></label><input id="playerA1c" inputmode="decimal" max="20" min="3" placeholder="e.g., 5.7" step="0.1" type="number"/><small class="tiny muted">Enter your latest laboratory result, if available.</small></div>
 <div aria-live="polite" class="bmi-result" role="status"><small>Body mass index (BMI) · Auto-calculated</small><strong id="playerBmi">—</strong><small id="playerBmiStatus">Enter weight and height to calculate</small><small style="display:block;margin-top:5px">BMI = weight (kg) ÷ height (m)² · Age and gender do not change the adult BMI formula.</small></div>
 </div>
 <div class="profile-actions"><button class="primary" id="savePlayerProfile" type="button">Submit</button><button class="secondary" id="clearPlayerProfile" type="button">Clear</button><span>BMI is an adult screening measure, not a diagnosis or a fitness clearance. Age and gender do not change the standard adult BMI formula; they may inform clinical interpretation.</span></div>
