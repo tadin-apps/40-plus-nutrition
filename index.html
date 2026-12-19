@@ -429,15 +429,33 @@ function update(){
    if(num('playerWeight')===null)missing.push('weight');
    if(num('playerHeight')===null)missing.push('height');
    status.textContent=missing.length?'Enter '+missing.join(' and ')+' to calculate BMI':'Check weight, height and selected units';
+   refreshBmiCard();
    return;
  }
  if(age!==null&&(age<18||age>120)){
-   status.textContent='Calculated BMI · Adult categories are not applicable to this age';return;
+   status.textContent='Calculated BMI · Adult categories are not applicable to this age';refreshBmiCard();return;
  }
  const category=bmi<18.5?'Underweight':bmi<25?'Healthy weight':bmi<30?'Overweight':'Obesity';
  status.textContent=category+' · Calculated automatically'+(age!==null?' · Age '+age:'')+(gender?' · Gender recorded':'');
+ refreshBmiCard();
 }
 ids.forEach(id=>{ $(id).addEventListener('input',update); $(id).addEventListener('change',update); });
+// Keep the snapshot's BMI card aligned with the live height/weight inputs.
+// Only the Submit button writes a measurement to saved history.
+function refreshBmiCard(){
+ const card=document.querySelector('[data-snapshot-metric="bmi"]');
+ if(!card)return;
+ const live=getBmi(),numLabel=card.querySelector('.snapshot-value > span'),chip=card.querySelector('.reading-label'),detail=card.querySelector('details p');
+ if(live===null){
+  // The previously submitted reading remains visible until a new valid one is entered.
+  return;
+ }
+ const cat=category('bmi',live);
+ if(numLabel)numLabel.textContent=nice(live);
+ if(chip){chip.textContent=cat[0]+' · Live';chip.className='reading-label '+cat[1];}
+ if(detail)detail.textContent=cat[2]+' This live value will be saved to the graph when you tap Submit.';
+ card.dataset.tone=cat[1];
+}
 function loadHistory(){try{const a=JSON.parse(localStorage.getItem(historyKey)||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x==='object').slice(-60):[]}catch{return []}}
 function category(metric,v,extra){
  if(metric==='bmi')return v<18.5?['Below healthy-weight category','caution','Adult BMI: under 18.5 is underweight; 18.5–24.9 healthy; 25–29.9 overweight; 30+ obesity. BMI is a screening tool.']:v<25?['Healthy-weight category','ok','Adult reference: 18.5–24.9; under 18.5 underweight; 25–29.9 overweight; 30+ obesity.']:v<30?['Overweight category','caution','Adult BMI: 25–29.9 overweight; 18.5–24.9 healthy; 30+ obesity.']:['Obesity category','high','Adult BMI: 30+ obesity; 18.5–24.9 healthy. BMI alone cannot assess fitness.'];
@@ -496,11 +514,11 @@ function showInsights(history){
   {label:'Blood pressure',icon:'🩺',val:last.sys===null?null:last.sys,unit:'mmHg',key:'bp',extra:last.dia,reference:'Normal resting: below 120/80'},
   {label:'HbA1c',icon:'🧪',val:last.a1c,unit:'%',key:'a1c',reference:'Normal screening: below 5.7%'},
   {label:'Hemoglobin (Hb)',icon:'🩸',val:last.hemoglobin??null,unit:'g/dL',key:'hb',extra:last.gender,reference:'Typical adult male: 13.8–17.2 · female: 12.1–15.1 g/dL · check your lab'},
-  {label:'Body mass index',icon:'⚖️',val:last.bmi,unit:'kg/m²',key:'bmi',reference:'Adult healthy-weight: 18.5–24.9'}
+  {label:'Body mass index',icon:'⚖️',val:getBmi()??(Number.isFinite(last.bmi)?last.bmi:null),unit:'kg/m²',key:'bmi',reference:'Adult healthy-weight: 18.5–24.9'}
  ];
  for(const metric of entries){
   const {label,icon,val,unit,key,extra,reference}=metric;
-  const card=document.createElement('article');card.className='profile-range-card';
+  const card=document.createElement('article');card.className='profile-range-card';card.dataset.snapshotMetric=key;
   const cat=val===null?['No reading','neutral','Add this measurement above, then tap Submit.']:category(key,val,extra);
   card.dataset.tone=cat[1];
   const title=document.createElement('div');title.className='snapshot-metric-title';
@@ -517,6 +535,7 @@ function showInsights(history){
  }
  const defs=[['Blood oxygen','spo2','%'],['Systolic blood pressure','sys','mmHg'],['Diastolic blood pressure','dia','mmHg'],['HbA1c','a1c','%'],['BMI','bmi','kg/m²'],['Hemoglobin (Hb)','hemoglobin','g/dL']];
  for(const [title,key,unit] of defs){const points=history.filter(p=>Number.isFinite(p[key])).map(p=>({at:p.at,v:p[key]}));charts.appendChild(drawSvgChart(title,points,unit));}
+ refreshBmiCard();
 }
 try{const data=JSON.parse(localStorage.getItem(storeKey)||'null');if(data)ids.forEach(id=>{if(data[id]!==undefined)$(id).value=data[id]})}catch{}update();showInsights(loadHistory());
 $('savePlayerProfile').addEventListener('click',()=>{
