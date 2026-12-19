@@ -417,6 +417,7 @@ const ids=['playerAge','playerWeight','playerWeightUnit','playerHeight','playerH
 const $=id=>document.getElementById(id), storeKey='natfc-player-profile-v1', historyKey='natfc-profile-measurements-v2';
 const num=id=>$(id).value.trim()===''?null:Number($(id).value);
 const nice=n=>Number.isFinite(n)?Number(n).toFixed(1):'—';
+const validNumber=value=>value===null||value===undefined||value===''?null:(Number.isFinite(Number(value))?Number(value):null);
 function getBmi(){const w=num('playerWeight'),h=num('playerHeight');if(w===null||h===null||w<=0||h<=0)return null;const kg=$('playerWeightUnit').value==='lb'?w*0.45359237:w,m=($('playerHeightUnit').value==='in'?h*2.54:h)/100, bmi=kg/(m*m);return Number.isFinite(bmi)&&bmi>=5&&bmi<=100?bmi:null;}
 function update(){
  const bmi=getBmi(),out=$('playerBmi'),status=$('playerBmiStatus'),live=$('playerBmiLive');
@@ -439,7 +440,7 @@ function update(){
  status.textContent=category+' · Calculated automatically'+(age!==null?' · Age '+age:'')+(gender?' · Gender recorded':'');
  refreshBmiCard();
 }
-ids.forEach(id=>{ $(id).addEventListener('input',update); $(id).addEventListener('change',update); });
+ids.forEach(id=>{ $(id).addEventListener('input',update); $(id).addEventListener('change',update); $(id).addEventListener('keyup',update); });
 // Keep the snapshot's BMI card aligned with the live height/weight inputs.
 // Only the Submit button writes a measurement to saved history.
 function refreshBmiCard(){
@@ -447,7 +448,13 @@ function refreshBmiCard(){
  if(!card)return;
  const live=getBmi(),numLabel=card.querySelector('.snapshot-value > span'),chip=card.querySelector('.reading-label'),detail=card.querySelector('details p');
  if(live===null){
-  // The previously submitted reading remains visible until a new valid one is entered.
+  // A saved BMI stays visible until the next complete height/weight entry.
+  // If none was saved, explain the missing inputs instead of an ambiguous 'No reading'.
+  const last=loadHistory().at(-1);
+  const prior=validNumber(last?.bmi);
+  if(prior!==null)return;
+  if(chip){chip.textContent='Enter height and weight';chip.className='reading-label neutral';}
+  if(detail)detail.textContent='BMI is calculated from the weight and height fields above. Select the correct units, then enter both measurements.';
   return;
  }
  const cat=category('bmi',live);
@@ -514,12 +521,12 @@ function showInsights(history){
   {label:'Blood pressure',icon:'🩺',val:last.sys===null?null:last.sys,unit:'mmHg',key:'bp',extra:last.dia,reference:'Normal resting: below 120/80'},
   {label:'HbA1c',icon:'🧪',val:last.a1c,unit:'%',key:'a1c',reference:'Normal screening: below 5.7%'},
   {label:'Hemoglobin (Hb)',icon:'🩸',val:last.hemoglobin??null,unit:'g/dL',key:'hb',extra:last.gender,reference:'Typical adult male: 13.8–17.2 · female: 12.1–15.1 g/dL · check your lab'},
-  {label:'Body mass index',icon:'⚖️',val:getBmi()??(Number.isFinite(last.bmi)?last.bmi:null),unit:'kg/m²',key:'bmi',reference:'Adult healthy-weight: 18.5–24.9'}
+  {label:'Body mass index',icon:'⚖️',val:getBmi()??validNumber(last.bmi),unit:'kg/m²',key:'bmi',reference:'Adult healthy-weight: 18.5–24.9'}
  ];
  for(const metric of entries){
   const {label,icon,val,unit,key,extra,reference}=metric;
   const card=document.createElement('article');card.className='profile-range-card';card.dataset.snapshotMetric=key;
-  const cat=val===null?['No reading','neutral','Add this measurement above, then tap Submit.']:category(key,val,extra);
+  const cat=val===null?(key==='bmi'?['Enter height and weight','neutral','BMI is calculated automatically from height and weight. Enter both measurements and select the correct units; then tap Submit to add it to your chart.']:['No reading','neutral','Add this measurement above, then tap Submit.']):category(key,val,extra);
   card.dataset.tone=cat[1];
   const title=document.createElement('div');title.className='snapshot-metric-title';
   const ico=document.createElement('span');ico.className='snapshot-icon';ico.textContent=icon;
@@ -548,7 +555,7 @@ $('savePlayerProfile').addEventListener('click',()=>{
  if(a1c!==null&&(!Number.isFinite(a1c)||a1c<3||a1c>20)){alert('Please enter HbA1c between 3% and 20%, or leave blank.');return}
  if(hemoglobin!==null&&(!Number.isFinite(hemoglobin)||hemoglobin<3||hemoglobin>25)){alert('Please enter hemoglobin between 3 and 25 g/dL, or leave blank.');return}
  const data={};ids.forEach(id=>data[id]=$(id).value);
- const entry={at:new Date().toISOString(),spo2:spo,sys,dia,a1c,hemoglobin,gender,bmi:getBmi()};
+ const entry={at:new Date().toISOString(),spo2:spo,sys,dia,a1c,hemoglobin,gender,bmi:getBmi(),weight:w,height:h,weightUnit:$('playerWeightUnit').value,heightUnit:$('playerHeightUnit').value};
  try{localStorage.setItem(storeKey,JSON.stringify(data));const history=loadHistory();history.push(entry);const limited=history.slice(-60);localStorage.setItem(historyKey,JSON.stringify(limited));showInsights(limited);$('profileInsights').scrollIntoView({behavior:'smooth',block:'start'});}catch{alert('The browser could not save your profile. Check storage settings.');}
 });
 $('clearPlayerProfile').addEventListener('click',()=>{if(!confirm('Clear your profile AND saved measurement history on this device?'))return;localStorage.removeItem(storeKey);localStorage.removeItem(historyKey);ids.forEach(id=>$(id).value='');$('playerWeightUnit').value='kg';$('playerHeightUnit').value='cm';update();showInsights([])});
