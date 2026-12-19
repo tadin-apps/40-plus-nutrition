@@ -1726,4 +1726,75 @@ resetForm();renderHistory();
  }
 }
 </style>
+
+<style id="natfc-natural-blinking-starlight-v3">
+/* Brighter natural starlight: no drawn symbol, badge, cross or visible star shape. */
+.profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open)::before{
+  content:""!important;
+  width:2px!important;height:2px!important;
+  background:#fff!important;
+  border:0!important;border-radius:50%!important;
+  box-shadow:0 0 3px 1px rgba(255,255,255,.98),
+             0 0 9px 2px rgba(239,248,255,.79),
+             0 0 16px 4px rgba(170,217,255,.42)!important;
+  animation:natfcNaturalSkyBlink 3.2s ease-in-out infinite!important;
+}
+.profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open)::after{
+  content:none!important;display:none!important;
+}
+@keyframes natfcNaturalSkyBlink{
+  0%,100%{opacity:.35;filter:brightness(.85);transform:translate(-50%,-50%) scale(.88)}
+  25%{opacity:1;filter:brightness(1.8);transform:translate(-50%,-50%) scale(1.06)}
+  47%{opacity:.52;filter:brightness(1.05);transform:translate(-50%,-50%) scale(.92)}
+  73%{opacity:1;filter:brightness(2.15);transform:translate(-50%,-50%) scale(1.12)}
+}
+@media(prefers-reduced-motion:reduce){
+  .profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open)::before{
+    animation:none!important;opacity:1!important;filter:none!important;
+    transform:translate(-50%,-50%)!important;
+  }
+}
+</style>
+
+<style id="natfc-round-interactive-buttons-v1">
+/* Keep the tiny sky-like twinkling light before it is tapped.
+   Once tapped, display the answer field in a fully round button/card. */
+.profile-unified-circle.natfc-stepwise .star-unlocked.natfc-question-open {
+  clip-path:circle(50% at 50% 50%)!important;
+  border-radius:50%!important;
+  width:clamp(164px,19vw,208px)!important;
+  max-width:none!important;
+  aspect-ratio:1 / 1!important;
+  min-height:0!important;
+  height:auto!important;
+  padding:18px 18px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:center!important;
+  gap:6px!important;
+  box-shadow:0 5px 26px rgba(0,32,44,.27),inset 0 0 0 2px rgba(255,255,255,.72)!important;
+}
+.profile-unified-circle.natfc-stepwise .star-unlocked.natfc-question-open input,
+.profile-unified-circle.natfc-stepwise .star-unlocked.natfc-question-open select{
+  border-radius:999px!important;
+  min-width:0!important;
+  padding:9px 11px!important;
+  width:100%!important;
+}
+.profile-unified-circle.natfc-stepwise .star-unlocked.natfc-question-open .profile-twocol{
+  display:flex!important;flex-wrap:wrap!important;gap:4px!important;
+}
+.profile-unified-circle.natfc-stepwise .star-unlocked.natfc-question-open .profile-twocol input,
+.profile-unified-circle.natfc-stepwise .star-unlocked.natfc-question-open .profile-twocol select{
+  flex:1 1 55px!important;width:auto!important;max-width:100%!important;
+}
+/* All action buttons retain a round-edged appearance. */
+.profile-panel button, .globe-location-controls button, .natfc-star-controls button{border-radius:999px!important}
+@media(max-width:650px){
+ .profile-unified-circle.natfc-stepwise .star-unlocked.natfc-question-open{
+   width:clamp(150px,39vw,185px)!important;padding:14px!important;
+ }
+}
+</style>
 </body></html>
