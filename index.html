@@ -747,6 +747,21 @@ nav.tabs, section.view { display:none !important; }
  .profile-unified-circle .profile-second-row>.bmi-result {opacity:1!important;animation:none!important}
 }
 </style>
+
+<style id="natfc-sphere-motto-css">
+/* Typography orbits the profile Earth, without blocking input controls. */
+.profile-unified-circle{position:relative}
+.natfc-sphere-motto{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible}
+.natfc-sphere-motto text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:23px;font-weight:850;letter-spacing:2px;fill:#e9fff2;paint-order:stroke fill;stroke:#064a54;stroke-width:3px;stroke-linejoin:round;filter:drop-shadow(0 1px 2px #003f49)}
+.natfc-sphere-motto-mobile{display:none;pointer-events:none}
+@media(max-width:900px){
+ .natfc-sphere-motto{display:none}
+ .natfc-sphere-motto-mobile{display:block;width:min(100%,400px);height:auto;margin:-18px auto 0;z-index:3;position:relative;flex:0 0 auto}
+ .natfc-sphere-motto-mobile text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;font-weight:850;letter-spacing:.55px;fill:#fff;paint-order:stroke fill;stroke:#06536b;stroke-width:3px;filter:drop-shadow(0 2px 2px #084a5c)}
+}
+@media(max-width:650px){.natfc-sphere-motto-mobile{margin:-12px auto -8px}}
+@media print{.natfc-sphere-motto text,.natfc-sphere-motto-mobile text{filter:none}}
+</style>
 </head><body><main class="app"><header class="top"><div class="brand"><div class="mark">⚽</div><div><strong>North American Tibetan FC · 40+ NUTRITION</strong><small>Fuel well. Play strong. Recover smart.</small></div></div><div class="badge">PERSONAL TRACKER · OFFLINE READY</div></header><section aria-label="North American Tibetan FC 40 Plus Nutrition welcome" class="hero hero-upgraded">
 <div class="hero-content"><div class="eyebrow"><span class="hero-dot"></span> NORTH AMERICAN TIBETAN FC <span class="eyebrow-divider">/</span> ACTIVE LIVING 40+</div>
 <h1>Fuel your health.<br/><em>Elevate your game.</em></h1>
@@ -761,6 +776,15 @@ nav.tabs, section.view { display:none !important; }
 </div>
 <p class="globe-location-note" id="profileLocationStatus" role="status" aria-live="polite">Earth rotates until you select your location. Your precise coordinates are not displayed, stored, or sent.</p>
 <div class="profile-unified-circle" aria-label="Profile measurements in one circle">
+<!-- Curved motto follows the Earth sphere; inputs remain stationary and accessible. -->
+<svg class="natfc-sphere-motto" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+  <defs><path id="natfc-motto-orbit" d="M 500,29 A 471,471 0 1,1 499.99,29" /></defs>
+  <text><textPath href="#natfc-motto-orbit" startOffset="0%" textLength="2890" lengthAdjust="spacing">FUEL YOUR HEALTH. ✦ ELEVATE YOUR GAME. ✦ FUEL YOUR HEALTH. ✦ ELEVATE YOUR GAME. ✦ FUEL YOUR HEALTH. ✦ ELEVATE YOUR GAME. ✦ FUEL YOUR HEALTH. ✦ ELEVATE YOUR GAME. ✦</textPath></text>
+</svg>
+<svg class="natfc-sphere-motto-mobile" viewBox="0 0 400 94" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+  <defs><path id="natfc-mobile-motto-path" d="M 17,80 Q 200,-23 383,80" /></defs>
+  <text><textPath href="#natfc-mobile-motto-path" startOffset="50%" text-anchor="middle">FUEL YOUR HEALTH. ✦ ELEVATE YOUR GAME.</textPath></text>
+</svg>
 <div aria-label="Player measurements" class="profile-scroll" role="region" tabindex="0"><div class="profile-grid">
 <div class="field"><label for="playerGender">Gender</label><select id="playerGender" aria-label="Select gender"><option value="">Select gender</option><option value="male">Male</option><option value="female">Female</option></select></div>
 <div class="field"><label for="playerAge">Age <span class="unit-caption">years</span></label><input id="playerAge" inputmode="numeric" max="120" min="18" placeholder="e.g., 45" type="number"/></div>
@@ -1258,6 +1282,83 @@ resetForm();renderHistory();
     },{threshold:0.05});
     observer.observe(globe);
   }else{start();}
+})();
+</script>
+
+<style id="natfc-soccer-ball-navigation-style">
+/* The ball guides users through the profile fields without blocking editing. */
+.profile-unified-circle .natfc-guiding-ball{
+  position:absolute;left:0;top:0;width:46px;height:46px;
+  z-index:12;pointer-events:none;opacity:0;
+  display:grid;place-items:center;font-size:35px;line-height:1;
+  filter:drop-shadow(0 7px 6px rgba(0,31,45,.35));
+  transform:translate(-50%,-50%);
+}
+.profile-unified-circle .natfc-guiding-ball.is-active{opacity:1}
+.profile-unified-circle .field.natfc-ball-target{
+  outline:3px solid rgba(255,255,255,.92)!important;
+  outline-offset:3px;
+  transition:outline-color .25s ease;
+}
+@media(prefers-reduced-motion:reduce){
+  .profile-unified-circle .natfc-guiding-ball{display:none!important}
+}
+</style>
+<script id="natfc-soccer-ball-navigation-script">
+(function(){
+ 'use strict';
+ const globe=document.querySelector('.profile-unified-circle');
+ if(!globe)return;
+ const order=['playerGender','playerAge','playerWeight','playerHeight','playerSpO2',
+              'playerHemoglobin','playerSys','playerDia','playerA1c','playerCholesterol'];
+ const ball=document.createElement('span');
+ ball.className='natfc-guiding-ball';ball.textContent='⚽';ball.setAttribute('aria-hidden','true');
+ globe.appendChild(ball);
+ const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let running=null,highlighted=null;
+ function guide(fromId){
+   const idx=order.indexOf(fromId),source=document.getElementById(fromId);
+   if(idx<0||idx===order.length-1||!source)return;
+   // Only move forward on a completed value (and don't animate initial stored values).
+   if(!source.value || (source.type==='number' && !source.validity.valid))return;
+   const next=document.getElementById(order[idx+1]);
+   if(!next)return;
+   const target=next.closest('.field'),origin=source.closest('.field');
+   if(!target||!origin)return;
+   if(running){running.cancel();running=null;}
+   if(highlighted)highlighted.classList.remove('natfc-ball-target');
+   const container=globe.getBoundingClientRect();
+   const a=origin.getBoundingClientRect(),b=target.getBoundingClientRect();
+   const x1=a.left+a.width/2-container.left,y1=a.top+a.height/2-container.top;
+   const x2=b.left+b.width/2-container.left,y2=b.top+b.height/2-container.top;
+   if(reduceMotion.matches){target.classList.add('natfc-ball-target');highlighted=target;return;}
+   const peak=Math.max(45,Math.min(105,Math.abs(x2-x1)*.18+40));
+   const move=(x,y,angle,scale)=>`translate(${x-23}px, ${y-23}px) rotate(${angle}deg) scale(${scale})`;
+   ball.classList.add('is-active');
+   running=ball.animate([
+    {transform:move(x1,y1,0,.78),opacity:0,offset:0},
+    {transform:move((x1+x2)/2,(y1+y2)/2-peak,200,1.17),opacity:1,offset:.5},
+    {transform:move(x2,y2,395,.90),opacity:1,offset:.88},
+    {transform:move(x2,y2,420,1),opacity:0,offset:1}
+   ],{duration:820,easing:'ease-in-out',fill:'forwards'});
+   const anim=running;
+   anim.onfinish=function(){
+      if(running!==anim)return;
+      ball.classList.remove('is-active');ball.style.opacity='0';
+      target.classList.add('natfc-ball-target');highlighted=target;
+      setTimeout(()=>{if(highlighted===target){target.classList.remove('natfc-ball-target');highlighted=null;}},850);
+      running=null;
+      // Move keyboard focus to the next entry without automatically submitting the form.
+      next.focus({preventScroll:true});
+      if(!window.matchMedia('(max-width: 820px)').matches){
+        target.scrollIntoView({behavior:'smooth',block:'nearest',inline:'nearest'});
+      }
+   };
+ }
+ order.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.addEventListener('change',()=>guide(id));
+ });
 })();
 </script>
 </body></html>
