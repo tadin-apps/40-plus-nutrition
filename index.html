@@ -606,7 +606,118 @@ nav.tabs, section.view { display:none !important; }
   .profile-unified-circle .profile-grid > .field,
   .profile-unified-circle .profile-second-row > .field {background:rgba(255,255,255,.96)!important}
 }
-</style></head><body><main class="app"><header class="top"><div class="brand"><div class="mark">⚽</div><div><strong>North American Tibetan FC · 40+ NUTRITION</strong><small>Fuel well. Play strong. Recover smart.</small></div></div><div class="badge">PERSONAL TRACKER · OFFLINE READY</div></header><section aria-label="North American Tibetan FC 40 Plus Nutrition welcome" class="hero hero-upgraded">
+</style>
+<style id="natfc-vibrant-orbs">
+/* Vibrant, individually differentiated round controls inside the Earth profile. */
+.profile-unified-circle {
+  width:min(100%,1050px) !important;
+  min-height:1050px !important;
+  padding:112px 94px 96px !important;
+  gap:18px !important;
+  border:3px solid rgba(95,180,151,.65) !important;
+  box-shadow:inset 0 0 0 12px rgba(255,255,255,.40),0 22px 60px rgba(10,99,96,.18) !important;
+}
+.profile-unified-circle .profile-grid,
+.profile-unified-circle .profile-second-row {
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  gap:14px !important;
+  justify-items:center !important;
+}
+.profile-unified-circle .profile-grid > .field,
+.profile-unified-circle .profile-second-row > .field,
+.profile-unified-circle .profile-second-row > .bmi-result {
+  position:relative;
+  box-sizing:border-box;
+  aspect-ratio:1 / 1 !important;
+  width:100% !important;
+  max-width:195px !important;
+  min-height:0 !important;
+  border-radius:50% !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+  align-items:center !important;
+  gap:7px !important;
+  padding:19px 14px !important;
+  overflow:hidden !important;
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  border:2px solid rgba(255,255,255,.92) !important;
+  box-shadow:0 0 0 3px var(--orb-stroke,rgba(66,170,143,.42)),
+             inset 0 5px 18px rgba(255,255,255,.82),
+             0 9px 24px rgba(16,69,61,.15) !important;
+  background:var(--orb-bg,linear-gradient(145deg,#d7fbef,#75d7b6)) !important;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.profile-unified-circle .profile-grid > .field:nth-child(5n+1),
+.profile-unified-circle .profile-second-row > .field:nth-child(5n+1) {--orb-bg:linear-gradient(145deg,#dbfff2 2%,#73e2c0 100%);--orb-stroke:#29b98b}
+.profile-unified-circle .profile-grid > .field:nth-child(5n+2),
+.profile-unified-circle .profile-second-row > .field:nth-child(5n+2) {--orb-bg:linear-gradient(145deg,#e1f0ff 2%,#8cbbfc 100%);--orb-stroke:#5293e4}
+.profile-unified-circle .profile-grid > .field:nth-child(5n+3),
+.profile-unified-circle .profile-second-row > .field:nth-child(5n+3) {--orb-bg:linear-gradient(145deg,#fff0e0 2%,#ffc184 100%);--orb-stroke:#f3a44a}
+.profile-unified-circle .profile-grid > .field:nth-child(5n+4),
+.profile-unified-circle .profile-second-row > .field:nth-child(5n+4) {--orb-bg:linear-gradient(145deg,#f3e7ff 2%,#ccadf6 100%);--orb-stroke:#a77cdb}
+.profile-unified-circle .profile-grid > .field:nth-child(5n+5),
+.profile-unified-circle .profile-second-row > .field:nth-child(5n+5) {--orb-bg:linear-gradient(145deg,#ffe6f0 2%,#f6a9c9 100%);--orb-stroke:#e97ba9}
+.profile-unified-circle .profile-grid > .field:focus-within,
+.profile-unified-circle .profile-second-row > .field:focus-within {
+  box-shadow:0 0 0 4px #075c54,0 13px 28px rgba(16,69,61,.25) !important;
+  transform:translateY(-2px);
+}
+.profile-unified-circle .field > label {color:#163e3c !important;font-size:13px !important;font-weight:750 !important;text-align:center !important;line-height:1.16 !important}
+.profile-unified-circle .field .unit-caption {font-weight:600 !important;color:#335e65 !important;font-size:10px !important}
+.profile-unified-circle .field input,
+.profile-unified-circle .field select {
+  color:#123d3a !important;background:rgba(255,255,255,.45) !important;
+  border:1px solid rgba(255,255,255,.7) !important;
+  min-width:0 !important;text-align:center !important;
+  border-radius:999px !important;font-size:16px !important;
+  height:37px !important;padding:4px 3px !important;
+  width:100% !important;
+}
+.profile-unified-circle .profile-twocol {width:100% !important;display:flex !important;gap:4px !important;align-items:center !important}
+.profile-unified-circle .profile-twocol input {flex:1 1 60% !important;min-width:0 !important}
+.profile-unified-circle .profile-twocol select {flex:0 1 40% !important;width:42% !important;font-size:13px !important}
+.profile-unified-circle .field > small {display:none !important}
+.profile-unified-circle .profile-second-row > .bmi-result {grid-column:auto !important;--orb-stroke:#11a67d;--orb-bg:linear-gradient(145deg,#dbfff0 0%,#80dbb4 100%);min-height:0 !important;text-align:center !important}
+.profile-unified-circle .bmi-result strong {font-size:34px !important;color:#074c44 !important}
+.profile-unified-circle .bmi-result small {font-size:11px !important;line-height:1.2 !important;color:#194f48 !important}
+.profile-unified-circle .bmi-result small:last-child {display:none!important}
+@media(max-width:900px){
+  .profile-unified-circle {width:100% !important;min-height:0 !important;aspect-ratio:auto !important;border-radius:44px !important;padding:36px 24px !important;gap:22px !important}
+  .profile-unified-circle .profile-grid,.profile-unified-circle .profile-second-row {grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:16px !important}
+}
+@media(max-width:650px){
+  .profile-unified-circle {border-radius:32px !important;padding:24px 12px !important;gap:17px !important}
+  .profile-unified-circle .profile-grid,.profile-unified-circle .profile-second-row {grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:15px 12px !important}
+  .profile-unified-circle .profile-grid > .field:first-child {grid-column:auto !important}
+  .profile-unified-circle .profile-second-row > .bmi-result {grid-column:auto !important}
+  .profile-unified-circle .profile-grid > .field,.profile-unified-circle .profile-second-row > .field,.profile-unified-circle .profile-second-row > .bmi-result {width:100% !important;max-width:205px !important;padding:13px 9px !important;min-height:0 !important}
+  .profile-unified-circle .field > label {font-size:12px !important}
+  .profile-unified-circle .field input,.profile-unified-circle .field select {font-size:16px !important;height:36px !important}
+}
+@media(max-width:360px){.profile-unified-circle .profile-grid,.profile-unified-circle .profile-second-row{gap:10px !important}.profile-unified-circle{padding:19px 8px !important}.profile-unified-circle .profile-grid>.field,.profile-unified-circle .profile-second-row>.field{padding:10px 7px !important}}
+@media(prefers-reduced-motion:reduce){.profile-unified-circle .field{transition:none !important}}
+</style>
+
+<style id="natfc-location-globe-style">
+/* Optional location-driven globe appearance. No location data is transmitted or persisted. */
+.profile-unified-circle{--globe-rotate:0deg;--globe-lat:50%;--globe-hue:0deg; background:radial-gradient(circle at 28% 20%,#d5fff5 0%,#5cbcd1 27%,#137eaa 54%,#073f77 78%,#062b55 100%) !important; box-shadow:inset -25px -30px 65px rgba(2,29,68,.35),inset 15px 14px 40px rgba(218,255,255,.5),0 22px 60px rgba(10,99,96,.19)!important;}
+.profile-unified-circle::before{background-size:cover!important;background-position:var(--globe-lat) 50%!important;opacity:.61!important;filter:hue-rotate(var(--globe-hue)) saturate(1.45) contrast(1.1);transition:background-position .9s ease, filter .9s ease, opacity .9s ease}
+.profile-unified-circle::after{background:radial-gradient(circle at 25% 18%,rgba(241,255,255,.42) 0%,transparent 36%),radial-gradient(circle at 75% 80%,rgba(0,17,55,.42),transparent 54%)!important}
+.globe-location-controls{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:13px auto 8px;padding:0 8px;max-width:800px}
+.globe-location-controls button{padding:11px 17px;min-height:44px;border-radius:999px;border:1px solid #91c5bd;font-size:14px;font-weight:750;cursor:pointer}
+.globe-location-controls .loc-primary{background:#0c665e;color:white;border-color:#0c665e}
+.globe-location-controls .loc-secondary{background:#edf8f5;color:#175d56}
+.globe-location-controls button:focus-visible{outline:3px solid #0a7d6c;outline-offset:3px}
+.globe-location-note{font-size:12px;text-align:center;color:#355e60;line-height:1.5;max-width:630px;margin:3px auto 12px;padding:0 8px}
+.globe-location-note[role="status"]{min-height:20px}
+.profile-unified-circle.location-active{border-color:#46daf4!important}
+.profile-unified-circle.location-active .profile-grid>.field,.profile-unified-circle.location-active .profile-second-row>.field{box-shadow:0 0 0 3px var(--orb-stroke,rgba(66,170,143,.42)),inset 0 5px 18px rgba(255,255,255,.82),0 9px 24px rgba(16,69,61,.2)!important}
+@media(max-width:650px){.globe-location-controls{gap:7px}.globe-location-controls button{flex:1 1 140px}.profile-unified-circle::before{opacity:.31!important}}
+@media(prefers-reduced-motion:reduce){.profile-unified-circle::before{transition:none!important}}
+</style>
+</head><body><main class="app"><header class="top"><div class="brand"><div class="mark">⚽</div><div><strong>North American Tibetan FC · 40+ NUTRITION</strong><small>Fuel well. Play strong. Recover smart.</small></div></div><div class="badge">PERSONAL TRACKER · OFFLINE READY</div></header><section aria-label="North American Tibetan FC 40 Plus Nutrition welcome" class="hero hero-upgraded">
 <div class="hero-content"><div class="eyebrow"><span class="hero-dot"></span> NORTH AMERICAN TIBETAN FC <span class="eyebrow-divider">/</span> ACTIVE LIVING 40+</div>
 <h1>Fuel your health.<br/><em>Elevate your game.</em></h1>
 <p>A focused wellness profile for players 40+. Track your measurements and understand changes over time.</p>
@@ -614,6 +725,11 @@ nav.tabs, section.view { display:none !important; }
 <div aria-hidden="true" class="hero-art"><div class="hero-art-ring"><div class="hero-field"><span class="field-mid"></span><span class="field-circle"></span><span class="field-goal field-goal-top"></span><span class="field-goal field-goal-bottom"></span></div><span class="hero-ball">⚽</span></div><div class="hero-art-label">STRONGER, EVERY SEASON <span>✦</span></div></div>
 </section><section aria-labelledby="profileTitle" class="profile-panel">
 <div class="profile-header"><div><h2 id="profileTitle">Profile</h2><p>Track your key measurements. BMI calculates instantly from height and weight. Age and gender are saved for your profile and context.</p></div><div class="profile-header-meta"><span class="pill">Private · Saved on this device</span><span class="bmi-live-pill" aria-live="polite">Live BMI: <strong id="playerBmiLive">—</strong></span></div></div>
+<div class="globe-location-controls" aria-label="Optional globe personalization">
+<button class="loc-primary" id="useProfileLocation" type="button">🌍 Use my location</button>
+<button class="loc-secondary" id="resetProfileGlobe" type="button">Reset globe</button>
+</div>
+<p class="globe-location-note" id="profileLocationStatus" role="status" aria-live="polite">Optional: Allow location access to shift the Earth globe's appearance for your general region. Your exact location is not displayed, stored, or sent by this app.</p>
 <div class="profile-unified-circle" aria-label="Profile measurements in one circle">
 <div aria-label="Player measurements" class="profile-scroll" role="region" tabindex="0"><div class="profile-grid">
 <div class="field"><label for="playerGender">Gender</label><select id="playerGender" aria-label="Select gender"><option value="">Select gender</option><option value="male">Male</option><option value="female">Female</option><option value="nonbinary">Non-binary</option><option value="other">Another identity</option><option value="private">Prefer not to say</option></select></div>
@@ -632,7 +748,7 @@ nav.tabs, section.view { display:none !important; }
 <div aria-live="polite" class="bmi-result" role="status"><small>Body mass index (BMI) · Auto-calculated</small><strong id="playerBmi">—</strong><small id="playerBmiStatus">Enter weight and height to calculate</small><small style="display:block;margin-top:5px">BMI = weight (kg) ÷ height (m)² · Age and gender do not change the adult BMI formula.</small></div>
 </div>
 </div><!-- end single profile circle -->
-<p class="tiny muted" style="text-align:center;margin:0 0 10px">Earth image: NASA Blue Marble</p>
+<p class="tiny muted" style="text-align:center;margin:0 0 10px">Earth-inspired globe • NASA Blue Marble background</p>
 <div class="profile-actions"><button class="primary" id="savePlayerProfile" type="button">Submit</button><button class="secondary" id="clearPlayerProfile" type="button">Clear</button><span>BMI is an adult screening measure, not a diagnosis or a fitness clearance. Age and gender do not change the standard adult BMI formula; they may inform clinical interpretation.</span></div>
 <section aria-live="polite" class="profile-insights" hidden="" id="profileInsights">
 <div class="profile-insights-head"><div><span class="snapshot-eyebrow">NATFC · Wellness dashboard</span><h3>✦ Your health snapshot</h3><p id="profileSavedNotice">Saved measurements and reference ranges</p></div><span class="pill">On-device history</span></div>
@@ -979,6 +1095,49 @@ resetForm();renderHistory();
  $('activitySave').addEventListener('click',()=>{render();});
  $('activityClear').addEventListener('click',()=>{render();setResult('CHECK NOT COMPLETED','Enter your pre-activity symptoms and measurements to review.','#fff9e9','#eed49a')});
  render();
+})();
+</script>
+
+<script id="natfc-geolocation-globe">
+(function(){
+  'use strict';
+  var button=document.getElementById('useProfileLocation');
+  var reset=document.getElementById('resetProfileGlobe');
+  var globe=document.querySelector('.profile-unified-circle');
+  var status=document.getElementById('profileLocationStatus');
+  if(!button||!reset||!globe||!status)return;
+  var defaultMessage='Optional: Allow location access to shift the Earth globe’s appearance for your general region. Your exact location is not displayed, stored, or sent by this app.';
+  function restore(){
+    globe.classList.remove('location-active');
+    globe.style.removeProperty('--globe-lat');
+    globe.style.removeProperty('--globe-hue');
+    status.textContent='Globe reset. '+defaultMessage;
+    button.disabled=false;
+  }
+  reset.addEventListener('click',restore);
+  button.addEventListener('click',function(){
+    if(!navigator.geolocation){status.textContent='Location is unavailable in this browser. The standard Earth theme remains available.';return;}
+    button.disabled=true;
+    status.textContent='Requesting permission to personalize your globe…';
+    navigator.geolocation.getCurrentPosition(function(position){
+      // Approximate longitude shifts the globe image; latitude selects climate tint.
+      // This is a decorative globe, not a map pinpoint or actual satellite view.
+      var lon=position.coords.longitude;
+      var lat=position.coords.latitude;
+      if(!Number.isFinite(lon)||!Number.isFinite(lat)){restore();return;}
+      var positionPct=Math.max(5,Math.min(95,((lon+180)/360)*100));
+      var zone=Math.abs(lat)<23.5?'tropical':Math.abs(lat)<66.5?'temperate':'polar';
+      var hue=zone==='tropical'?-8:zone==='polar'?13:0;
+      globe.style.setProperty('--globe-lat',positionPct.toFixed(1)+'%');
+      globe.style.setProperty('--globe-hue',hue+'deg');
+      globe.classList.add('location-active');
+      status.textContent='🌐 Globe personalized for your '+(lat>=0?'Northern':'Southern')+' Hemisphere ('+zone+' region). Decorative view only. Precise location was not saved or shared.';
+      button.disabled=false;
+    },function(err){
+      button.disabled=false;
+      status.textContent=err&&err.code===1?'Location permission was declined. Your globe still works with the default Earth theme.':'Unable to determine location. Your globe stays in its default Earth theme.';
+    },{enableHighAccuracy:false,timeout:9000,maximumAge:300000});
+  });
 })();
 </script>
 </body></html>
