@@ -259,6 +259,11 @@ body{background:linear-gradient(180deg,#fafbfb 0%,#f4f6f5 520px,#f5f6f7 100%);fo
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 @media print{body{background:#fff}.hero-upgraded{box-shadow:none}.profile-panel,.profile-insights,.card{box-shadow:none}}
 
+
+/* Five profile controls, led by gender, share a single swipeable row. */
+.profile-grid{grid-template-columns:minmax(150px,1.25fr) minmax(90px,.7fr) minmax(165px,1.3fr) minmax(165px,1.3fr) minmax(185px,1.45fr)!important;min-width:860px}
+.profile-grid>.field:nth-child(5){grid-column:auto}
+@media(max-width:950px){.profile-grid{grid-template-columns:minmax(150px,1.25fr) minmax(90px,.7fr) minmax(165px,1.3fr) minmax(165px,1.3fr) minmax(185px,1.45fr)!important}}
 </style></head><body><main class="app"><header class="top"><div class="brand"><div class="mark">⚽</div><div><strong>North American Tibetan FC · 40+ NUTRITION</strong><small>Fuel well. Play strong. Recover smart.</small></div></div><div class="badge">PERSONAL TRACKER · OFFLINE READY</div></header><section aria-label="North American Tibetan FC 40 Plus Nutrition welcome" class="hero hero-upgraded">
 <div class="hero-content"><div class="eyebrow"><span class="hero-dot"></span> NORTH AMERICAN TIBETAN FC <span class="eyebrow-divider">/</span> ACTIVE LIVING 40+</div>
 <h1>Fuel your health.<br/><em>Elevate your game.</em></h1>
@@ -266,23 +271,23 @@ body{background:linear-gradient(180deg,#fafbfb 0%,#f4f6f5 520px,#f5f6f7 100%);fo
 <div class="hero-tags"><span>🥗 Nutrition</span><span>🫀 Wellness checks</span><span>Match day</span><span>📈 Progress</span></div></div>
 <div aria-hidden="true" class="hero-art"><div class="hero-art-ring"><div class="hero-field"><span class="field-mid"></span><span class="field-circle"></span><span class="field-goal field-goal-top"></span><span class="field-goal field-goal-bottom"></span></div><span class="hero-ball">⚽</span></div><div class="hero-art-label">STRONGER, EVERY SEASON <span>✦</span></div></div>
 </section><section aria-labelledby="profileTitle" class="profile-panel">
-<div class="profile-header"><div><h2 id="profileTitle">My player profile</h2><p>Track your key measurements. BMI calculates instantly as you enter weight and height—no need to tap Submit.</p></div><span class="pill">Private · Saved on this device</span></div>
+<div class="profile-header"><div><h2 id="profileTitle">My player profile</h2><p>Track your key measurements. BMI calculates instantly from height and weight. Age and gender are saved for your profile and context.</p></div><span class="pill">Private · Saved on this device</span></div>
 <div aria-label="Player measurements, scroll horizontally on smaller screens" class="profile-scroll" role="region" tabindex="0"><div class="profile-grid">
+<div class="field"><label for="playerGender">Gender</label><select id="playerGender" aria-label="Select gender"><option value="">Select gender</option><option value="male">Male</option><option value="female">Female</option><option value="nonbinary">Non-binary</option><option value="other">Another identity</option><option value="private">Prefer not to say</option></select></div>
 <div class="field"><label for="playerAge">Age (years)</label><input id="playerAge" inputmode="numeric" max="120" min="18" placeholder="e.g., 45" type="number"/></div>
 <div class="field"><label for="playerWeight">Weight</label><div class="profile-twocol"><input id="playerWeight" inputmode="decimal" min="1" placeholder="e.g., 80" step="0.1" type="number"/><select aria-label="Weight unit" id="playerWeightUnit"><option value="kg">kg</option><option value="lb">lb</option></select></div></div>
 <div class="field"><label for="playerHeight">Height</label><div class="profile-twocol"><input id="playerHeight" inputmode="decimal" min="1" placeholder="e.g., 175" step="0.1" type="number"/><select aria-label="Height unit" id="playerHeightUnit"><option value="cm">cm</option><option value="in">inches</option></select></div></div>
 <div class="field"><label for="playerSpO2">🫁 Blood oxygen (SpO₂ %)</label><input aria-describedby="playerSpO2Note" id="playerSpO2" inputmode="numeric" max="100" min="50" placeholder="e.g., 98" step="1" type="number"/><small class="tiny muted" id="playerSpO2Note">Enter a fingertip oximeter reading; optional. Not a fitness clearance.</small></div>
 </div></div>
-<p class="profile-swipe-hint">↔ Swipe across the first row to view Age · Weight · Height · Blood oxygen.</p>
+<p class="profile-swipe-hint">↔ Swipe across the first row to view Gender · Age · Weight · Height · Blood oxygen.</p>
 <div aria-label="Additional player health measurements" class="profile-second-row">
-<div class="field"><label for="playerGender">Gender</label><select id="playerGender" aria-label="Select gender"><option value="">Select gender</option><option value="male">Male</option><option value="female">Female</option><option value="nonbinary">Non-binary</option><option value="other">Another identity</option><option value="private">Prefer not to say</option></select></div>
 <div class="field"><label for="playerHemoglobin">🩸 Hemoglobin (Hb, g/dL)</label><input id="playerHemoglobin" type="number" inputmode="decimal" min="3" max="25" step="0.1" placeholder="e.g., 14.5"/><small class="tiny muted">From a blood test; different from HbA1c.</small></div>
 <div class="field"><label for="playerSys">🩺 Blood pressure · Systolic (mmHg)</label><input id="playerSys" inputmode="numeric" max="260" min="50" placeholder="e.g., 120" step="1" type="number"/></div>
 <div class="field"><label for="playerDia">🩺 Blood pressure · Diastolic (mmHg)</label><input id="playerDia" inputmode="numeric" max="160" min="30" placeholder="e.g., 80" step="1" type="number"/></div>
 <div class="field"><label for="playerA1c">🧪 HbA1c (%)</label><input id="playerA1c" inputmode="decimal" max="20" min="3" placeholder="e.g., 5.7" step="0.1" type="number"/><small class="tiny muted">Enter your latest laboratory result, if available.</small></div>
-<div aria-live="polite" class="bmi-result" role="status"><small>Body mass index (BMI) · Auto-calculated</small><strong id="playerBmi">—</strong><small id="playerBmiStatus">Enter weight and height</small><small style="display:block;margin-top:5px">BMI = weight (kg) ÷ height (m)² · Age does not change the formula.</small></div>
+<div aria-live="polite" class="bmi-result" role="status"><small>Body mass index (BMI) · Auto-calculated</small><strong id="playerBmi">—</strong><small id="playerBmiStatus">Enter weight and height</small><small style="display:block;margin-top:5px">BMI = weight (kg) ÷ height (m)² · Age and gender do not change the adult BMI formula.</small></div>
 </div>
-<div class="profile-actions"><button class="primary" id="savePlayerProfile" type="button">Submit</button><button class="secondary" id="clearPlayerProfile" type="button">Clear profile</button><span>BMI is an adult screening measure, not a diagnosis or a fitness clearance. Age is not part of the BMI formula.</span></div>
+<div class="profile-actions"><button class="primary" id="savePlayerProfile" type="button">Submit</button><button class="secondary" id="clearPlayerProfile" type="button">Clear</button><span>BMI is an adult screening measure, not a diagnosis or a fitness clearance. Age and gender do not change the standard adult BMI formula; they may inform clinical interpretation.</span></div>
 <section aria-live="polite" class="profile-insights" hidden="" id="profileInsights">
 <div class="profile-insights-head"><div><span class="snapshot-eyebrow">NATFC · Wellness dashboard</span><h3>✦ Your health snapshot</h3><p id="profileSavedNotice">Saved measurements and reference ranges</p></div><span class="pill">On-device history</span></div>
 <div class="profile-range-cards" id="profileRangeCards"></div>
