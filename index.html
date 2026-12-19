@@ -2509,4 +2509,96 @@ resetForm();renderHistory();
   text-shadow:0 1px 5px #06122d,0 0 9px #06122d!important;
 }
 </style>
+
+<style id="natfc-bmi-bright-sparkle-2026">
+/* High-contrast, bold BMI readout with restrained celestial sparkle. */
+.profile-unified-circle .bmi-result #playerBmi,
+#playerBmi {
+  color:#c8ff66 !important;
+  font-size:clamp(37px, 4.4vw, 55px) !important;
+  font-weight:950 !important;
+  line-height:1.04 !important;
+  letter-spacing:-.035em !important;
+  -webkit-text-stroke:.35px rgba(255,255,245,.45);
+  text-shadow:0 0 3px rgba(255,255,255,.95),0 0 10px rgba(183,255,101,.9),0 0 23px rgba(106,255,150,.75) !important;
+  animation:natfcBmiSparkle 3.6s ease-in-out infinite;
+}
+.profile-unified-circle .bmi-result small:first-child{
+  font-weight:850 !important;
+  color:#eeffbc !important;
+  text-shadow:0 0 7px rgba(182,255,93,.6);
+}
+@keyframes natfcBmiSparkle{
+  0%,100%{filter:brightness(1);text-shadow:0 0 3px #fff,0 0 9px rgba(170,255,111,.8),0 0 17px rgba(116,254,152,.55)}
+  45%{filter:brightness(1.45);text-shadow:0 0 5px #fff,0 0 15px rgba(215,255,129,1),0 0 33px rgba(119,255,166,.95)}
+  52%{filter:brightness(1.05)}
+  60%{filter:brightness(1.65);text-shadow:0 0 7px #fff,0 0 18px rgba(225,255,177,1),0 0 39px rgba(119,255,166,.9)}
+}
+@media(prefers-reduced-motion:reduce){#playerBmi{animation:none !important}}
+</style>
+
+<style id="natfc-health-snapshot-goal-net-2026">
+/* Soccer goal frame around the Health Snapshot; net behind readable cards. */
+#profileInsights.profile-insights{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:clamp(17px,3.4vw,38px);
+  border:5px solid #eaf3fc!important;border-radius:15px!important;
+  background:linear-gradient(170deg,rgba(6,18,40,.97),rgba(12,32,59,.97))!important;
+  box-shadow:inset 0 0 0 2px rgba(141,173,202,.72),0 16px 40px rgba(0,0,0,.30),0 0 20px rgba(211,234,255,.15)!important;
+}
+/* Receding net pattern, kept subtle enough to never compete with reading text. */
+#profileInsights.profile-insights::before{
+  content:"";position:absolute;inset:8px;z-index:0;pointer-events:none;
+  background-image:
+    repeating-linear-gradient(0deg,transparent 0 28px,rgba(201,226,246,.12) 29px,transparent 30px),
+    repeating-linear-gradient(90deg,transparent 0 28px,rgba(201,226,246,.12) 29px,transparent 30px);
+  mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.6) 65%,rgba(0,0,0,.30));
+}
+#profileInsights.profile-insights::after{
+  content:"";position:absolute;inset:5px;z-index:0;pointer-events:none;
+  border-top:7px solid #f8fcff;border-left:3px solid rgba(236,246,255,.77);
+  border-right:3px solid rgba(236,246,255,.77);border-radius:6px 6px 0 0;
+  box-shadow:0 3px 5px rgba(190,224,255,.16);
+}
+#profileInsights.profile-insights>*{position:relative;z-index:1;}
+#profileInsights .profile-insights-head{
+  background:rgba(7,25,50,.94)!important;
+  border:1px solid rgba(192,223,251,.43)!important;
+  border-radius:12px!important;
+  padding:clamp(16px,2.4vw,24px)!important;
+}
+#profileInsights .profile-insights-head h3{
+  color:#fff!important;font-size:clamp(22px,3vw,30px)!important;
+  font-weight:850!important;line-height:1.2!important;letter-spacing:-.02em!important;
+}
+#profileInsights .snapshot-eyebrow{color:#b9ecff!important;font-size:12px!important;letter-spacing:.1em!important;}
+#profileInsights #profileSavedNotice{color:#e1edfa!important;font-size:13px!important;line-height:1.55!important;}
+#profileInsights .profile-range-card,#profileInsights .profile-trend-item{
+  background:rgba(9,25,49,.97)!important;
+  border:1px solid rgba(171,204,240,.42)!important;
+  box-shadow:0 4px 15px rgba(0,0,0,.20)!important;
+}
+#profileInsights .snapshot-metric-title,#profileInsights .snapshot-value,
+#profileInsights .profile-trend-item h4{color:#fff!important;font-weight:800!important;}
+#profileInsights .snapshot-reference,#profileInsights .profile-range-card details,
+#profileInsights .profile-range-card details p,#profileInsights .profile-trend-item p{
+  color:#d4e4f5!important;font-size:12px!important;line-height:1.5!important;
+}
+#profileInsights .snapshot-unit{color:#d7ebff!important;}
+#profileInsights .profile-range-card summary{color:#b0e6ff!important;}
+#profileInsights .profile-chart-head{border-top-color:rgba(194,222,249,.4)!important;}
+#profileInsights .profile-chart-head h3{color:#fff!important;font-weight:800!important;}
+#profileInsights .profile-chart-head p{color:#dbe8f9!important;font-size:13px!important;}
+#profileInsights .trend-legend,#profileInsights .trend-legend-item{
+  color:#e9f3ff!important;background:rgba(11,30,55,.88)!important;
+}
+#profileInsights .profile-medical-note{background:rgba(11,32,57,.97)!important;color:#e3eefa!important;border-color:rgba(157,191,226,.4)!important;}
+#profileInsights .profile-sources{color:#dae8f8!important;line-height:1.6!important;}
+#profileInsights .profile-sources a{color:#9cddff!important;text-decoration:underline;}
+@media(max-width:650px){
+  #profileInsights.profile-insights{padding:14px 10px!important;border-width:4px!important;}
+  #profileInsights .profile-insights-head{padding:16px 12px!important;}
+  #profileInsights .snapshot-reference{font-size:11px!important;}
+}
+</style>
 </body></html>
