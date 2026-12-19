@@ -891,6 +891,96 @@ body::after {
 @media(prefers-reduced-motion:reduce){body::after{animation:none;opacity:.52;}}
 @media print{body{background:#fff!important;color:#111!important}body::before,body::after{display:none!important}}
 </style>
+
+<style id="natfc-snapshot-visibility-fix-2026">
+/* High-contrast health snapshot: clear text on dark cards and readable status pills. */
+#profileInsights .profile-range-card,
+#profileInsights .profile-trend-item {
+  background:#10243c !important;
+  border:1px solid #547292 !important;
+  box-shadow:0 6px 18px rgba(0,0,0,.20) !important;
+}
+#profileInsights .profile-range-card .snapshot-metric-title {
+  color:#ffffff !important;
+  font-size:clamp(13px,1.25vw,15px) !important;
+  font-weight:850 !important;
+  line-height:1.4 !important;
+}
+#profileInsights .profile-range-card .snapshot-value {
+  color:#ffffff !important;
+  font-size:clamp(28px,3.0vw,36px) !important;
+  font-weight:900 !important;
+  margin-top:16px !important;
+  margin-bottom:12px !important;
+  letter-spacing:0 !important;
+}
+#profileInsights .profile-range-card .snapshot-unit {
+  color:#d4ecff !important;
+  font-size:12px !important;
+  font-weight:750 !important;
+}
+#profileInsights .profile-range-card .reading-label {
+  display:inline-flex !important;
+  align-items:center !important;
+  max-width:100% !important;
+  min-height:27px !important;
+  white-space:normal !important;
+  line-height:1.3 !important;
+  font-size:12px !important;
+  font-weight:850 !important;
+  padding:5px 11px !important;
+  border:1px solid transparent !important;
+  text-shadow:none !important;
+}
+#profileInsights .profile-range-card .reading-label.neutral {
+  background:#263e59 !important; color:#ffffff !important;
+  border-color:#7895b8 !important;
+}
+#profileInsights .profile-range-card .reading-label.ok {
+  background:#143d35 !important; color:#a7ffe2 !important;
+  border-color:#49b996 !important;
+}
+#profileInsights .profile-range-card .reading-label.caution {
+  background:#513b19 !important; color:#ffe4a0 !important;
+  border-color:#c49a4f !important;
+}
+#profileInsights .profile-range-card .reading-label.high {
+  background:#542a30 !important; color:#ffd3d1 !important;
+  border-color:#c47a7d !important;
+}
+#profileInsights .profile-range-card .snapshot-reference {
+  color:#eaf3ff !important;
+  font-size:12px !important;
+  font-weight:650 !important;
+  line-height:1.55 !important;
+  border-top:1px solid #5a718c !important;
+}
+#profileInsights .profile-range-card summary {
+  color:#8fe0ff !important;
+  font-size:12px !important;
+  font-weight:800 !important;
+}
+#profileInsights .profile-range-card details p,
+#profileInsights .profile-trend-item p,
+#profileInsights .trend-chart-caption,
+#profileInsights .trend-legend-item,
+#profileInsights .trend-legend-item strong {
+  color:#e6f2ff !important;
+}
+#profileInsights .trend-legend-item .trend-legend-line {border-top-color:#68e0bb !important;}
+#profileInsights .trend-legend-item .trend-legend-grid {border-top-color:#a5bad2 !important;}
+#profileInsights .profile-trend-item h4 {color:#ffffff !important;font-size:15px !important;font-weight:800 !important;}
+#profileInsights .profile-chart-head h3 {color:#ffffff !important;}
+#profileInsights .profile-chart-head p {color:#e8f1fc !important;}
+#profileInsights .profile-insights-head p {color:#eff7ff !important;}
+#profileInsights .snapshot-icon {background:#eaf5ff !important;color:#0e2948 !important;}
+@media(max-width:650px){
+  #profileInsights .profile-range-card .snapshot-metric-title{font-size:12px !important;}
+  #profileInsights .profile-range-card .snapshot-value{font-size:27px !important;}
+  #profileInsights .profile-range-card .reading-label{font-size:11px !important;}
+  #profileInsights .profile-range-card .snapshot-reference{font-size:11px !important;}
+}
+</style>
 </head><body><main class="app"><header class="top"><div class="brand"><div class="mark">⚽</div><div><strong>North American Tibetan FC · 40+ NUTRITION</strong><small>Fuel well. Play strong. Recover smart.</small></div></div><div class="badge">PERSONAL TRACKER · OFFLINE READY</div></header>
 <section class="natfc-welcome-copy" aria-label="North American Tibetan FC welcome">
   <p class="natfc-welcome-description">A focused wellness for players 40+. Track your measurements and understand changes over time.</p>
@@ -906,7 +996,6 @@ body::after {
 <p aria-live="polite" class="globe-location-note" id="profileLocationStatus" role="status">Earth rotates until you select your location. Your precise coordinates are not displayed, stored, or sent.</p>
 <div class="natfc-star-controls" aria-live="polite">
   <span id="natfcStarProgress">Star 1 of 11 · Answer each question to reveal the next star.</span>
-  <button type="button" id="natfcNextStar" class="natfc-star-next">Skip / Next star ✦</button>
   <button type="button" id="natfcSoundToggle" class="natfc-sound-toggle" aria-pressed="true" title="Turn sound effects on or off">🔊 Sound on</button>
   <span id="natfcSoundStatus" role="status" aria-live="polite" style="font-size:12px; color:#195b51; display:inline-block; margin-left:7px"></span>
 </div>
@@ -1404,12 +1493,49 @@ resetForm();renderHistory();
   var globe = document.querySelector('.profile-unified-circle');
   var nextButton = document.getElementById('natfcNextStar');
   var progress = document.getElementById('natfcStarProgress');
+  // Each question owns its own small Add / Skip controls, not the audio toolbar.
   if (!globe) return;
   var ids = ['playerGender','playerAge','playerWeight','playerHeight','playerSpO2',
              'playerHemoglobin','playerSys','playerDia','playerA1c','playerCholesterol'];
   var stars = ids.map(function (id) { return document.getElementById(id).closest('.field'); });
   var bmiStar = globe.querySelector('.profile-second-row > .bmi-result');
   stars.push(bmiStar);
+  var actions = stars.map(function(star, index) {
+    if (!star) return null;
+    var row = document.createElement('div');
+    row.className = 'natfc-question-actions';
+    if (index < ids.length) {
+      var add = document.createElement('button');
+      add.type = 'button'; add.className = 'natfc-question-add';
+      add.textContent = 'Add ✓';
+      add.setAttribute('aria-label', 'Add answer and go to next question');
+      add.addEventListener('click', function(event) {
+        event.stopPropagation();
+        if (index === current && hasValidValue(index)) revealNext(false);
+      });
+      var skip = document.createElement('button');
+      skip.type = 'button'; skip.className = 'natfc-question-skip';
+      skip.textContent = 'Skip →';
+      skip.setAttribute('aria-label', 'Skip this question');
+      skip.addEventListener('click', function(event) {
+        event.stopPropagation();
+        if (index === current) revealNext(false);
+      });
+      row.append(add, skip);
+    } else {
+      var done = document.createElement('button');
+      done.type = 'button'; done.className = 'natfc-question-add';
+      done.textContent = 'Save ✓';
+      done.setAttribute('aria-label', 'Save health profile');
+      done.addEventListener('click', function(event) {
+        event.stopPropagation();
+        document.getElementById('savePlayerProfile')?.click();
+      });
+      row.appendChild(done);
+    }
+    star.appendChild(row);
+    return row;
+  });
   var current = 0;
   var timer;
   function hasValidValue(index) {
@@ -1425,6 +1551,11 @@ resetForm();renderHistory();
       star.classList.toggle('star-unlocked', revealed);
       if (!revealed) star.classList.remove('natfc-question-open');
       star.setAttribute('aria-hidden', revealed ? 'false' : 'true');
+      if (actions[index]) {
+        actions[index].hidden = !revealed || !star.classList.contains('natfc-question-open');
+        var add = actions[index].querySelector('.natfc-question-add');
+        if (add && index < ids.length) add.disabled = !hasValidValue(index);
+      }
       if (index < ids.length) {
         star.setAttribute('aria-label', 'Question ' + (index + 1) + ': ' + (star.querySelector('label')?.textContent || '').trim() + '. Activate to enter your answer.');
         if (revealed && !star.classList.contains('natfc-question-open')) {
@@ -1440,10 +1571,6 @@ resetForm();renderHistory();
     if (progress) progress.textContent = current >= ids.length
       ? 'Final star · Your BMI calculates automatically.'
       : 'Star ' + (current + 1) + ' of 11 · Complete this field or choose Next.';
-    if (nextButton) {
-      nextButton.hidden = current >= ids.length;
-      nextButton.textContent = hasValidValue(current) ? 'Next star ✦' : 'Skip / Next star ✦';
-    }
   }
   function revealNext(moveFocus) {
     if (current >= ids.length) return;
@@ -1461,6 +1588,7 @@ resetForm();renderHistory();
     function openAnswer() {
       if (current !== index || star.classList.contains('natfc-question-open')) return;
       star.classList.add('natfc-question-open');
+      if (actions[index]) actions[index].hidden = false;
       star.removeAttribute('role');star.removeAttribute('tabindex');
       // The star is the question trigger; the native control supplies the answer.
       element.focus({preventScroll:true});
@@ -1495,23 +1623,14 @@ resetForm();renderHistory();
         event.preventDefault();openAnswer();
       }
     });
-    element.addEventListener('change',function () {
-      if (current === index && hasValidValue(index)) {
-        clearTimeout(timer);
-        timer = setTimeout(function(){revealNext(false);}, 6600);
-      }
-    });
-    // Respond to number entry when users press Tab or Enter, but avoid advancing mid-typing.
-    element.addEventListener('blur',function () {
-      if (current === index && hasValidValue(index)) {
-        clearTimeout(timer);
-        timer = setTimeout(function(){revealNext(false);},6600);
-      }
-    });
-  });
-  if (nextButton) nextButton.addEventListener('click',function () {
-    clearTimeout(timer);
-    revealNext(true);
+    // Updating a value silently enables Add; advance only when Add or Skip is pressed.
+    function syncAdd() {
+      if (index !== current) return;
+      var add = actions[index]?.querySelector('.natfc-question-add');
+      if (add) add.disabled = !hasValidValue(index);
+    }
+    element.addEventListener('input',syncAdd);
+    element.addEventListener('change',syncAdd);
   });
   var clear = document.getElementById('clearPlayerProfile');
   if (clear) clear.addEventListener('click',function () {
@@ -2601,4 +2720,40 @@ resetForm();renderHistory();
   #profileInsights .snapshot-reference{font-size:11px!important;}
 }
 </style>
+<style id="natfc-inline-question-add-skip-2026">
+/* Compact progress actions travel with the active question; sound stays in toolbar. */
+.profile-unified-circle .natfc-question-actions[hidden] {display:none!important}
+.profile-unified-circle .natfc-question-actions {
+  position:relative!important; z-index:5!important;
+  display:flex!important; justify-content:center; align-items:center;
+  gap:7px; flex-wrap:wrap; margin-top:10px;
+}
+.profile-unified-circle .natfc-question-actions button {
+  flex:0 1 auto; min-width:64px; min-height:34px;
+  padding:7px 11px; border-radius:999px!important;
+  border:1px solid rgba(202,230,255,.75);
+  background:rgba(12,44,71,.96); color:#f3faff;
+  font-size:12px; font-weight:800; letter-spacing:.01em;
+  cursor:pointer; touch-action:manipulation;
+  box-shadow:0 2px 9px rgba(0,0,0,.28);
+}
+.profile-unified-circle .natfc-question-actions .natfc-question-add {
+  background:#d4f9cb; color:#123b2e; border-color:#e7ffde;
+}
+.profile-unified-circle .natfc-question-actions .natfc-question-add:disabled {
+  opacity:.44; cursor:not-allowed;
+}
+.profile-unified-circle .natfc-question-actions button:focus-visible {
+  outline:3px solid #fff; outline-offset:2px;
+}
+.profile-unified-circle.natfc-stepwise .star-unlocked.natfc-question-open {
+  min-height:235px!important;
+}
+@media(max-width:650px) {
+ .profile-unified-circle .natfc-question-actions {gap:5px;margin-top:7px}
+ .profile-unified-circle .natfc-question-actions button {min-width:57px;min-height:34px;padding:7px 9px;font-size:11px}
+}
+</style>
+
 </body></html>
+
