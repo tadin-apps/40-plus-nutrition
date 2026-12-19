@@ -1570,4 +1570,43 @@ resetForm();renderHistory();
  .profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open)::after{animation:none!important}
 }
 </style>
+<style id="natfc-stars-enter-from-space-v1">
+/* The current question flies in from beyond the Earth rim, then settles on the globe. */
+.profile-unified-circle.natfc-stepwise{overflow:visible!important}
+.profile-unified-circle.natfc-stepwise .star-unlocked{
+  position:relative;z-index:6;
+  animation:natfcStarFromOutside 4.2s cubic-bezier(.22,.58,.26,1) both!important;
+  animation-delay:0s!important;
+  transform-origin:center center;
+}
+@keyframes natfcStarFromOutside{
+  0%{opacity:0;transform:translate(var(--star-entry-x, -70vw),var(--star-entry-y, -40vw)) scale(.12) rotate(-155deg);filter:brightness(1.5) blur(3px)}
+  17%{opacity:.95;filter:brightness(1.6) blur(1px)}
+  70%{opacity:1;transform:translate(0,0) scale(1.10) rotate(8deg);filter:brightness(1.3) blur(0)}
+  87%{transform:translate(0,0) scale(.96) rotate(-2deg);filter:brightness(1.12)}
+  100%{opacity:1;transform:translate(0,0) scale(1) rotate(0);filter:brightness(1)}
+}
+@media(prefers-reduced-motion:reduce){
+ .profile-unified-circle.natfc-stepwise .star-unlocked{animation:none!important;transform:none!important}
+}
+</style>
+<script id="natfc-stars-enter-from-space-script">
+/* Set distinct entry directions without changing the one-question-at-a-time workflow. */
+(function(){
+ const globe=document.querySelector('.profile-unified-circle');
+ if(!globe)return;
+ const fields=['playerGender','playerAge','playerWeight','playerHeight','playerSpO2',
+ 'playerHemoglobin','playerSys','playerDia','playerA1c','playerCholesterol'];
+ const stars=fields.map(id=>document.getElementById(id)?.closest('.field')).filter(Boolean);
+ const bmi=globe.querySelector('.profile-second-row>.bmi-result');
+ if(bmi)stars.push(bmi);
+ // Coordinates start beyond the circular globe's outer edge, then arrive at the question's fixed position.
+ const directions=[[-1,-1],[1,-1],[-1,1],[1,1],[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[1,1],[0,-1]];
+ stars.forEach((star,index)=>{
+   const [dx,dy]=directions[index%directions.length];
+   star.style.setProperty('--star-entry-x',dx===0?'0px':`calc(${dx} * min(90vw, 860px))`);
+   star.style.setProperty('--star-entry-y',dy===0?'0px':`calc(${dy} * min(80vw, 760px))`);
+ });
+})();
+</script>
 </body></html>
