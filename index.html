@@ -1331,7 +1331,7 @@ resetForm();renderHistory();
    const x1=a.left+a.width/2-container.left,y1=a.top+a.height/2-container.top;
    const x2=b.left+b.width/2-container.left,y2=b.top+b.height/2-container.top;
    if(reduceMotion.matches){target.classList.add('natfc-ball-target');highlighted=target;return;}
-   const peak=Math.max(45,Math.min(105,Math.abs(x2-x1)*.18+40));
+   const peak=Math.max(24,Math.min(65,Math.abs(x2-x1)*.11+25));
    const move=(x,y,angle,scale)=>`translate(${x-23}px, ${y-23}px) rotate(${angle}deg) scale(${scale})`;
    ball.classList.add('is-active');
    running=ball.animate([
@@ -1339,7 +1339,7 @@ resetForm();renderHistory();
     {transform:move((x1+x2)/2,(y1+y2)/2-peak,200,1.17),opacity:1,offset:.5},
     {transform:move(x2,y2,395,.90),opacity:1,offset:.88},
     {transform:move(x2,y2,420,1),opacity:0,offset:1}
-   ],{duration:820,easing:'ease-in-out',fill:'forwards'});
+   ],{duration:2000,easing:'cubic-bezier(.35,.05,.42,1)',fill:'forwards'});
    const anim=running;
    anim.onfinish=function(){
       if(running!==anim)return;
@@ -1366,8 +1366,8 @@ resetForm();renderHistory();
 .profile-unified-circle .profile-grid > .field,
 .profile-unified-circle .profile-second-row > .field,
 .profile-unified-circle .profile-second-row > .bmi-result {
-  /* Eight rounded-looking star points, not a clipped square or circle. */
-  clip-path: polygon(50% 0%, 60% 14%, 76% 6%, 79% 24%, 94% 24%, 86% 40%, 100% 50%, 86% 60%, 94% 76%, 76% 76%, 76% 94%, 60% 86%, 50% 100%, 40% 86%, 24% 94%, 24% 76%, 6% 76%, 14% 60%, 0% 50%, 14% 40%, 6% 24%, 24% 24%, 24% 6%, 40% 14%);
+  /* Clear radiant star silhouettes for all 11 profile measurement tiles. */
+  clip-path: polygon(50% 0%, 62% 24%, 89% 14%, 78% 40%, 100% 58%, 70% 62%, 66% 94%, 50% 77%, 34% 94%, 30% 62%, 0% 58%, 22% 40%, 11% 14%, 38% 24%);
   border:0 !important;
   border-radius:0 !important;
   padding:24px 19px !important;
