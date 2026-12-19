@@ -456,6 +456,25 @@ nav.tabs, section.view { display:none !important; }
  .profile-grid>.field>label,.profile-second-row>.field>label{font-size:11px!important}
  .profile-grid>.field,.profile-second-row>.field{padding:7px 4px!important}
 }
+
+/* NATFC circular profile inputs: all core measurements shown as circles, not boxes. */
+.profile-grid > .field, .profile-second-row > .field {
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50% !important;
+  overflow: hidden;
+}
+.profile-grid > .field input, .profile-grid > .field select,
+.profile-second-row > .field input, .profile-second-row > .field select {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  text-align: center !important;
+}
+.profile-second-row > .bmi-result { border-radius: 50% !important; aspect-ratio: 1 / 1 !important; }
+@media (max-width: 520px) {
+  .profile-grid, .profile-second-row { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+  .profile-grid > .field, .profile-second-row > .field { max-width: 220px; justify-self:center; }
+}
 </style></head><body><main class="app"><header class="top"><div class="brand"><div class="mark">⚽</div><div><strong>North American Tibetan FC · 40+ NUTRITION</strong><small>Fuel well. Play strong. Recover smart.</small></div></div><div class="badge">PERSONAL TRACKER · OFFLINE READY</div></header><section aria-label="North American Tibetan FC 40 Plus Nutrition welcome" class="hero hero-upgraded">
 <div class="hero-content"><div class="eyebrow"><span class="hero-dot"></span> NORTH AMERICAN TIBETAN FC <span class="eyebrow-divider">/</span> ACTIVE LIVING 40+</div>
 <h1>Fuel your health.<br/><em>Elevate your game.</em></h1>
