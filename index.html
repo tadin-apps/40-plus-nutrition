@@ -908,8 +908,7 @@ body::after {
   <span id="natfcStarProgress">Star 1 of 11 · Answer each question to reveal the next star.</span>
   <button type="button" id="natfcNextStar" class="natfc-star-next">Skip / Next star ✦</button>
   <button type="button" id="natfcSoundToggle" class="natfc-sound-toggle" aria-pressed="true" title="Turn sound effects on or off">🔊 Sound on</button>
-  <button type="button" id="natfcSoundTest" class="natfc-sound-toggle" title="Play the whoosh sound to test audio">▶ Test whoosh</button>
-  <span id="natfcSoundStatus" role="status" aria-live="polite" style="font-size:12px; color:#195b51; display:inline-block; margin-left:7px">Click Test whoosh to check your speakers.</span>
+  <span id="natfcSoundStatus" role="status" aria-live="polite" style="font-size:12px; color:#195b51; display:inline-block; margin-left:7px"></span>
 </div>
 <div aria-label="Profile globe" class="natfc-orbit-wrapper">
 <div aria-label="Profile measurements in one circle" class="profile-unified-circle">
@@ -1623,9 +1622,19 @@ resetForm();renderHistory();
       }
    };
  }
+ // Answer controls are silent. Allow a quiet pause after a selection or
+ // measurement entry; only then launch the ball and play its kick sound.
+ // Subsequent edits cancel an earlier scheduled launch.
+ let launchTimer=null;
  order.forEach(id=>{
     const el=document.getElementById(id);
-    if(el)el.addEventListener('change',()=>guide(id));
+    if(el)el.addEventListener('change',()=>{
+      clearTimeout(launchTimer);
+      launchTimer=setTimeout(()=>{
+        launchTimer=null;
+        guide(id);
+      }, 1500);
+    });
  });
 })();
 </script>
@@ -1983,15 +1992,13 @@ resetForm();renderHistory();
   'use strict';
   function init(){
     const toggle=document.getElementById('natfcSoundToggle');
-    const test=document.getElementById('natfcSoundTest');
     const status=document.getElementById('natfcSoundStatus');
     const globe=document.querySelector('.profile-unified-circle');
     const next=document.getElementById('natfcNextStar');
-    if(!toggle||!test||!status) return;
+    if(!toggle||!status) return;
     let enabled=true;
     let ctx=null;
     let lastMovement=0;
-    let scheduledTest=0;
     function report(msg){status.textContent=msg;}
     function showToggle(){
       toggle.textContent=enabled?'🔊 Sound on':'🔇 Sound off';
@@ -2002,7 +2009,7 @@ resetForm();renderHistory();
       if(!AudioCtor) throw new Error('Browser does not support Web Audio');
       if(!ctx) ctx=new AudioCtor({latencyHint:'interactive'});
       if(ctx.state!=='running')await ctx.resume();
-      if(ctx.state!=='running') throw new Error('Audio still '+ctx.state+'; tap Test audio again');
+      if(ctx.state!=='running') throw new Error('Audio still '+ctx.state+'; try enabling sound again');
       return ctx;
     }
     function whoosh(ac,when=ac.currentTime,volume=.72,duration=1.65){
@@ -2068,21 +2075,10 @@ resetForm();renderHistory();
       try{const ac=await getContext();whoosh(ac,ac.currentTime,.11,.43);}
       catch(error){report('Audio error: '+error.message);}
     }
-    test.addEventListener('click',async()=>{
-      enabled=true;showToggle();report('Starting sound test…');
-      try{
-        const ac=await getContext();
-        const now=ac.currentTime+.03;
-        whoosh(ac,now,.85,1.65);
-        report('✓ Browser audio is '+ac.state+'. Playing whoosh only.');
-        clearTimeout(scheduledTest);
-        scheduledTest=setTimeout(()=>report('If you heard nothing: check Windows Volume Mixer output device, Chrome site sound, and refresh the latest app.'),3300);
-      }catch(error){report('Audio error: '+error.message);console.error('NATFC sound test:',error);}
-    });
     toggle.addEventListener('click',async()=>{
       enabled=!enabled;showToggle();
       if(!enabled){report('Sound muted');if(ctx&&ctx.state==='running')await ctx.suspend();}
-      else{report('Sound enabled. Click ▶ Test whoosh to hear it.');try{await getContext();}catch(error){report('Audio error: '+error.message);}}
+      else{report('Sound enabled.');try{await getContext();}catch(error){report('Audio error: '+error.message);}}
     });
     if(globe){
       // No audio when opening/selecting a dropdown, typing, or clicking an answer.
