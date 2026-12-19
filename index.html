@@ -29,6 +29,17 @@
 .profile-medical-note{border-left:3px solid #9eae9c;background:#f6faf7;border-radius:6px;padding:11px 13px;font-size:12px;line-height:1.55;color:#37564b;margin:16px 0 7px}
 .profile-sources{font-size:12px;line-height:1.6;color:#46625a;margin:0}
 @media(max-width:650px){.profile-range-cards,.profile-trend-charts{grid-template-columns:1fr}.profile-range-card{padding:12px}.profile-trend-item{padding:10px}}
+
+/* Measurement trend graph legends — compact on mobile, clearly labeled. */
+.trend-legend{display:flex;align-items:center;gap:9px 19px;flex-wrap:wrap;background:#f5faf7;border:1px solid #dfece5;border-radius:13px;padding:12px 15px;margin:12px 0 17px;color:#506b60;font-size:12px;line-height:1.5}
+.trend-legend-item{display:inline-flex;align-items:center;gap:5px;min-width:0;flex-wrap:wrap}
+.trend-legend-item strong{color:#264c3e;font-weight:750}
+.trend-legend-line{display:inline-block;width:25px;height:0;border-top:3px solid #137a61;border-radius:3px;flex-shrink:0}
+.trend-legend-point{display:inline-block;width:10px;height:10px;border-radius:100%;background:#137a61;border:2px solid #fff;box-shadow:0 0 0 1px #137a61;flex-shrink:0}
+.trend-legend-grid{display:inline-block;width:25px;height:0;border-top:2px dashed #b6c8be;flex-shrink:0}
+.trend-chart-caption{display:flex;justify-content:space-between;align-items:center;gap:6px 14px;flex-wrap:wrap;border-top:1px solid #edf1ee;padding-top:8px;color:#647b70;font-size:11px}
+.trend-chart-caption .trend-legend-item{font-weight:700;color:#305b4b}
+@media(max-width:650px){.trend-legend{padding:11px 12px;gap:7px 13px;font-size:11px}.trend-chart-caption{font-size:10px}}
 </style><style>.rec-card{background:#f4f9f3;border:1px solid #dbe8d9;border-radius:13px;padding:14px 16px;margin:12px 0}.rec-card h4{margin:0 0 6px;color:#105b50;font-size:15px}.rec-card p{margin:0;color:#3b6257}.rec-note{font-size:12px;color:#6a8077;margin-top:12px}</style><style>
 .profile-panel{margin-top:18px;background:#fff;border:1px solid #dce8df;border-radius:22px;padding:22px;box-shadow:var(--shadow)}
 .profile-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
@@ -274,6 +285,12 @@ body{background:linear-gradient(180deg,#fafbfb 0%,#f4f6f5 520px,#f5f6f7 100%);fo
 <div class="profile-insights-head"><div><span class="snapshot-eyebrow">NATFC · Wellness dashboard</span><h3>✦ Your health snapshot</h3><p id="profileSavedNotice">Saved measurements and reference ranges</p></div><span class="pill">On-device history</span></div>
 <div class="profile-range-cards" id="profileRangeCards"></div>
 <div class="profile-chart-head"><h3>📊 Measurement trends</h3><p>Charts update every time you save your profile. Each chart uses its own measurement scale; readings are never combined across different units.</p></div>
+<div class="trend-legend" aria-label="Measurement chart legend">
+  <span class="trend-legend-item"><span class="trend-legend-line" aria-hidden="true"></span><strong>Trend</strong><span>— connects saved measurements</span></span>
+  <span class="trend-legend-item"><span class="trend-legend-point" aria-hidden="true"></span><strong>Reading</strong><span>— each recorded result</span></span>
+  <span class="trend-legend-item"><span class="trend-legend-grid" aria-hidden="true"></span><strong>Grid</strong><span>— measurement scale</span></span>
+  <span class="trend-legend-item"><strong>Latest</strong><span>— most recent saved result</span></span>
+</div>
 <div class="profile-trend-charts" id="profileTrendCharts"></div>
 <p class="profile-medical-note">Reference ranges are for adults and are educational, not medical diagnoses or fitness clearance. One blood-pressure reading does not establish hypertension. HbA1c screening thresholds do not by themselves confirm diabetes. SpO₂ readings can be affected by altitude, circulation, device accuracy, skin pigmentation and other factors. If a value is unexpectedly low, repeat it and consider your symptoms. Seek prompt medical advice for persistently concerning readings; severe symptoms warrant emergency care.</p>
 <p class="profile-sources">Sources: <a href="https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings" rel="noopener" target="_blank">American Heart Association — BP</a> · <a href="https://www.cdc.gov/diabetes/diabetes-testing/prediabetes-a1c-test.html" rel="noopener" target="_blank">CDC — HbA1c</a> · <a href="https://www.fda.gov/consumers/consumer-updates/pulse-oximeter-basics" rel="noopener" target="_blank">FDA — pulse oximeters</a> · <a href="https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html" rel="noopener" target="_blank">CDC — adult BMI</a>.</p>
@@ -430,7 +447,14 @@ function drawSvgChart(title,points,unit){
  if(points.length>1){el('polyline',{points:points.map((p,i)=>`${x(i)},${y(p.v)}`).join(' '),fill:'none',stroke:'#137a61','stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'});}
  points.forEach((p,i)=>{const c=el('circle',{cx:x(i),cy:y(p.v),r:points.length>15?2.8:4.3,fill:'#137a61',stroke:'#fff','stroke-width':1.4});const tooltip=document.createElementNS(ns,'title');tooltip.textContent=`${new Date(p.at).toLocaleDateString()}: ${p.v} ${unit}`;c.appendChild(tooltip)});
  const latest=points[points.length-1];el('text',{x:320,y:148,'text-anchor':'end','font-size':11,fill:'#386253'},`Latest: ${Number(latest.v.toFixed(1))} ${unit}`);
- wrap.appendChild(svg);return wrap;
+ wrap.appendChild(svg);
+ const chartLegend=document.createElement('div');chartLegend.className='trend-chart-caption';
+ const lineKey=document.createElement('span');lineKey.className='trend-legend-item';
+ const swatch=document.createElement('span');swatch.className='trend-legend-line';swatch.setAttribute('aria-hidden','true');
+ const label=document.createElement('span');label.textContent=title+' ('+unit+')';lineKey.append(swatch,label);
+ const dates=document.createElement('span');dates.textContent='Left → right: oldest to newest';
+ chartLegend.append(lineKey,dates);wrap.appendChild(chartLegend);
+ return wrap;
 }
 function showInsights(history){
  const section=$('profileInsights'),range=$('profileRangeCards'),charts=$('profileTrendCharts');range.replaceChildren();charts.replaceChildren();
