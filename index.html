@@ -1412,6 +1412,7 @@ resetForm();renderHistory();
   transform:translate(-50%,-50%);
 }
 .profile-unified-circle .natfc-guiding-ball.is-active{opacity:1}
+.profile-unified-circle .natfc-guiding-ball .natfc-match-ball{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 2px rgba(12,37,60,.25))}
 .profile-unified-circle .field.natfc-ball-target{
   outline:3px solid rgba(255,255,255,.92)!important;
   outline-offset:3px;
@@ -1429,7 +1430,28 @@ resetForm();renderHistory();
  const order=['playerGender','playerAge','playerWeight','playerHeight','playerSpO2',
               'playerHemoglobin','playerSys','playerDia','playerA1c','playerCholesterol'];
  const ball=document.createElement('span');
- ball.className='natfc-guiding-ball';ball.textContent='⚽';ball.setAttribute('aria-hidden','true');
+ ball.className='natfc-guiding-ball';
+ // Modern international-tournament-style match ball; original artwork, not an official FIFA logo.
+ ball.innerHTML=`<svg class="natfc-match-ball" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <defs>
+  <radialGradient id="natfc-ball-surface" cx="34%" cy="25%" r="78%"><stop offset="0" stop-color="#fff"/><stop offset=".58" stop-color="#f5f8f9"/><stop offset=".84" stop-color="#cbd5dc"/><stop offset="1" stop-color="#7c8e9b"/></radialGradient>
+  <linearGradient id="natfc-ball-blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#05b6e7"/><stop offset="1" stop-color="#064dba"/></linearGradient>
+  <linearGradient id="natfc-ball-violet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8023d0"/><stop offset="1" stop-color="#e64ba8"/></linearGradient>
+  <clipPath id="natfc-ball-cut"><circle cx="50" cy="50" r="46"/></clipPath>
+ </defs>
+ <circle cx="50" cy="50" r="47" fill="url(#natfc-ball-surface)" stroke="#aebbc4" stroke-width="1.3"/>
+ <g clip-path="url(#natfc-ball-cut)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M-2 44 C21 10 47 21 62 39 S95 62 111 18" stroke="url(#natfc-ball-blue)" stroke-width="14"/>
+  <path d="M-5 46 C20 21 40 33 56 45 S88 64 107 30" stroke="#fafcff" stroke-width="3" opacity=".88"/>
+  <path d="M14 103 C13 71 37 51 57 62 S85 89 109 66" stroke="url(#natfc-ball-violet)" stroke-width="15"/>
+  <path d="M21 101 C21 78 41 65 59 74 S86 91 101 81" stroke="#fff" stroke-width="2.5" opacity=".72"/>
+  <path d="M-12 76 C11 54 27 44 43 52 S66 70 82 55" stroke="#092b53" stroke-width="2.1" opacity=".50"/>
+  <path d="M22 -6 C30 18 30 31 44 40 M68 -5 C61 18 65 31 82 41 M28 79 C41 92 59 98 70 110" stroke="#485d71" stroke-width="1.6" opacity=".42"/>
+  <path d="M23 8 C38 12 57 8 68 17 M5 32 C15 36 22 46 23 58" stroke="#fff" stroke-width="4" opacity=".4"/>
+ </g>
+ <ellipse cx="33" cy="22" rx="19" ry="10" transform="rotate(-28 33 22)" fill="#fff" opacity=".46"/>
+ </svg>`;
+ ball.setAttribute('aria-hidden','true');
  globe.appendChild(ball);
  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
  let running=null,highlighted=null;
@@ -1862,14 +1884,14 @@ resetForm();renderHistory();
       return ctx;
     }catch(e){return null;}
   }
-  function whoosh(){
+  function whoosh(kind='movement'){
     if(!enabled||document.hidden)return;
     const now=performance.now();
-    if(now-lastPlayed<550)return;
+    if(now-lastPlayed<(kind==='landing'?350:550))return;
     lastPlayed=now;
     const audio=getAudio();if(!audio)return;
     try{
-      const t=audio.currentTime+.02,d=.95;
+      const t=audio.currentTime+.02,d=kind==='landing'?.48:1.25;
       const source=audio.createBufferSource();source.buffer=noise;
       const filter=audio.createBiquadFilter();filter.type='bandpass';filter.Q=.55;
       filter.frequency.setValueAtTime(240,t);
@@ -1877,7 +1899,10 @@ resetForm();renderHistory();
       filter.frequency.exponentialRampToValueAtTime(280,t+d);
       const gain=audio.createGain();
       gain.gain.setValueAtTime(.0001,t);
-      gain.gain.exponentialRampToValueAtTime(.105,t+.28);
+      // Louder travel sound, gently tapering as the star reaches Earth.
+      const peak=kind==='landing'?.035:.19;
+      gain.gain.exponentialRampToValueAtTime(peak,t+(kind==='landing'?.12:.28));
+      if(kind!=='landing')gain.gain.exponentialRampToValueAtTime(.065,t+d*.68);
       gain.gain.exponentialRampToValueAtTime(.0001,t+d);
       source.connect(filter);filter.connect(gain);gain.connect(audio.destination);
       source.start(t);source.stop(t+d+.02);
@@ -1898,7 +1923,13 @@ resetForm();renderHistory();
   globe.addEventListener('click',e=>{
     if(e.target.closest('.star-unlocked:not(.natfc-question-open)'))whoosh();
   });
-  if(next)next.addEventListener('click',whoosh);
+  if(next)next.addEventListener('click',()=>whoosh('movement'));
+  // The landing cue is much quieter than the traveling whoosh.
+  globe.addEventListener('animationend',e=>{
+    if(e.animationName==='natfcStarlightLand' && e.target.matches('.star-unlocked')){
+      whoosh('landing');
+    }
+  });
   window.addEventListener('pagehide',()=>{if(ctx)ctx.suspend().catch(()=>{});});
   label();
 })();
@@ -2023,7 +2054,7 @@ resetForm();renderHistory();
 /* Bright, unmistakable twinkle without a circular shadow, border, or halo. */
 .profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open)::before{
   content:""!important;display:block!important;
-  width:56px!important;height:56px!important;
+  width:72px!important;height:72px!important;
   background:radial-gradient(circle at center, #fff 0 4%, #fff9d8 5% 9%, rgba(238,248,255,.95) 10% 13%, transparent 17%)!important;
   box-shadow:none!important;filter:none!important;
   border:0!important;outline:0!important;
@@ -2034,7 +2065,7 @@ resetForm();renderHistory();
 .profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open)::after{
   content:""!important;display:block!important;
   position:absolute!important;top:50%!important;left:50%!important;
-  width:56px!important;height:56px!important;
+  width:72px!important;height:72px!important;
   border:0!important;border-radius:0!important;
   background:
     linear-gradient(90deg, transparent 1%, rgba(255,255,255,0) 28%, rgba(226,243,255,.33) 44%, #fff 50%, rgba(226,243,255,.33) 56%, transparent 72%),
