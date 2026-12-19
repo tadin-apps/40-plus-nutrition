@@ -783,6 +783,10 @@ nav.tabs, section.view { display:none !important; }
 <button class="loc-secondary" id="resetProfileGlobe" type="button">Reset globe</button>
 </div>
 <p aria-live="polite" class="globe-location-note" id="profileLocationStatus" role="status">Earth rotates until you select your location. Your precise coordinates are not displayed, stored, or sent.</p>
+<div class="natfc-star-controls" aria-live="polite">
+  <span id="natfcStarProgress">Star 1 of 11 · Answer each question to reveal the next star.</span>
+  <button type="button" id="natfcNextStar" class="natfc-star-next">Skip / Next star ✦</button>
+</div>
 <div aria-label="Profile globe" class="natfc-orbit-wrapper">
 <div aria-label="Profile measurements in one circle" class="profile-unified-circle">
 <div aria-label="Player measurements" class="profile-scroll" role="region" tabindex="0"><div class="profile-grid">
@@ -1268,21 +1272,88 @@ resetForm();renderHistory();
 })();
 </script>
 <script id="natfc-sequential-circle-reveal-script">
-(function(){
-  var globe=document.querySelector('.profile-unified-circle');
-  if(!globe || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var circles=globe.querySelectorAll('.profile-grid > .field, .profile-second-row > .field, .profile-second-row > .bmi-result');
-  circles.forEach(function(el,index){
-    el.style.setProperty('--circle-order-delay',String(index*560)+'ms');
+/* Unlock one realistic star per completed answer. Optional steps can be skipped. */
+(function () {
+  'use strict';
+  var globe = document.querySelector('.profile-unified-circle');
+  var nextButton = document.getElementById('natfcNextStar');
+  var progress = document.getElementById('natfcStarProgress');
+  if (!globe) return;
+  var ids = ['playerGender','playerAge','playerWeight','playerHeight','playerSpO2',
+             'playerHemoglobin','playerSys','playerDia','playerA1c','playerCholesterol'];
+  var stars = ids.map(function (id) { return document.getElementById(id).closest('.field'); });
+  var bmiStar = globe.querySelector('.profile-second-row > .bmi-result');
+  stars.push(bmiStar);
+  var current = 0;
+  var timer;
+  function hasValidValue(index) {
+    if (index >= ids.length) return true;
+    var field = document.getElementById(ids[index]);
+    return field.value.trim() !== '' && field.validity.valid &&
+      (field.type !== 'number' || Number.isFinite(field.valueAsNumber));
+  }
+  function render() {
+    stars.forEach(function (star, index) {
+      if (!star) return;
+      var revealed = index <= current;
+      star.classList.toggle('star-unlocked', revealed);
+      star.setAttribute('aria-hidden', revealed ? 'false' : 'true');
+      // Hide unopened stars from keyboard navigation as well.
+      star.querySelectorAll('input,select,button').forEach(function(el) {
+        if (!revealed) { el.setAttribute('tabindex','-1'); }
+        else { el.removeAttribute('tabindex'); }
+      });
+    });
+    if (progress) progress.textContent = current >= ids.length
+      ? 'All stars unlocked · Your BMI calculates automatically.'
+      : 'Star ' + (current + 1) + ' of 11 · Complete this field or choose Next.';
+    if (nextButton) {
+      nextButton.hidden = current >= ids.length;
+      nextButton.textContent = hasValidValue(current) ? 'Next star ✦' : 'Skip / Next star ✦';
+    }
+  }
+  function revealNext(moveFocus) {
+    if (current >= ids.length) return;
+    current++;
+    render();
+    if (moveFocus) {
+      var next = document.getElementById(ids[current]);
+      if (next) next.focus({preventScroll:true});
+    }
+  }
+  ids.forEach(function(id,index) {
+    var element = document.getElementById(id);
+    element.addEventListener('change',function () {
+      if (current === index && hasValidValue(index)) {
+        clearTimeout(timer);
+        timer = setTimeout(function(){revealNext(false);}, id === 'playerGender' ? 160 : 360);
+      }
+    });
+    // Respond to number entry when users press Tab or Enter, but avoid advancing mid-typing.
+    element.addEventListener('blur',function () {
+      if (current === index && hasValidValue(index)) {
+        clearTimeout(timer);
+        timer = setTimeout(function(){revealNext(false);},360);
+      }
+    });
   });
-  globe.classList.add('natfc-reveal-ready');
-  function start(){globe.classList.add('natfc-reveal-start');}
-  if('IntersectionObserver' in window){
-    var observer=new IntersectionObserver(function(entries){
-      if(entries.some(function(e){return e.isIntersecting;})){start();observer.disconnect();}
-    },{threshold:0.05});
-    observer.observe(globe);
-  }else{start();}
+  if (nextButton) nextButton.addEventListener('click',function () {
+    clearTimeout(timer);
+    revealNext(true);
+  });
+  var clear = document.getElementById('clearPlayerProfile');
+  if (clear) clear.addEventListener('click',function () {
+    // Clear has its own confirmation in the existing app. Only reset if it succeeded.
+    setTimeout(function () {
+      if (ids.every(function(id){return !document.getElementById(id).value;})) {
+        current = 0; render();
+      }
+    },60);
+  });
+  // Previously saved answers remain accessible, up to the first unanswered step.
+  while (current < ids.length && hasValidValue(current)) current++;
+  globe.classList.add('natfc-stepwise');
+  render();
 })();
 </script>
 <style id="natfc-soccer-ball-navigation-style">
@@ -1389,6 +1460,42 @@ resetForm();renderHistory();
   .profile-unified-circle .profile-grid > .field,
   .profile-unified-circle .profile-second-row > .field,
   .profile-unified-circle .profile-second-row > .bmi-result{padding:17px 12px !important}
+}
+</style>
+
+<style id="natfc-answer-reveal-realistic-stars">
+/* The star-shaped form itself stays accessible; only unrevealed steps are hidden. */
+.profile-unified-circle.natfc-stepwise .profile-grid>.field:not(.star-unlocked),
+.profile-unified-circle.natfc-stepwise .profile-second-row>.field:not(.star-unlocked),
+.profile-unified-circle.natfc-stepwise .profile-second-row>.bmi-result:not(.star-unlocked){
+  visibility:hidden!important;opacity:0!important;pointer-events:none!important;
+  animation:none!important;
+}
+.profile-unified-circle.natfc-stepwise .star-unlocked{
+  visibility:visible!important;opacity:1!important;
+  animation:natfcAnswerStar .85s cubic-bezier(.16,1,.25,1) both!important;
+  animation-delay:0s!important;
+}
+@keyframes natfcAnswerStar{
+  0%{opacity:0;transform:scale(.48) rotate(-22deg);filter:brightness(2) blur(3px)}
+  65%{opacity:1;transform:scale(1.075) rotate(5deg);filter:brightness(1.25)}
+  100%{opacity:1;transform:scale(1) rotate(0);filter:brightness(1)}
+}
+/* Metallic five-point silhouette, with luminous center and irregular star highlights. */
+.profile-unified-circle .profile-grid>.field,
+.profile-unified-circle .profile-second-row>.field,
+.profile-unified-circle .profile-second-row>.bmi-result{
+ clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,80% 94%,50% 72%,20% 94%,32% 57%,2% 35%,39% 35%)!important;
+ background-image:radial-gradient(circle at 35% 22%,rgba(255,255,255,.91),rgba(255,255,255,.24) 25%,transparent 48%),
+ linear-gradient(137deg,rgba(254,247,187,.94),rgba(250,185,67,.87) 36%,rgba(229,128,39,.94) 65%,rgba(255,219,112,.93))!important;
+ text-shadow:0 1px 2px rgba(255,255,255,.3);
+}
+.natfc-star-controls{display:flex;align-items:center;justify-content:center;gap:13px;flex-wrap:wrap;text-align:center;margin:12px 0;font-size:12px;color:#3c655b}
+.natfc-star-next{min-height:42px;padding:9px 17px;border:1px solid #92c8a7;border-radius:999px;color:#155b43;background:#eef9f1;font-weight:750;cursor:pointer}
+.natfc-star-next[hidden]{display:none!important}
+.natfc-star-next:focus-visible{outline:3px solid #247c68;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+ .profile-unified-circle.natfc-stepwise .star-unlocked{animation:none!important;transform:none!important}
 }
 </style>
 </body></html>
