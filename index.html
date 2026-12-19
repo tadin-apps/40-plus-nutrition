@@ -1297,7 +1297,14 @@ resetForm();renderHistory();
       if (!star) return;
       var revealed = index === current;
       star.classList.toggle('star-unlocked', revealed);
+      if (!revealed) star.classList.remove('natfc-question-open');
       star.setAttribute('aria-hidden', revealed ? 'false' : 'true');
+      if (index < ids.length) {
+        star.setAttribute('aria-label', 'Question ' + (index + 1) + ': ' + (star.querySelector('label')?.textContent || '').trim() + '. Activate to enter your answer.');
+        if (revealed && !star.classList.contains('natfc-question-open')) {
+          star.setAttribute('role','button'); star.setAttribute('tabindex','0');
+        } else { star.removeAttribute('role');star.removeAttribute('tabindex'); }
+      }
       // Only the current star can be reached from the keyboard.
       star.querySelectorAll('input,select,button').forEach(function(el) {
         if (!revealed) { el.setAttribute('tabindex','-1'); }
@@ -1319,11 +1326,32 @@ resetForm();renderHistory();
     render();
     if (moveFocus) {
       var next = document.getElementById(ids[current]);
-      if (next) next.focus({preventScroll:true});
+      if (next) next.closest('.field')?.focus({preventScroll:true});
     }
   }
   ids.forEach(function(id,index) {
     var element = document.getElementById(id);
+    var star = stars[index];
+    function openAnswer() {
+      if (current !== index || star.classList.contains('natfc-question-open')) return;
+      star.classList.add('natfc-question-open');
+      star.removeAttribute('role');star.removeAttribute('tabindex');
+      // The star is the question trigger; the native control supplies the answer.
+      element.focus({preventScroll:true});
+      if (element.tagName === 'SELECT' && typeof element.showPicker === 'function') {
+        try { element.showPicker(); } catch(e) { /* Focused native select remains usable. */ }
+      }
+    }
+    star.addEventListener('click',function(event) {
+      if (current === index && !star.classList.contains('natfc-question-open')) {
+        event.preventDefault();openAnswer();
+      }
+    });
+    star.addEventListener('keydown',function(event) {
+      if (current === index && (event.key === 'Enter' || event.key === ' ') && !star.classList.contains('natfc-question-open')) {
+        event.preventDefault();openAnswer();
+      }
+    });
     element.addEventListener('change',function () {
       if (current === index && hasValidValue(index)) {
         clearTimeout(timer);
@@ -1503,6 +1531,43 @@ resetForm();renderHistory();
 .natfc-star-next:focus-visible{outline:3px solid #247c68;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){
  .profile-unified-circle.natfc-stepwise .star-unlocked{animation:none!important;transform:none!important}
+}
+</style>
+
+<style id="natfc-realistic-interactive-star-v3">
+/* One star at a time: tap its face to reveal the native answer control. */
+.profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open){cursor:pointer}
+.profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open) input,
+.profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open) select,
+.profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open) .profile-twocol{
+  visibility:hidden!important;opacity:0!important;pointer-events:none!important;
+}
+.profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open)::after{
+  content:'TAP TO ANSWER'!important;position:absolute;left:18%;right:18%;bottom:24%;top:auto;
+  font-size:clamp(8px,.9vw,11px)!important;letter-spacing:.065em;line-height:1.2;
+  font-weight:800;color:#633a17!important;text-align:center;
+  text-shadow:0 1px 0 rgba(255,255,255,.7);animation:natfcStarTwinkle 3.8s ease-in-out infinite alternate;
+}
+.profile-unified-circle.natfc-stepwise .star-unlocked.natfc-question-open{
+  cursor:default;filter:drop-shadow(0 8px 12px rgba(25,23,10,.4)) drop-shadow(0 0 14px rgba(255,248,195,.86))!important;
+}
+/* Faceted reflective metal instead of a flat cartoon-yellow star. */
+.profile-unified-circle .profile-grid>.field,
+.profile-unified-circle .profile-second-row>.field,
+.profile-unified-circle .profile-second-row>.bmi-result{
+  background-color:#c99953!important;
+  background-image:
+    radial-gradient(ellipse at 31% 18%,rgba(255,255,255,.9) 0%,rgba(255,255,255,.23) 16%,transparent 37%),
+    linear-gradient(145deg,transparent 0 43%,rgba(99,55,14,.2) 44% 53%,transparent 54%),
+    conic-gradient(from 10deg at 50% 54%,#fff8d0 0deg,#e8ba68 37deg,#89501f 65deg,#f9e3a7 91deg,#b87a37 126deg,#fff4c3 175deg,#ad6c2c 218deg,#f4d88d 264deg,#784119 313deg,#fff8d0 360deg)!important;
+  text-shadow:0 1px 1px rgba(255,255,255,.8);
+}
+.profile-unified-circle .star-unlocked>label{color:#4b2d16!important;font-weight:850!important}
+.profile-unified-circle .star-unlocked input,
+.profile-unified-circle .star-unlocked select{color:#4b2d16!important}
+.profile-unified-circle.natfc-stepwise .star-unlocked:focus-visible{outline:3px solid white!important;outline-offset:5px}
+@media(prefers-reduced-motion:reduce){
+ .profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open)::after{animation:none!important}
 }
 </style>
 </body></html>
