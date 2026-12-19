@@ -1102,6 +1102,42 @@ body.natfc-dashboard-mode .profile-panel {max-width:1100px;margin:16px auto;padd
   .profile-unified-circle .profile-swipe-hint {display:none!important;}
 }
 </style>
+
+<style id="natfc-dashboard-charts-v2">
+/* Charts are readable on the dark soccer-goal Result dashboard, including phones. */
+#profileInsights .natfc-graph-selector{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:14px 0;padding:15px;border:1px solid #56718e;border-radius:14px;background:rgba(9,26,51,.96);color:#fff}
+#profileInsights .natfc-graph-selector label{font-weight:850;font-size:15px;color:#fff}
+#profileInsights #natfcGraphMetric{min-width:180px;max-width:100%;padding:11px 15px;border-radius:10px;border:1px solid #8bb7e3;background:#102b4c;color:#fff;font-size:16px}
+#profileInsights .natfc-graph-helper{width:100%;font-size:12px;line-height:1.5;color:#d9ecff}
+#profileInsights .profile-trend-charts.natfc-single-trend{grid-template-columns:minmax(0,1fr)}
+#profileInsights .natfc-single-trend .profile-trend-item{max-width:none}
+#profileInsights .profile-trend-item svg{max-height:260px}
+#profileInsights .profile-trend-item svg text{fill:#eff8ff}
+#profileInsights #natfcBPGraph{margin-top:16px}
+#profileInsights #natfcBPGraph .profile-trend-item{width:100%;box-sizing:border-box}
+#profileInsights #natfcBPGraph svg{max-height:280px}
+#profileInsights .natfc-bp-legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:10px;color:#e9f4ff;font-size:13px;font-weight:750}
+#profileInsights .natfc-bp-legend span{display:flex;gap:8px;align-items:center}
+#profileInsights .natfc-bp-legend i{width:15px;height:10px;display:inline-block;border-radius:3px}
+#profileInsights .natfc-sys-key{background:#8cc2ff}
+#profileInsights .natfc-dia-key{background:#5de1be}
+#profileInsights .natfc-metric-gauge{display:flex;align-items:center;gap:12px;margin:12px 0 6px}
+#profileInsights .natfc-gauge-ring{flex:0 0 auto;display:grid;place-items:center;width:70px;height:70px;border-radius:50%;background:conic-gradient(#64e5cb var(--gauge-amount),#304763 0);position:relative}
+#profileInsights .natfc-gauge-ring::before{content:"";position:absolute;inset:9px;background:#102741;border-radius:50%}
+#profileInsights .natfc-gauge-center{position:relative;z-index:1;font-size:18px;font-weight:850;color:#fff}
+#profileInsights .natfc-gauge-caption{font-size:11px;line-height:1.5;color:#cfe3f7;font-weight:650}
+@media(max-width:650px){
+ #profileInsights .natfc-graph-selector{display:block;padding:13px}
+ #profileInsights .natfc-graph-selector label{display:block;margin-bottom:8px}
+ #profileInsights #natfcGraphMetric{width:100%;margin-bottom:9px}
+ #profileInsights .natfc-metric-gauge{gap:7px;flex-direction:column;text-align:center}
+ #profileInsights .natfc-gauge-ring{width:56px;height:56px}
+ #profileInsights .natfc-gauge-center{font-size:15px}
+ #profileInsights .natfc-gauge-caption{font-size:10px}
+ #profileInsights #natfcBPGraph .profile-trend-item{padding:12px 8px}
+}
+@media(prefers-reduced-motion:reduce){#profileInsights .natfc-gauge-ring{animation:none!important}}
+</style>
 </head><body><main class="app"><header class="top"><div class="brand"><div class="mark">⚽</div><div><strong>North American Tibetan FC · 40+ NUTRITION</strong><small>Fuel well. Play strong. Recover smart.</small></div></div><div class="badge">PERSONAL TRACKER · OFFLINE READY</div></header>
 <section class="natfc-welcome-copy" aria-label="North American Tibetan FC welcome">
   <p class="natfc-welcome-description">A focused wellness for players 40+. Track your measurements and understand changes over time.</p>
@@ -1153,7 +1189,20 @@ body.natfc-dashboard-mode .profile-panel {max-width:1100px;margin:16px auto;padd
 <span class="trend-legend-item"><span aria-hidden="true" class="trend-legend-grid"></span><strong>Grid</strong><span>— measurement scale</span></span>
 <span class="trend-legend-item"><strong>Latest</strong><span>— most recent saved result</span></span>
 </div>
+<div class="natfc-graph-selector">
+  <label for="natfcGraphMetric">Explore your progress</label>
+  <select id="natfcGraphMetric" aria-label="Choose a measurement to graph">
+    <option value="bmi">BMI</option>
+    <option value="weight">Weight</option>
+    <option value="a1c">HbA1c</option>
+    <option value="cholesterol">Total cholesterol</option>
+    <option value="spo2">Blood oxygen (SpO₂)</option>
+    <option value="hemoglobin">Hemoglobin (Hb)</option>
+  </select>
+  <span class="natfc-graph-helper">Select a measurement to view its saved history. Each chart has its own units.</span>
+</div>
 <div class="profile-trend-charts" id="profileTrendCharts"></div>
+<div id="natfcBPGraph" aria-label="Blood pressure readings over time"></div>
 <p class="profile-medical-note">Reference ranges are for adults and are educational, not medical diagnoses or fitness clearance. One blood-pressure reading does not establish hypertension. HbA1c screening thresholds do not by themselves confirm diabetes. SpO₂ readings can be affected by altitude, circulation, device accuracy, skin pigmentation and other factors. Total cholesterol alone does not determine heart risk; HDL, LDL, triglycerides, and overall cardiovascular risk also matter. Hemoglobin (Hb) lab reference ranges vary by laboratory and physiology; the selected gender is not a substitute for clinical interpretation. If a value is unexpectedly low, repeat it and consider your symptoms. Seek prompt medical advice for persistently concerning readings; severe symptoms warrant emergency care.</p>
 <p class="profile-sources">Sources: <a href="https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings" rel="noopener" target="_blank">American Heart Association — BP</a> · <a href="https://www.cdc.gov/diabetes/diabetes-testing/prediabetes-a1c-test.html" rel="noopener" target="_blank">CDC — HbA1c</a> · <a href="https://www.fda.gov/consumers/consumer-updates/pulse-oximeter-basics" rel="noopener" target="_blank">FDA — pulse oximeters</a> · <a href="https://medlineplus.gov/ency/article/003645.htm" rel="noopener" target="_blank">MedlinePlus — Hemoglobin</a> · <a href="https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html" rel="noopener" target="_blank">CDC — adult BMI</a> · <a href="https://medlineplus.gov/ency/article/007813.htm" rel="noopener" target="_blank">MedlinePlus — Total cholesterol</a>.</p>
 </section>
@@ -1350,8 +1399,8 @@ function drawSvgChart(title,points,unit){
  const x=i=>points.length===1?172:32+i*284/(points.length-1),y=v=>126-(v-min)/(max-min)*100;
  for(let t=0;t<3;t++){const value=min+(max-min)*t/2,yy=y(value);el('line',{x1:30,y1:yy,x2:320,y2:yy,stroke:'#dce8e2','stroke-dasharray':'4 4'});el('text',{x:28,y:yy-4,'text-anchor':'end','font-size':10,fill:'#667b73'},Number(value.toFixed(1)));}
  el('line',{x1:30,y1:130,x2:320,y2:130,stroke:'#a8bdb1'});
- if(points.length>1){el('polyline',{points:points.map((p,i)=>`${x(i)},${y(p.v)}`).join(' '),fill:'none',stroke:'#137a61','stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'});}
- points.forEach((p,i)=>{const c=el('circle',{cx:x(i),cy:y(p.v),r:points.length>15?2.8:4.3,fill:'#137a61',stroke:'#fff','stroke-width':1.4});const tooltip=document.createElementNS(ns,'title');tooltip.textContent=`${new Date(p.at).toLocaleDateString()}: ${p.v} ${unit}`;c.appendChild(tooltip)});
+ if(points.length>1){el('polyline',{points:points.map((p,i)=>`${x(i)},${y(p.v)}`).join(' '),fill:'none',stroke:'#6ceacb','stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'});}
+ points.forEach((p,i)=>{const c=el('circle',{cx:x(i),cy:y(p.v),r:points.length>15?2.8:4.3,fill:'#6ceacb',stroke:'#fff','stroke-width':1.4});const tooltip=document.createElementNS(ns,'title');tooltip.textContent=`${new Date(p.at).toLocaleDateString()}: ${p.v} ${unit}`;c.appendChild(tooltip)});
  const latest=points[points.length-1];el('text',{x:320,y:148,'text-anchor':'end','font-size':11,fill:'#386253'},`Latest: ${Number(latest.v.toFixed(1))} ${unit}`);
  wrap.appendChild(svg);
  const chartLegend=document.createElement('div');chartLegend.className='trend-chart-caption';
@@ -1360,6 +1409,52 @@ function drawSvgChart(title,points,unit){
  const label=document.createElement('span');label.textContent=title+' ('+unit+')';lineKey.append(swatch,label);
  const dates=document.createElement('span');dates.textContent='Left → right: oldest to newest';
  chartLegend.append(lineKey,dates);wrap.appendChild(chartLegend);
+ return wrap;
+}
+// NATFC result dashboard: one selectable trend line + a grouped blood-pressure comparison.
+function renderNatfcResultCharts(history){
+ const graphs=$('profileTrendCharts'), bp=$('natfcBPGraph'), selector=$('natfcGraphMetric');
+ if(!graphs||!bp||!selector)return;
+ const metrics={
+  bmi:['BMI','kg/m²'],weight:['Weight','lb'],a1c:['HbA1c','%'],
+  cholesterol:['Total cholesterol','mg/dL'],spo2:['Blood oxygen','%'],hemoglobin:['Hemoglobin (Hb)','g/dL']
+ };
+ const key=Object.hasOwn(metrics,selector.value)?selector.value:'bmi';
+ const [title,unit]=metrics[key];
+ const points=history.map(p=>{
+  if(key==='weight'){
+   const w=Number(p.weight);
+   return {at:p.at,v:Number.isFinite(w)&&w>0?(p.weightUnit==='lb'?w:w*2.2046226218):null};
+  }
+  const v=p[key];return {at:p.at,v:typeof v==='number'&&Number.isFinite(v)?v:null};
+ }).filter(p=>p.v!==null);
+ graphs.replaceChildren(drawSvgChart(title,points,unit));
+ graphs.classList.add('natfc-single-trend');
+ bp.replaceChildren(drawNatfcBPBars(history));
+}
+function drawNatfcBPBars(history){
+ const wrap=document.createElement('article');wrap.className='profile-trend-item natfc-bp-chart';
+ const h=document.createElement('h4');h.textContent='🩺 Blood pressure history';wrap.appendChild(h);
+ const caption=document.createElement('p');caption.textContent='Systolic and diastolic readings · mmHg · latest 8 complete check-ins';wrap.appendChild(caption);
+ const rows=history.filter(p=>Number.isFinite(p.sys)&&Number.isFinite(p.dia)&&p.sys>p.dia).slice(-8);
+ if(!rows.length){const empty=document.createElement('div');empty.className='chart-empty';empty.textContent='No paired blood-pressure readings saved yet.';wrap.appendChild(empty);return wrap;}
+ const ns='http://www.w3.org/2000/svg';const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 480 240');svg.setAttribute('role','img');svg.setAttribute('aria-label','Grouped bar chart of '+rows.length+' blood pressure check-ins; navy bars systolic, teal bars diastolic.');
+ const add=(tag,attrs,text,parent=svg)=>{const el=document.createElementNS(ns,tag);Object.entries(attrs||{}).forEach(([k,v])=>el.setAttribute(k,v));if(text!==undefined)el.textContent=text;parent.appendChild(el);return el};
+ const max=Math.max(160,Math.ceil(Math.max(...rows.map(r=>r.sys))/20)*20),plotTop=24,plotBottom=187,plotHeight=plotBottom-plotTop;
+ for(let v=0;v<=max;v+=40){const y=plotBottom-(v/max)*plotHeight;add('line',{x1:42,y1:y,x2:466,y2:y,stroke:'#47617b','stroke-dasharray':'4 5'});add('text',{x:35,y:y+4,'text-anchor':'end','font-size':11,fill:'#e3f0ff'},String(v));}
+ const group=408/rows.length;
+ rows.forEach((r,i)=>{
+   const center=52+group*(i+.5),barW=Math.min(19,group*.3);
+   for(const [v,offset,color,name] of [[r.sys,-barW-2,'#8cc2ff','Systolic'],[r.dia,2,'#5de1be','Diastolic']]){
+     const height=v/max*plotHeight,x=center+offset,y=plotBottom-height;
+     const bar=add('rect',{x:x,y:y,width:barW,height:height,rx:3,fill:color});
+     add('title',{},name+' '+v+' mmHg · '+new Date(r.at).toLocaleDateString(),bar);
+   }
+   add('text',{x:center,y:206,'font-size':10,'text-anchor':'middle',fill:'#e5efff'},String(i+1));
+ });
+ add('text',{x:458,y:230,'text-anchor':'end','font-size':11,fill:'#e1ecfa'},'Check-ins (oldest → newest)');
+ wrap.appendChild(svg);
+ const legend=document.createElement('div');legend.className='natfc-bp-legend';legend.innerHTML='<span><i class="natfc-sys-key"></i> Systolic</span><span><i class="natfc-dia-key"></i> Diastolic</span>';wrap.appendChild(legend);
  return wrap;
 }
 function showInsights(history){
@@ -1388,19 +1483,30 @@ function showInsights(history){
   const number=document.createElement('span');number.textContent=val===null?'—':key==='bp'?`${val} / ${extra}`:nice(val);
   value.appendChild(number);if(val!==null){const u=document.createElement('span');u.className='snapshot-unit';u.textContent=unit;value.appendChild(u)}card.appendChild(value);
   const chip=document.createElement('span');chip.className='reading-label '+cat[1];chip.textContent=cat[0];card.appendChild(chip);
+  // These rings indicate location on a labeled DISPLAY scale, not a health score.
+  const ranges={bmi:[10,40],spo2:[85,100],a1c:[3,12],cholesterol:[100,300],hb:[8,20]};
+  if(val!==null && Number.isFinite(val) && ranges[key]){
+    const [lo,hi]=ranges[key],fraction=Math.min(1,Math.max(0,(val-lo)/(hi-lo)));
+    const gauge=document.createElement('div');gauge.className='natfc-metric-gauge';
+    gauge.setAttribute('role','img');gauge.setAttribute('aria-label',label+': '+nice(val)+' '+unit+', display scale '+lo+' to '+hi+' '+unit);
+    const ring=document.createElement('span');ring.className='natfc-gauge-ring';ring.style.setProperty('--gauge-amount',String(Math.round(fraction*100))+'%');
+    const middle=document.createElement('span');middle.className='natfc-gauge-center';middle.textContent=nice(val);ring.appendChild(middle);
+    const rangeText=document.createElement('span');rangeText.className='natfc-gauge-caption';rangeText.textContent='Display scale '+lo+'–'+hi+' '+unit;
+    gauge.append(ring,rangeText);card.appendChild(gauge);
+  }
   const ref=document.createElement('div');ref.className='snapshot-reference';ref.textContent=reference;card.appendChild(ref);
   const detail=document.createElement('details'),sum=document.createElement('summary');sum.textContent='What this means';detail.appendChild(sum);
   const desc=document.createElement('p');desc.textContent=cat[2];detail.appendChild(desc);card.appendChild(detail);
   range.appendChild(card);
  }
- const defs=[['Blood oxygen','spo2','%'],['Systolic blood pressure','sys','mmHg'],['Diastolic blood pressure','dia','mmHg'],['HbA1c','a1c','%'],['BMI','bmi','kg/m²'],['Hemoglobin (Hb)','hemoglobin','g/dL'],['Total cholesterol','cholesterol','mg/dL']];
- for(const [title,key,unit] of defs){const points=history.filter(p=>Number.isFinite(p[key])).map(p=>({at:p.at,v:p[key]}));charts.appendChild(drawSvgChart(title,points,unit));}
+ renderNatfcResultCharts(history);
  refreshBmiCard();
 }
 try{const data=JSON.parse(localStorage.getItem(storeKey)||'null');if(data){ids.forEach(id=>{if(data[id]!==undefined && id!=='playerHeightUnit')$(id).value=data[id]});const previousUnit=data.playerHeightUnit||'cm';if(previousUnit==='cm' && $('playerHeight').value!=='')$('playerHeight').value=(Number($('playerHeight').value)/2.54).toFixed(1);$('playerHeightUnit').value=previousUnit==='ft'?'ft':'in';}}catch{}
 let priorHeightUnit=$('playerHeightUnit').value;
 $('playerHeightUnit').addEventListener('change',()=>{const next=$('playerHeightUnit').value;const h=num('playerHeight');if(h!==null&&Number.isFinite(h)&&h>0){$('playerHeight').value=Number((priorHeightUnit==='ft'?h*12:h)/(next==='ft'?12:1)).toFixed(2).replace(/\.?0+$/,'');}priorHeightUnit=next;$('playerHeight').placeholder=next==='ft'?'e.g., 5.8':'e.g., 68';update();});
 $('playerHeight').placeholder=priorHeightUnit==='ft'?'e.g., 5.8':'e.g., 68';update();
+$('natfcGraphMetric').addEventListener('change',()=>renderNatfcResultCharts(loadHistory()));
 // Keep the entire Health Snapshot and trends hidden until Submit is clicked, even when older saved history exists.
 $('profileInsights').hidden=true;
 $('savePlayerProfile').addEventListener('click',()=>{
