@@ -475,6 +475,96 @@ nav.tabs, section.view { display:none !important; }
   .profile-grid, .profile-second-row { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
   .profile-grid > .field, .profile-second-row > .field { max-width: 220px; justify-self:center; }
 }
+</style><style>
+
+/* NATFC Profile — one cohesive circular panel instead of separate circles. */
+.profile-unified-circle {
+  box-sizing: border-box;
+  width: min(100%, 880px);
+  min-height: 880px;
+  aspect-ratio: 1;
+  margin: 25px auto 10px;
+  padding: 140px 76px 108px;
+  border: 2px solid #cfe5da;
+  border-radius: 50%;
+  background: radial-gradient(circle at 46% 30%, #ffffff 0%, #f6fbf8 56%, #e6f4ec 100%);
+  box-shadow: inset 0 0 0 9px rgba(255,255,255,.74), 0 14px 45px rgba(14,82,61,.07);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 24px;
+}
+.profile-unified-circle .profile-swipe-hint { display: none !important; }
+.profile-unified-circle .profile-scroll { overflow: visible !important; width:100%; }
+.profile-unified-circle .profile-grid,
+.profile-unified-circle .profile-second-row {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0,1fr)) !important;
+  min-width: 0 !important;
+  width:100% !important;
+  gap: 16px 20px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  padding: 0 !important;
+  align-items: stretch;
+}
+.profile-unified-circle .profile-grid > .field,
+.profile-unified-circle .profile-second-row > .field {
+  aspect-ratio: auto !important;
+  border-radius: 17px !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 93px;
+  border:1px solid rgba(177,211,195,.62) !important;
+  background:rgba(255,255,255,.80) !important;
+  box-shadow:none !important;
+  overflow:visible !important;
+  padding: 10px 10px !important;
+}
+.profile-unified-circle .profile-grid > .field:first-child { grid-column: auto !important; }
+.profile-unified-circle .profile-grid > .field:nth-child(4),
+.profile-unified-circle .profile-grid > .field:nth-child(5) { grid-column: auto !important; }
+.profile-unified-circle .field > label {font-size:12px !important; line-height:1.3 !important;}
+.profile-unified-circle .profile-grid .profile-twocol input,
+.profile-unified-circle .profile-grid .field > input,
+.profile-unified-circle .profile-second-row .field > input {font-size:20px !important; width:100% !important;}
+.profile-unified-circle .profile-second-row > .bmi-result {
+  grid-column: 2 / 4 !important;
+  aspect-ratio: auto !important;
+  border-radius: 17px !important;
+  width:100% !important;
+  min-height: 114px;
+  background: #e3f4e9 !important;
+  padding:12px !important;
+  box-shadow:none !important;
+}
+.profile-unified-circle .profile-second-row .bmi-result small:first-child{font-size:12px}
+.profile-unified-circle .profile-second-row .bmi-result strong{font-size:31px}
+.profile-unified-circle .profile-second-row .bmi-result small:last-child{display:none!important}
+@media (max-width:900px){
+  .profile-unified-circle {width: min(100%, 720px); min-height: 720px; padding: 100px 55px 80px; gap:16px}
+  .profile-unified-circle .profile-grid,.profile-unified-circle .profile-second-row {gap:12px!important}
+  .profile-unified-circle .profile-grid > .field,.profile-unified-circle .profile-second-row > .field {min-height:80px}
+}
+@media (max-width:650px){
+  /* A literal full circle cannot hold ten accessible touch inputs at phone width.
+     Use one cohesive softly-rounded panel on phones, rather than clipped circles. */
+  .profile-unified-circle {width:100%; min-height:0; aspect-ratio:auto; padding:22px 14px; margin:17px auto 10px;
+      border-radius:32px; gap:15px; box-shadow:none}
+  .profile-unified-circle .profile-grid,.profile-unified-circle .profile-second-row {
+      grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:11px!important; }
+  .profile-unified-circle .profile-grid > .field,.profile-unified-circle .profile-second-row > .field {
+      min-height:102px; padding:10px 6px!important; }
+  .profile-unified-circle .profile-grid > .field:first-child {grid-column:1 / -1!important}
+  .profile-unified-circle .profile-second-row > .bmi-result {grid-column:1 / -1!important; min-height:100px}
+}
+@media (max-width:360px){
+  .profile-unified-circle{padding:18px 9px}
+  .profile-unified-circle .profile-grid,.profile-unified-circle .profile-second-row{gap:8px!important}
+  .profile-unified-circle .field > label{font-size:11px!important}
+}
+
 </style></head><body><main class="app"><header class="top"><div class="brand"><div class="mark">⚽</div><div><strong>North American Tibetan FC · 40+ NUTRITION</strong><small>Fuel well. Play strong. Recover smart.</small></div></div><div class="badge">PERSONAL TRACKER · OFFLINE READY</div></header><section aria-label="North American Tibetan FC 40 Plus Nutrition welcome" class="hero hero-upgraded">
 <div class="hero-content"><div class="eyebrow"><span class="hero-dot"></span> NORTH AMERICAN TIBETAN FC <span class="eyebrow-divider">/</span> ACTIVE LIVING 40+</div>
 <h1>Fuel your health.<br/><em>Elevate your game.</em></h1>
@@ -483,6 +573,7 @@ nav.tabs, section.view { display:none !important; }
 <div aria-hidden="true" class="hero-art"><div class="hero-art-ring"><div class="hero-field"><span class="field-mid"></span><span class="field-circle"></span><span class="field-goal field-goal-top"></span><span class="field-goal field-goal-bottom"></span></div><span class="hero-ball">⚽</span></div><div class="hero-art-label">STRONGER, EVERY SEASON <span>✦</span></div></div>
 </section><section aria-labelledby="profileTitle" class="profile-panel">
 <div class="profile-header"><div><h2 id="profileTitle">Profile</h2><p>Track your key measurements. BMI calculates instantly from height and weight. Age and gender are saved for your profile and context.</p></div><div class="profile-header-meta"><span class="pill">Private · Saved on this device</span><span class="bmi-live-pill" aria-live="polite">Live BMI: <strong id="playerBmiLive">—</strong></span></div></div>
+<div class="profile-unified-circle" aria-label="Profile measurements in one circle">
 <div aria-label="Player measurements" class="profile-scroll" role="region" tabindex="0"><div class="profile-grid">
 <div class="field"><label for="playerGender">Gender</label><select id="playerGender" aria-label="Select gender"><option value="">Select gender</option><option value="male">Male</option><option value="female">Female</option><option value="nonbinary">Non-binary</option><option value="other">Another identity</option><option value="private">Prefer not to say</option></select></div>
 <div class="field"><label for="playerAge">Age <span class="unit-caption">years</span></label><input id="playerAge" inputmode="numeric" max="120" min="18" placeholder="e.g., 45" type="number"/></div>
@@ -498,6 +589,7 @@ nav.tabs, section.view { display:none !important; }
 <div class="field"><label for="playerA1c">HbA1c <span class="unit-caption">%</span></label><input id="playerA1c" inputmode="decimal" max="20" min="3" placeholder="e.g., 5.7" step="0.1" type="number"/><small class="tiny muted">Enter your latest laboratory result, if available.</small></div>
 <div aria-live="polite" class="bmi-result" role="status"><small>Body mass index (BMI) · Auto-calculated</small><strong id="playerBmi">—</strong><small id="playerBmiStatus">Enter weight and height to calculate</small><small style="display:block;margin-top:5px">BMI = weight (kg) ÷ height (m)² · Age and gender do not change the adult BMI formula.</small></div>
 </div>
+</div><!-- end single profile circle -->
 <div class="profile-actions"><button class="primary" id="savePlayerProfile" type="button">Submit</button><button class="secondary" id="clearPlayerProfile" type="button">Clear</button><span>BMI is an adult screening measure, not a diagnosis or a fitness clearance. Age and gender do not change the standard adult BMI formula; they may inform clinical interpretation.</span></div>
 <section aria-live="polite" class="profile-insights" hidden="" id="profileInsights">
 <div class="profile-insights-head"><div><span class="snapshot-eyebrow">NATFC · Wellness dashboard</span><h3>✦ Your health snapshot</h3><p id="profileSavedNotice">Saved measurements and reference ranges</p></div><span class="pill">On-device history</span></div>
