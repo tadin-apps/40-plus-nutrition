@@ -587,6 +587,7 @@ nav.tabs, section.view { display:none !important; }
 <div class="field"><label for="playerSys">BP · Systolic <span class="unit-caption">mmHg</span></label><input id="playerSys" inputmode="numeric" max="260" min="50" placeholder="e.g., 120" step="1" type="number"/></div>
 <div class="field"><label for="playerDia">BP · Diastolic <span class="unit-caption">mmHg</span></label><input id="playerDia" inputmode="numeric" max="160" min="30" placeholder="e.g., 80" step="1" type="number"/></div>
 <div class="field"><label for="playerA1c">HbA1c <span class="unit-caption">%</span></label><input id="playerA1c" inputmode="decimal" max="20" min="3" placeholder="e.g., 5.7" step="0.1" type="number"/><small class="tiny muted">Enter your latest laboratory result, if available.</small></div>
+<div class="field"><label for="playerCholesterol">Total cholesterol <span class="unit-caption">mg/dL</span></label><input id="playerCholesterol" type="number" inputmode="numeric" min="50" max="600" step="1" placeholder="e.g., 185"/><small class="tiny muted">Enter your latest lipid-panel result.</small></div>
 <div aria-live="polite" class="bmi-result" role="status"><small>Body mass index (BMI) · Auto-calculated</small><strong id="playerBmi">—</strong><small id="playerBmiStatus">Enter weight and height to calculate</small><small style="display:block;margin-top:5px">BMI = weight (kg) ÷ height (m)² · Age and gender do not change the adult BMI formula.</small></div>
 </div>
 </div><!-- end single profile circle -->
@@ -602,8 +603,8 @@ nav.tabs, section.view { display:none !important; }
   <span class="trend-legend-item"><strong>Latest</strong><span>— most recent saved result</span></span>
 </div>
 <div class="profile-trend-charts" id="profileTrendCharts"></div>
-<p class="profile-medical-note">Reference ranges are for adults and are educational, not medical diagnoses or fitness clearance. One blood-pressure reading does not establish hypertension. HbA1c screening thresholds do not by themselves confirm diabetes. SpO₂ readings can be affected by altitude, circulation, device accuracy, skin pigmentation and other factors. Hemoglobin (Hb) lab reference ranges vary by laboratory and physiology; the selected gender is not a substitute for clinical interpretation. If a value is unexpectedly low, repeat it and consider your symptoms. Seek prompt medical advice for persistently concerning readings; severe symptoms warrant emergency care.</p>
-<p class="profile-sources">Sources: <a href="https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings" rel="noopener" target="_blank">American Heart Association — BP</a> · <a href="https://www.cdc.gov/diabetes/diabetes-testing/prediabetes-a1c-test.html" rel="noopener" target="_blank">CDC — HbA1c</a> · <a href="https://www.fda.gov/consumers/consumer-updates/pulse-oximeter-basics" rel="noopener" target="_blank">FDA — pulse oximeters</a> · <a href="https://medlineplus.gov/ency/article/003645.htm" rel="noopener" target="_blank">MedlinePlus — Hemoglobin</a> · <a href="https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html" rel="noopener" target="_blank">CDC — adult BMI</a>.</p>
+<p class="profile-medical-note">Reference ranges are for adults and are educational, not medical diagnoses or fitness clearance. One blood-pressure reading does not establish hypertension. HbA1c screening thresholds do not by themselves confirm diabetes. SpO₂ readings can be affected by altitude, circulation, device accuracy, skin pigmentation and other factors. Total cholesterol alone does not determine heart risk; HDL, LDL, triglycerides, and overall cardiovascular risk also matter. Hemoglobin (Hb) lab reference ranges vary by laboratory and physiology; the selected gender is not a substitute for clinical interpretation. If a value is unexpectedly low, repeat it and consider your symptoms. Seek prompt medical advice for persistently concerning readings; severe symptoms warrant emergency care.</p>
+<p class="profile-sources">Sources: <a href="https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings" rel="noopener" target="_blank">American Heart Association — BP</a> · <a href="https://www.cdc.gov/diabetes/diabetes-testing/prediabetes-a1c-test.html" rel="noopener" target="_blank">CDC — HbA1c</a> · <a href="https://www.fda.gov/consumers/consumer-updates/pulse-oximeter-basics" rel="noopener" target="_blank">FDA — pulse oximeters</a> · <a href="https://medlineplus.gov/ency/article/003645.htm" rel="noopener" target="_blank">MedlinePlus — Hemoglobin</a> · <a href="https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html" rel="noopener" target="_blank">CDC — adult BMI</a> · <a href="https://medlineplus.gov/ency/article/007813.htm" rel="noopener" target="_blank">MedlinePlus — Total cholesterol</a>.</p>
 </section>
 </section><nav aria-label="App sections" class="tabs"><button class="tab active" data-tab="today">Today</button><button class="tab" data-tab="guide">Nutrition</button><button class="tab" data-tab="match">Match day</button><button class="tab" data-tab="recommend">Recommendations</button><button class="tab" data-tab="physical">Physical checks</button><button class="tab" data-tab="settings">Settings</button></nav>
 <section class="view active" id="today"><div class="grid"><div class="col12"><div class="row" style="flex-wrap:wrap"><div><h2 class="section-title">Today's overview</h2><p class="sub" id="dateText"></p></div><span class="pill" id="streakText">Every healthy choice counts</span></div></div><article class="card col4"><div class="row"><strong>💧 Water logged</strong><span class="tiny muted">Goal is editable</span></div><div class="kpi" id="waterMetric">0 <small>ml</small></div><div class="row tiny muted"><span>Daily progress</span><span id="waterGoalText"></span></div><div class="progress"><div class="fill" id="waterProgress"></div></div><div class="quick"><button class="secondary" data-water="250">+250 ml</button><button class="secondary" data-water="500">+500 ml</button></div></article><article class="card col4" style="display:none!important"><strong>🥗 Meals logged</strong><div class="kpi"><span id="mealMetric">0</span> <small>today</small></div><p class="tiny muted">Log your meals to see your daily nutrition record.</p></article><article class="card col4" style="display:none!important"><strong>💪 Protein logged</strong><div class="kpi" id="proteinMetric">0 <small>g</small></div><p class="tiny muted">Protein values are entered by you; the app does not calculate nutrients automatically from food names.</p><button class="secondary" data-goto="guide">Nutrition tips →</button></article><article class="card col7" style="display:none!important"><div class="row"><h2 class="section-title">Your food log</h2></div><p class="sub">Meals added today</p><div id="todayMeals"></div></article><article class="card col5"><h2 class="section-title">Today's 40+ checklist</h2><p class="sub">Small habits make a difference</p><div id="dailyChecks"></div><div class="notice">These suggestions are educational, not a diagnosis or a personalized eating plan. If you have kidney, heart, or metabolic conditions, or a fluid restriction, follow your clinician's guidance.</div></article></div></section>
@@ -712,7 +713,7 @@ qs('#physTasksClear').addEventListener('click',()=>{all('[data-phys-task]').forE
 /* Player profile: browser-local values, dated history, category descriptions and independent SVG trends. */
 (()=>{
 'use strict';
-const ids=['playerAge','playerWeight','playerWeightUnit','playerHeight','playerHeightUnit','playerSpO2','playerSys','playerDia','playerA1c','playerGender','playerHemoglobin'];
+const ids=['playerAge','playerWeight','playerWeightUnit','playerHeight','playerHeightUnit','playerSpO2','playerSys','playerDia','playerA1c','playerGender','playerHemoglobin','playerCholesterol'];
 const $=id=>document.getElementById(id), storeKey='natfc-player-profile-v1', historyKey='natfc-profile-measurements-v2';
 const num=id=>$(id).value.trim()===''?null:Number($(id).value);
 const nice=n=>Number.isFinite(n)?Number(n).toFixed(1):'—';
@@ -775,6 +776,7 @@ function category(metric,v,extra){
   if(v>reference[1])return ['Above illustrative range','caution',explanation];
   return ['Within illustrative range','ok',explanation];
  }
+ if(metric==='cholesterol')return v<200?['Desirable range','ok','A total cholesterol below 200 mg/dL is generally desirable for adults. The full lipid panel (LDL, HDL and triglycerides) and personal risk factors matter.']:v<240?['Borderline high range','caution','Total cholesterol of 200–239 mg/dL is considered borderline high. Discuss your full lipid panel and cardiovascular risk with your clinician.']:['High range','high','Total cholesterol at or above 240 mg/dL is considered high. Discuss your full lipid panel and cardiovascular risk with your clinician.'];
  if(metric==='bp'){
  const s=v,d=extra;
  const note='Adult resting BP: normal <120 AND <80; elevated 120–129 AND <80; stage 1 130–139 OR 80–89; stage 2 ≥140 OR ≥90 mmHg. Classify by the higher category.';
@@ -820,6 +822,7 @@ function showInsights(history){
   {label:'Blood pressure',icon:'🩺',val:last.sys===null?null:last.sys,unit:'mmHg',key:'bp',extra:last.dia,reference:'Normal resting: below 120/80'},
   {label:'HbA1c',icon:'🧪',val:last.a1c,unit:'%',key:'a1c',reference:'Normal screening: below 5.7%'},
   {label:'Hemoglobin (Hb)',icon:'🩸',val:last.hemoglobin??null,unit:'g/dL',key:'hb',extra:last.gender,reference:'Typical adult male: 13.8–17.2 · female: 12.1–15.1 g/dL · check your lab'},
+  {label:'Total cholesterol',icon:'🫀',val:last.cholesterol??null,unit:'mg/dL',key:'cholesterol',reference:'Desirable <200 · Borderline 200–239 · High ≥240 mg/dL'},
   {label:'Body mass index',icon:'⚖️',val:getBmi()??validNumber(last.bmi),unit:'kg/m²',key:'bmi',reference:'Adult healthy-weight: 18.5–24.9'}
  ];
  for(const metric of entries){
@@ -839,13 +842,13 @@ function showInsights(history){
   const desc=document.createElement('p');desc.textContent=cat[2];detail.appendChild(desc);card.appendChild(detail);
   range.appendChild(card);
  }
- const defs=[['Blood oxygen','spo2','%'],['Systolic blood pressure','sys','mmHg'],['Diastolic blood pressure','dia','mmHg'],['HbA1c','a1c','%'],['BMI','bmi','kg/m²'],['Hemoglobin (Hb)','hemoglobin','g/dL']];
+ const defs=[['Blood oxygen','spo2','%'],['Systolic blood pressure','sys','mmHg'],['Diastolic blood pressure','dia','mmHg'],['HbA1c','a1c','%'],['BMI','bmi','kg/m²'],['Hemoglobin (Hb)','hemoglobin','g/dL'],['Total cholesterol','cholesterol','mg/dL']];
  for(const [title,key,unit] of defs){const points=history.filter(p=>Number.isFinite(p[key])).map(p=>({at:p.at,v:p[key]}));charts.appendChild(drawSvgChart(title,points,unit));}
  refreshBmiCard();
 }
 try{const data=JSON.parse(localStorage.getItem(storeKey)||'null');if(data)ids.forEach(id=>{if(data[id]!==undefined)$(id).value=data[id]})}catch{}update();showInsights(loadHistory());
 $('savePlayerProfile').addEventListener('click',()=>{
- const age=num('playerAge'),spo=num('playerSpO2'),sys=num('playerSys'),dia=num('playerDia'),a1c=num('playerA1c'),hemoglobin=num('playerHemoglobin'),gender=$('playerGender').value,w=num('playerWeight'),h=num('playerHeight');
+ const age=num('playerAge'),spo=num('playerSpO2'),sys=num('playerSys'),dia=num('playerDia'),a1c=num('playerA1c'),hemoglobin=num('playerHemoglobin'),cholesterol=num('playerCholesterol'),gender=$('playerGender').value,w=num('playerWeight'),h=num('playerHeight');
  if(age!==null&&(!Number.isInteger(age)||age<18||age>120)){alert('Please enter an age between 18 and 120.');return}
  if((w!==null&&(!Number.isFinite(w)||w<=0))||(h!==null&&(!Number.isFinite(h)||h<=0))){alert('Please enter valid height and weight measurements.');return}
  if(spo!==null&&(!Number.isInteger(spo)||spo<50||spo>100)){alert('Please enter blood oxygen between 50 and 100%, or leave blank.');return}
@@ -853,8 +856,9 @@ $('savePlayerProfile').addEventListener('click',()=>{
  if(sys!==null&&(!Number.isInteger(sys)||sys<50||sys>260||!Number.isInteger(dia)||dia<30||dia>160||sys<=dia)){alert('Please check systolic and diastolic blood pressure values.');return}
  if(a1c!==null&&(!Number.isFinite(a1c)||a1c<3||a1c>20)){alert('Please enter HbA1c between 3% and 20%, or leave blank.');return}
  if(hemoglobin!==null&&(!Number.isFinite(hemoglobin)||hemoglobin<3||hemoglobin>25)){alert('Please enter hemoglobin between 3 and 25 g/dL, or leave blank.');return}
+ if(cholesterol!==null&&(!Number.isInteger(cholesterol)||cholesterol<50||cholesterol>600)){alert('Please enter total cholesterol between 50 and 600 mg/dL, or leave blank.');return}
  const data={};ids.forEach(id=>data[id]=$(id).value);
- const entry={at:new Date().toISOString(),spo2:spo,sys,dia,a1c,hemoglobin,gender,bmi:getBmi(),weight:w,height:h,weightUnit:$('playerWeightUnit').value,heightUnit:$('playerHeightUnit').value};
+ const entry={at:new Date().toISOString(),spo2:spo,sys,dia,a1c,hemoglobin,cholesterol,gender,bmi:getBmi(),weight:w,height:h,weightUnit:$('playerWeightUnit').value,heightUnit:$('playerHeightUnit').value};
  try{localStorage.setItem(storeKey,JSON.stringify(data));const history=loadHistory();history.push(entry);const limited=history.slice(-60);localStorage.setItem(historyKey,JSON.stringify(limited));showInsights(limited);$('profileInsights').scrollIntoView({behavior:'smooth',block:'start'});}catch{alert('The browser could not save your profile. Check storage settings.');}
 });
 $('clearPlayerProfile').addEventListener('click',()=>{if(!confirm('Clear your profile AND saved measurement history on this device?'))return;localStorage.removeItem(storeKey);localStorage.removeItem(historyKey);ids.forEach(id=>$(id).value='');$('playerWeightUnit').value='kg';$('playerHeightUnit').value='cm';update();showInsights([])});
