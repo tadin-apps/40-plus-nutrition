@@ -1718,7 +1718,9 @@ resetForm();renderHistory();
   document.addEventListener('natfc:ball-arrived', function() {
     if (!awaitingBall) return;
     awaitingBall = false;
-    render(); // Starts the next star's independent journey only now.
+    // Follow-up stars travel faster; the initial star retains its gentle entrance.
+    document.querySelector('.profile-unified-circle')?.classList.add('natfc-fast-followup');
+    render(); // The next star starts only after the soccer ball has landed.
   });
   ids.forEach(function(id,index) {
     var element = document.getElementById(id);
@@ -2243,13 +2245,8 @@ resetForm();renderHistory();
 .natfc-star-controls .natfc-sound-toggle:focus-visible{
   outline:3px solid #237e68;outline-offset:3px;
 }
-#natfcStartFirstStar{margin-right:8px;background:#d5f8e9!important;color:#063e33!important}
-#natfcStartFirstStar[hidden]{display:none!important}
-/* The initial star waits for a user gesture. Otherwise mobile browsers will
-   silently block its whoosh even though the animation starts automatically. */
-html:not(.natfc-first-flight-started) .profile-unified-circle.natfc-stepwise #playerGender.field.star-unlocked{
-  animation-play-state:paused!important;
-}
+/* The first star begins traveling as soon as the page loads.
+   Browsers may require a tap before its sound can be heard. */
 </style>
 <script id="natfc-whoosh-audio">
 /* Native Web Audio playback, with visible speaker diagnostics and user gesture unlock. */
@@ -2261,17 +2258,9 @@ html:not(.natfc-first-flight-started) .profile-unified-circle.natfc-stepwise #pl
     const globe=document.querySelector('.profile-unified-circle');
     const next=document.getElementById('natfcNextStar');
     if(!toggle||!status) return;
-    // Browsers prohibit audible autoplay. Keep the FIRST star in its starting
-    // position until a deliberate tap unlocks audio and starts the animation.
+    // Start the first star's animation on page load. Audio playback is
+    // attempted immediately, and resumes on a user gesture when necessary.
     const firstStar=document.getElementById('playerGender')?.closest('.field');
-    const start=document.createElement('button');
-    start.type='button';
-    start.id='natfcStartFirstStar';
-    start.className='natfc-sound-toggle';
-    start.textContent='▶ Start star journey';
-    start.setAttribute('aria-label','Start the first star traveling with a whoosh sound');
-    toggle.parentNode.insertBefore(start,toggle);
-    let firstFlightStarted=false;
     let enabled=true;
     let ctx=null;
     let lastMovement=0;
@@ -2343,7 +2332,11 @@ html:not(.natfc-first-flight-started) .profile-unified-circle.natfc-stepwise #pl
     async function playMovement(){
       if(!enabled||document.hidden||performance.now()-lastMovement<900)return;
       lastMovement=performance.now();
-      try{const ac=await getContext();whoosh(ac,ac.currentTime,.68,5.65);}
+      try{
+        const ac=await getContext();
+        const quickFollowup=globe?.classList.contains('natfc-fast-followup');
+        whoosh(ac,ac.currentTime,.68,quickFollowup?3.2:5.65);
+      }
       catch(error){report('Audio error: '+error.message);}
     }
     async function playLanding(){
@@ -2351,28 +2344,38 @@ html:not(.natfc-first-flight-started) .profile-unified-circle.natfc-stepwise #pl
       try{const ac=await getContext();whoosh(ac,ac.currentTime,.11,.43);}
       catch(error){report('Audio error: '+error.message);}
     }
-    async function startFirstFlight(){
-      if(firstFlightStarted)return;
-      firstFlightStarted=true;
-      // This function is called directly by a click/touch, so unlocking Web
-      // Audio here satisfies Chrome, Safari/iOS, and Android gesture rules.
-      if(enabled){
-        try{
-          const ac=await getContext();
-          // Start the sustained whoosh as the first star departs, not on an
-          // unrelated answer selection or after its landing.
-          whoosh(ac,ac.currentTime+.015,.68,5.65);
-        }catch(error){report('Sound unavailable: '+error.message);}
-      }
-      document.documentElement.classList.add('natfc-first-flight-started');
-      start.hidden=true;
-      start.remove();
+    // Start a first-flight whoosh once audio is permitted, and only while
+    // the Gender star is still actually traveling. This prevents dropdowns
+    // and subsequent measurement edits from making unexpected sounds.
+    let firstWhooshPlayed=false;
+    function firstFlightRemaining(){
+      if(!firstStar || firstStar.classList.contains('natfc-question-open') ||
+         !firstStar.classList.contains('star-unlocked'))return 0;
+      const anim=firstStar.getAnimations().find(a=>a.animationName==='natfcStarlightLand');
+      if(!anim || anim.playState==='finished')return 0;
+      const duration=Number(anim.effect?.getComputedTiming()?.duration)||7200;
+      const elapsed=Number(anim.currentTime)||0;
+      return Math.max(0,(duration-elapsed)/1000);
     }
-    start.addEventListener('click',()=>{void startFirstFlight();});
+    async function playFirstFlightWhoosh(){
+      if(!enabled||firstWhooshPlayed||document.hidden)return;
+      const remaining=firstFlightRemaining();
+      if(remaining<.25)return;
+      try{
+        const ac=await getContext();
+        const left=firstFlightRemaining();
+        if(left<.25||firstWhooshPlayed)return;
+        firstWhooshPlayed=true;
+        whoosh(ac,ac.currentTime+.01,.68,Math.min(5.65,left));
+      }catch(error){/* Autoplay can be blocked until the first tap. */}
+    }
+    // Mobile Safari and Chrome normally block audio on page load; the
+    // first tap can activate sound while the star remains in flight.
+    requestAnimationFrame(()=>{void playFirstFlightWhoosh();});
     toggle.addEventListener('click',async()=>{
       enabled=!enabled;showToggle();
       if(!enabled){report('Sound muted');if(ctx&&ctx.state==='running')await ctx.suspend();}
-      else{report('Sound enabled.');try{await getContext();}catch(error){report('Audio error: '+error.message);}}
+      else{report('Sound enabled.');try{await getContext();void playFirstFlightWhoosh();}catch(error){report('Audio error: '+error.message);}}
     });
     if(globe){
       // No audio when opening/selecting a dropdown, typing, or clicking an answer.
@@ -2403,7 +2406,7 @@ html:not(.natfc-first-flight-started) .profile-unified-circle.natfc-stepwise #pl
     const unlockSilently=()=>{
       if(audioUnlocked||!enabled)return;
       audioUnlocked=true;
-      getContext().catch(error=>{audioUnlocked=false;report('Audio error: '+error.message);});
+      getContext().then(()=>{void playFirstFlightWhoosh();}).catch(error=>{audioUnlocked=false;report('Audio error: '+error.message);});
     };
     document.addEventListener('pointerdown',unlockSilently,{passive:true});
     document.addEventListener('keydown',unlockSilently);
@@ -2977,6 +2980,17 @@ html:not(.natfc-first-flight-started) .profile-unified-circle.natfc-stepwise #pl
   .profile-unified-circle .bmi-result #playerBmiStatus {font-size:clamp(10px,2.7vw,13px) !important;max-width:115px !important}
   .profile-unified-circle .bmi-result #playerBmi {font-size:clamp(19px,5.1vw,27px) !important}
   .profile-unified-circle .bmi-result small:first-child {font-size:9px !important}
+}
+</style>
+
+<style id="natfc-faster-followup-stars">
+/* Star travel after Add/Skip: faster, while the first star remains slow.
+   The soccer ball must land before this animation starts. */
+.profile-unified-circle.natfc-stepwise.natfc-fast-followup .star-unlocked:not(.natfc-question-open){
+  animation-duration:4s !important;
+}
+@media (prefers-reduced-motion:reduce){
+  .profile-unified-circle.natfc-stepwise.natfc-fast-followup .star-unlocked:not(.natfc-question-open){animation:none!important}
 }
 </style>
 
