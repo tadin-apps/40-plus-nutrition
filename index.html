@@ -762,6 +762,38 @@ nav.tabs, section.view { display:none !important; }
 @media(max-width:650px){.natfc-sphere-motto-mobile{margin:-12px auto -8px}}
 @media print{.natfc-sphere-motto text,.natfc-sphere-motto-mobile text{filter:none}}
 </style>
+
+<style id="natfc-orbit-slogan-outer-v3">
+/* Slogan travels beyond the Earth boundary, very slowly. Fields stay still. */
+.natfc-orbit-wrapper{position:relative;width:min(100%,980px);margin:46px auto 20px;padding:38px;isolation:isolate}
+.natfc-orbit-wrapper>.profile-unified-circle{width:100%!important;max-width:880px;margin:0 auto!important}
+.natfc-orbit-wrapper>.natfc-sphere-motto{
+ position:absolute!important;display:block!important;inset:0!important;width:100%!important;height:100%!important;
+ z-index:5;overflow:visible;pointer-events:none;
+ animation:natfcSloganOrbit 110s linear infinite;
+ transform-origin:50% 50%;
+}
+.natfc-orbit-wrapper>.natfc-sphere-motto text{fill:#0b665d;stroke:rgba(255,255,255,.94);stroke-width:5px;paint-order:stroke fill;font-size:21px;font-weight:850;letter-spacing:2px;filter:drop-shadow(0 1px 1px #a9cbc0)}
+.natfc-sphere-motto-mobile{display:none!important}
+@keyframes natfcSloganOrbit{to{transform:rotate(360deg)}}
+@media(max-width:900px){.natfc-orbit-wrapper{padding:25px;margin:36px auto 16px}.natfc-orbit-wrapper>.natfc-sphere-motto text{font-size:25px;letter-spacing:1.5px}}
+@media(max-width:650px){.natfc-orbit-wrapper{padding:15px;margin:25px auto 12px}.natfc-orbit-wrapper>.natfc-sphere-motto text{font-size:34px;letter-spacing:.7px}}
+@media(prefers-reduced-motion:reduce){.natfc-orbit-wrapper>.natfc-sphere-motto{animation:none!important}}
+@media print{.natfc-orbit-wrapper>.natfc-sphere-motto{animation:none!important}}
+</style>
+<style id="natfc-mobile-orbit-slogan-v4">
+.natfc-orbit-mobile{display:none}
+@media(max-width:650px){
+ .natfc-orbit-wrapper>.natfc-sphere-motto{display:none!important}
+ .natfc-orbit-wrapper{padding:0;margin:12px auto 20px}
+ .natfc-orbit-mobile{display:grid;place-items:center;width:220px;height:220px;margin:8px auto 18px;position:relative}
+ .natfc-orbit-mobile svg{width:100%;height:100%;animation:natfcSloganOrbit 110s linear infinite;position:absolute;inset:0;overflow:visible}
+ .natfc-orbit-mobile svg text{font:800 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;fill:#0b665d;letter-spacing:1px}
+ .natfc-orbit-mobile-earth{font-size:74px;line-height:1;filter:drop-shadow(0 10px 10px rgba(12,69,80,.18))}
+ .natfc-orbit-wrapper>.profile-unified-circle{margin:0 auto!important}
+}
+@media(prefers-reduced-motion:reduce){.natfc-orbit-mobile svg{animation:none!important}}
+</style>
 </head><body><main class="app"><header class="top"><div class="brand"><div class="mark">⚽</div><div><strong>North American Tibetan FC · 40+ NUTRITION</strong><small>Fuel well. Play strong. Recover smart.</small></div></div><div class="badge">PERSONAL TRACKER · OFFLINE READY</div></header><section aria-label="North American Tibetan FC 40 Plus Nutrition welcome" class="hero hero-upgraded">
 <div class="hero-content"><div class="eyebrow"><span class="hero-dot"></span> NORTH AMERICAN TIBETAN FC <span class="eyebrow-divider">/</span> ACTIVE LIVING 40+</div>
 <h1>Fuel your health.<br/><em>Elevate your game.</em></h1>
@@ -775,16 +807,16 @@ nav.tabs, section.view { display:none !important; }
 <button class="loc-secondary" id="resetProfileGlobe" type="button">Reset globe</button>
 </div>
 <p class="globe-location-note" id="profileLocationStatus" role="status" aria-live="polite">Earth rotates until you select your location. Your precise coordinates are not displayed, stored, or sent.</p>
-<div class="profile-unified-circle" aria-label="Profile measurements in one circle">
-<!-- Curved motto follows the Earth sphere; inputs remain stationary and accessible. -->
+<div class="natfc-orbit-wrapper" aria-label="Profile globe and orbiting slogan">
 <svg class="natfc-sphere-motto" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
   <defs><path id="natfc-motto-orbit" d="M 500,29 A 471,471 0 1,1 499.99,29" /></defs>
-  <text><textPath href="#natfc-motto-orbit" startOffset="0%" textLength="2890" lengthAdjust="spacing">FUEL YOUR HEALTH. ✦ ELEVATE YOUR GAME. ✦ FUEL YOUR HEALTH. ✦ ELEVATE YOUR GAME. ✦ FUEL YOUR HEALTH. ✦ ELEVATE YOUR GAME. ✦ FUEL YOUR HEALTH. ✦ ELEVATE YOUR GAME. ✦</textPath></text>
+  <text><textPath href="#natfc-motto-orbit" startOffset="0%" textLength="2820" lengthAdjust="spacing">FUEL YOUR HEALTH. ✦ ELEVATE YOUR GAME. ✦ FUEL YOUR HEALTH. ✦ ELEVATE YOUR GAME. ✦ FUEL YOUR HEALTH. ✦ ELEVATE YOUR GAME. ✦ FUEL YOUR HEALTH. ✦ ELEVATE YOUR GAME. ✦</textPath></text>
 </svg>
-<svg class="natfc-sphere-motto-mobile" viewBox="0 0 400 94" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-  <defs><path id="natfc-mobile-motto-path" d="M 17,80 Q 200,-23 383,80" /></defs>
-  <text><textPath href="#natfc-mobile-motto-path" startOffset="50%" text-anchor="middle">FUEL YOUR HEALTH. ✦ ELEVATE YOUR GAME.</textPath></text>
-</svg>
+<div class="natfc-orbit-mobile" aria-label="Fuel your health, elevate your game, circling the globe">
+<svg viewBox="0 0 260 260" aria-hidden="true" focusable="false"><defs><path id="natfc-mobile-orbit-v4" d="M130 14 A116 116 0 1 1 129.999 14"/></defs><text><textPath href="#natfc-mobile-orbit-v4" textLength="700" lengthAdjust="spacingAndGlyphs">FUEL YOUR HEALTH. ✦ ELEVATE YOUR GAME. ✦ FUEL YOUR HEALTH. ✦ ELEVATE YOUR GAME. ✦</textPath></text></svg>
+<div class="natfc-orbit-mobile-earth" aria-hidden="true">🌎</div>
+</div>
+<div class="profile-unified-circle" aria-label="Profile measurements in one circle">
 <div aria-label="Player measurements" class="profile-scroll" role="region" tabindex="0"><div class="profile-grid">
 <div class="field"><label for="playerGender">Gender</label><select id="playerGender" aria-label="Select gender"><option value="">Select gender</option><option value="male">Male</option><option value="female">Female</option></select></div>
 <div class="field"><label for="playerAge">Age <span class="unit-caption">years</span></label><input id="playerAge" inputmode="numeric" max="120" min="18" placeholder="e.g., 45" type="number"/></div>
@@ -802,6 +834,7 @@ nav.tabs, section.view { display:none !important; }
 <div aria-live="polite" class="bmi-result" role="status"><small>Body mass index (BMI) · Auto-calculated</small><strong id="playerBmi">—</strong><small id="playerBmiStatus">Enter weight and height to calculate</small><small style="display:block;margin-top:5px">BMI = weight (kg) ÷ height (m)² · Age and gender do not change the adult BMI formula.</small></div>
 </div>
 </div><!-- end single profile circle -->
+</div><!-- end slogan orbit wrapper -->
 <p class="tiny muted" style="text-align:center;margin:0 0 10px">Earth-inspired globe • NASA Blue Marble background</p>
 <div class="profile-actions"><button class="primary" id="savePlayerProfile" type="button">Submit</button><button class="secondary" id="clearPlayerProfile" type="button">Clear</button><span>BMI is an adult screening measure, not a diagnosis or a fitness clearance. Age and gender do not change the standard adult BMI formula; they may inform clinical interpretation.</span></div>
 <section aria-live="polite" class="profile-insights" hidden="" id="profileInsights">
