@@ -2067,7 +2067,7 @@ resetForm();renderHistory();
     async function playMovement(){
       if(!enabled||document.hidden||performance.now()-lastMovement<900)return;
       lastMovement=performance.now();
-      try{const ac=await getContext();whoosh(ac,ac.currentTime,.78,1.55);}
+      try{const ac=await getContext();whoosh(ac,ac.currentTime,.68,5.65);}
       catch(error){report('Audio error: '+error.message);}
     }
     async function playLanding(){
@@ -2087,6 +2087,32 @@ resetForm();renderHistory();
         if(event.animationName==='natfcStarlightLand'&&event.target.matches('.star-unlocked'))void playLanding();
       });
     }
+    // A newly revealed star begins its 7.2-second journey toward Earth.
+    // Track the actual star state rather than input changes, so dropdowns
+    // and measurement entry remain silent while the flight gets a whoosh.
+    if(globe){
+      const flightObserver=new MutationObserver(changes=>{
+        for(const change of changes){
+          if(change.attributeName==='class' &&
+             change.target.classList.contains('star-unlocked') &&
+             !change.oldValue?.split(/\s+/).includes('star-unlocked')){
+            void playMovement();
+            break;
+          }
+        }
+      });
+      flightObserver.observe(globe,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
+    }
+    // Audio contexts need a user's interaction before Chrome permits playback.
+    // Unlock silently on the first tap/key press; never play a sound for selections.
+    let audioUnlocked=false;
+    const unlockSilently=()=>{
+      if(audioUnlocked||!enabled)return;
+      audioUnlocked=true;
+      getContext().catch(error=>{audioUnlocked=false;report('Audio error: '+error.message);});
+    };
+    document.addEventListener('pointerdown',unlockSilently,{passive:true});
+    document.addEventListener('keydown',unlockSilently);
     // The soccer ball dispatches this event at the instant its launch animation begins.
     // Play a kick (not a whoosh) here; form controls themselves stay silent.
     document.addEventListener('natfc:ball-move',()=>{void playKick();});
