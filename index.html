@@ -717,6 +717,36 @@ nav.tabs, section.view { display:none !important; }
 @media(max-width:650px){.globe-location-controls{gap:7px}.globe-location-controls button{flex:1 1 140px}.profile-unified-circle::before{opacity:.31!important}}
 @media(prefers-reduced-motion:reduce){.profile-unified-circle::before{transition:none!important}}
 </style>
+
+<style id="natfc-sequential-circle-reveal">
+/* Profile circles appear one after another, in form order. */
+@keyframes natfcCircleArrival {
+  0% { opacity:0; transform:translateY(20px) scale(.78); filter:blur(3px); }
+  65% { opacity:1; transform:translateY(-3px) scale(1.035); filter:blur(0); }
+  100% { opacity:1; transform:translateY(0) scale(1); filter:blur(0); }
+}
+@media (prefers-reduced-motion:no-preference) {
+ .profile-unified-circle.natfc-reveal-ready .profile-grid > .field,
+ .profile-unified-circle.natfc-reveal-ready .profile-second-row > .field,
+ .profile-unified-circle.natfc-reveal-ready .profile-second-row > .bmi-result {
+   opacity:0;
+ }
+ .profile-unified-circle.natfc-reveal-start .profile-grid > .field,
+ .profile-unified-circle.natfc-reveal-start .profile-second-row > .field,
+ .profile-unified-circle.natfc-reveal-start .profile-second-row > .bmi-result {
+   animation:natfcCircleArrival .65s cubic-bezier(.2,.8,.2,1) both !important;
+   animation-delay:var(--circle-order-delay,0ms) !important;
+ }
+ .profile-unified-circle.natfc-reveal-start .field:focus-within {
+   animation:none !important;opacity:1 !important;
+ }
+}
+@media (prefers-reduced-motion:reduce) {
+ .profile-unified-circle .profile-grid>.field,
+ .profile-unified-circle .profile-second-row>.field,
+ .profile-unified-circle .profile-second-row>.bmi-result {opacity:1!important;animation:none!important}
+}
+</style>
 </head><body><main class="app"><header class="top"><div class="brand"><div class="mark">⚽</div><div><strong>North American Tibetan FC · 40+ NUTRITION</strong><small>Fuel well. Play strong. Recover smart.</small></div></div><div class="badge">PERSONAL TRACKER · OFFLINE READY</div></header><section aria-label="North American Tibetan FC 40 Plus Nutrition welcome" class="hero hero-upgraded">
 <div class="hero-content"><div class="eyebrow"><span class="hero-dot"></span> NORTH AMERICAN TIBETAN FC <span class="eyebrow-divider">/</span> ACTIVE LIVING 40+</div>
 <h1>Fuel your health.<br/><em>Elevate your game.</em></h1>
@@ -732,7 +762,7 @@ nav.tabs, section.view { display:none !important; }
 <p class="globe-location-note" id="profileLocationStatus" role="status" aria-live="polite">Optional: Allow location access to shift the Earth globe's appearance for your general region. Your exact location is not displayed, stored, or sent by this app.</p>
 <div class="profile-unified-circle" aria-label="Profile measurements in one circle">
 <div aria-label="Player measurements" class="profile-scroll" role="region" tabindex="0"><div class="profile-grid">
-<div class="field"><label for="playerGender">Gender</label><select id="playerGender" aria-label="Select gender"><option value="">Select gender</option><option value="male">Male</option><option value="female">Female</option><option value="nonbinary">Non-binary</option><option value="other">Another identity</option><option value="private">Prefer not to say</option></select></div>
+<div class="field"><label for="playerGender">Gender</label><select id="playerGender" aria-label="Select gender"><option value="">Select gender</option><option value="male">Male</option><option value="female">Female</option></select></div>
 <div class="field"><label for="playerAge">Age <span class="unit-caption">years</span></label><input id="playerAge" inputmode="numeric" max="120" min="18" placeholder="e.g., 45" type="number"/></div>
 <div class="field"><label for="playerWeight">Weight</label><div class="profile-twocol"><input id="playerWeight" inputmode="decimal" min="1" placeholder="e.g., 80" step="0.1" type="number"/><select aria-label="Weight unit" id="playerWeightUnit"><option value="kg">kg</option><option value="lb">lb</option></select></div></div>
 <div class="field"><label for="playerHeight">Height</label><div class="profile-twocol"><input id="playerHeight" inputmode="decimal" min="1" placeholder="e.g., 175" step="0.1" type="number"/><select aria-label="Height unit" id="playerHeightUnit"><option value="cm">cm</option><option value="in">inches</option></select></div></div>
@@ -1138,6 +1168,25 @@ resetForm();renderHistory();
       status.textContent=err&&err.code===1?'Location permission was declined. Your globe still works with the default Earth theme.':'Unable to determine location. Your globe stays in its default Earth theme.';
     },{enableHighAccuracy:false,timeout:9000,maximumAge:300000});
   });
+})();
+</script>
+
+<script id="natfc-sequential-circle-reveal-script">
+(function(){
+  var globe=document.querySelector('.profile-unified-circle');
+  if(!globe || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var circles=globe.querySelectorAll('.profile-grid > .field, .profile-second-row > .field, .profile-second-row > .bmi-result');
+  circles.forEach(function(el,index){
+    el.style.setProperty('--circle-order-delay',String(Math.min(index*115,1400))+'ms');
+  });
+  globe.classList.add('natfc-reveal-ready');
+  function start(){globe.classList.add('natfc-reveal-start');}
+  if('IntersectionObserver' in window){
+    var observer=new IntersectionObserver(function(entries){
+      if(entries.some(function(e){return e.isIntersecting;})){start();observer.disconnect();}
+    },{threshold:0.05});
+    observer.observe(globe);
+  }else{start();}
 })();
 </script>
 </body></html>
