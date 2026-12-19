@@ -1154,21 +1154,24 @@ resetForm();renderHistory();
 
 
 <style id="natfc-stars-spinning-earth-v2">
-/* The globe turns only as a decorative backdrop: profile inputs never rotate. */
+/* Continuous globe rotation, while inputs and the surrounding text remain still. */
 .profile-unified-circle{isolation:isolate;overflow:hidden}
 .profile-unified-circle::before{
-  background-size:220% 100% !important;
+  background-size:cover !important;
   background-repeat:no-repeat !important;
-  animation:natfcEarthTurn 19s ease-in-out infinite alternate !important;
-  will-change:background-position;
+  background-position:center center !important;
+  animation:natfcEarthTurn 28s linear infinite !important;
+  animation-play-state:running !important;
+  transform-origin:center center;
+  will-change:transform;
 }
 @keyframes natfcEarthTurn{
-  from{background-position:0% 50%}
-  to{background-position:100% 50%}
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
 }
+/* Pause at the exact angle when location is successfully selected. */
 .profile-unified-circle.location-active::before{
-  animation:none !important;
-  background-position:var(--globe-lat,50%) 50% !important;
+  animation-play-state:paused !important;
 }
 /* Each profile bubble becomes a soft, star-lit planet. */
 .profile-unified-circle .profile-grid>.field,
@@ -1209,7 +1212,7 @@ resetForm();renderHistory();
   100%{opacity:1;transform:scale(1.12) rotate(12deg)}
 }
 @media(max-width:650px){
-  .profile-unified-circle::before{background-size:230% 100% !important}
+  .profile-unified-circle::before{background-size:cover !important}
   .profile-unified-circle .profile-grid>.field::before,
   .profile-unified-circle .profile-second-row>.field::before,
   .profile-unified-circle .profile-second-row>.bmi-result::before{font-size:18px;top:6%;right:18%}
