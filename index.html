@@ -748,60 +748,26 @@ nav.tabs, section.view { display:none !important; }
 }
 </style>
 
-<style id="natfc-sphere-motto-css">
-/* Typography orbits the profile Earth, without blocking input controls. */
-.profile-unified-circle{position:relative}
-.natfc-sphere-motto{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible}
-.natfc-sphere-motto text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:23px;font-weight:850;letter-spacing:2px;fill:#e9fff2;paint-order:stroke fill;stroke:#064a54;stroke-width:3px;stroke-linejoin:round;filter:drop-shadow(0 1px 2px #003f49)}
-.natfc-sphere-motto-mobile{display:none;pointer-events:none}
-@media(max-width:900px){
- .natfc-sphere-motto{display:none}
- .natfc-sphere-motto-mobile{display:block;width:min(100%,400px);height:auto;margin:-18px auto 0;z-index:3;position:relative;flex:0 0 auto}
- .natfc-sphere-motto-mobile text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;font-weight:850;letter-spacing:.55px;fill:#fff;paint-order:stroke fill;stroke:#06536b;stroke-width:3px;filter:drop-shadow(0 2px 2px #084a5c)}
-}
-@media(max-width:650px){.natfc-sphere-motto-mobile{margin:-12px auto -8px}}
-@media print{.natfc-sphere-motto text,.natfc-sphere-motto-mobile text{filter:none}}
-</style>
-
-<style id="natfc-orbit-slogan-outer-v3">
-/* Slogan travels beyond the Earth boundary, very slowly. Fields stay still. */
-.natfc-orbit-wrapper{position:relative;width:min(100%,980px);margin:46px auto 20px;padding:38px;isolation:isolate}
-.natfc-orbit-wrapper>.profile-unified-circle{width:100%!important;max-width:880px;margin:0 auto!important}
-.natfc-orbit-wrapper>.natfc-sphere-motto{
- position:absolute!important;display:block!important;inset:0!important;width:100%!important;height:100%!important;
- z-index:5;overflow:visible;pointer-events:none;
- animation:natfcSloganOrbit 110s linear infinite;
- transform-origin:50% 50%;
-}
-.natfc-orbit-wrapper>.natfc-sphere-motto text{fill:#0b665d;stroke:rgba(255,255,255,.94);stroke-width:5px;paint-order:stroke fill;font-size:21px;font-weight:850;letter-spacing:2px;filter:drop-shadow(0 1px 1px #a9cbc0)}
-.natfc-sphere-motto-mobile{display:none!important}
-@keyframes natfcSloganOrbit{to{transform:rotate(360deg)}}
-@media(max-width:900px){.natfc-orbit-wrapper{padding:25px;margin:36px auto 16px}.natfc-orbit-wrapper>.natfc-sphere-motto text{font-size:25px;letter-spacing:1.5px}}
-@media(max-width:650px){.natfc-orbit-wrapper{padding:15px;margin:25px auto 12px}.natfc-orbit-wrapper>.natfc-sphere-motto text{font-size:34px;letter-spacing:.7px}}
-@media(prefers-reduced-motion:reduce){.natfc-orbit-wrapper>.natfc-sphere-motto{animation:none!important}}
-@media print{.natfc-orbit-wrapper>.natfc-sphere-motto{animation:none!important}}
-</style>
-<style id="natfc-mobile-orbit-slogan-v4">
-.natfc-orbit-mobile{display:none}
-@media(max-width:650px){
- .natfc-orbit-wrapper>.natfc-sphere-motto{display:none!important}
- .natfc-orbit-wrapper{padding:0;margin:12px auto 20px}
- .natfc-orbit-mobile{display:grid;place-items:center;width:220px;height:220px;margin:8px auto 18px;position:relative}
- .natfc-orbit-mobile svg{width:100%;height:100%;animation:natfcSloganOrbit 110s linear infinite;position:absolute;inset:0;overflow:visible}
- .natfc-orbit-mobile svg text{font:800 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;fill:#0b665d;letter-spacing:1px}
- .natfc-orbit-mobile-earth{font-size:74px;line-height:1;filter:drop-shadow(0 10px 10px rgba(12,69,80,.18))}
- .natfc-orbit-wrapper>.profile-unified-circle{margin:0 auto!important}
-}
-@media(prefers-reduced-motion:reduce){.natfc-orbit-mobile svg{animation:none!important}}
-</style>
 <style id="natfc-heading-outside-globe">
-.natfc-external-heading{text-align:center;margin:30px auto 18px;max-width:940px;padding:0 16px;position:relative;z-index:6}
-.natfc-external-kicker{font-size:clamp(10px,1.5vw,13px);font-weight:800;letter-spacing:.15em;color:#0c7463;line-height:1.6}
+/* Keep the slogan in its own stationary row, wholly outside the moving globe. */
+.natfc-external-heading{
+  position:relative; z-index:2; isolation:isolate;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  width:100%; max-width:940px; margin:30px auto 28px;
+  padding:20px 16px 24px; text-align:center;
+  background:#fff; border-radius:22px;
+}
+.natfc-external-kicker{font-size:clamp(10px,1.5vw,13px);font-weight:800;letter-spacing:.13em;color:#0c7463;line-height:1.6}
 .natfc-external-kicker span{padding:0 .3em;color:#6f9990}
-.natfc-external-heading h1{font-size:clamp(29px,4.5vw,54px);line-height:1.13;letter-spacing:-.045em;margin:12px 0 0;color:#0b3e38;font-weight:830}
+.natfc-external-heading h1{font-size:clamp(28px,4.5vw,54px);line-height:1.16;letter-spacing:-.04em;margin:12px 0 0;color:#0b3e38;font-weight:830;max-width:100%;text-wrap:balance}
 .natfc-external-heading h1 em{color:#0b8778;font-style:normal}
-.natfc-orbit-wrapper{margin-top:10px!important}
-@media(max-width:650px){.natfc-external-heading{margin:26px auto 12px}.natfc-orbit-wrapper{margin-top:0!important}}
+.natfc-orbit-wrapper{position:relative;width:100%;max-width:980px;margin:0 auto 24px;padding:16px 0 0;isolation:isolate}
+.natfc-orbit-wrapper>.profile-unified-circle{width:100%;max-width:880px;margin:0 auto}
+@media(max-width:650px){
+ .natfc-external-heading{margin:18px auto 22px;padding:14px 10px 18px}
+ .natfc-external-heading h1{font-size:clamp(26px,8vw,38px)}
+ .natfc-orbit-wrapper{padding-top:8px;margin-bottom:18px}
+}
 </style>
 </head><body><main class="app"><header class="top"><div class="brand"><div class="mark">⚽</div><div><strong>North American Tibetan FC · 40+ NUTRITION</strong><small>Fuel well. Play strong. Recover smart.</small></div></div><div class="badge">PERSONAL TRACKER · OFFLINE READY</div></header><section aria-label="North American Tibetan FC 40 Plus Nutrition welcome" class="hero hero-upgraded">
 <div class="hero-content">
@@ -1197,7 +1163,7 @@ resetForm();renderHistory();
   background-size:cover !important;
   background-repeat:no-repeat !important;
   background-position:center center !important;
-  animation:natfcEarthTurn 28s linear infinite !important;
+  animation:natfcEarthTurn 100s linear infinite !important;
   animation-play-state:running !important;
   transform-origin:center center;
   will-change:transform;
