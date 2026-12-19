@@ -1748,7 +1748,7 @@ resetForm();renderHistory();
 /* Brighter natural starlight: no drawn symbol, badge, cross or visible star shape. */
 .profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open)::before{
   content:""!important;
-  width:28px!important;height:28px!important;
+  width:56px!important;height:56px!important;
   background:#fff!important;
   border:0!important;border-radius:50%!important;
   box-shadow:0 0 5px 2px rgba(255,255,255,.98),
@@ -1921,6 +1921,102 @@ resetForm();renderHistory();
 .profile-unified-circle::after{
   content:none!important;
   display:none!important;
+}
+</style>
+
+<style id="natfc-airplane-star-trail-style">
+/* A narrow, dissipating contrail follows the incoming star; it is not an Earth border. */
+#natfc-star-flight-trail{
+  position:fixed; inset:0; width:100%; height:100%;
+  pointer-events:none!important; z-index:10000; background:transparent;
+}
+@media (prefers-reduced-motion:reduce){#natfc-star-flight-trail{display:none!important}}
+</style>
+<script id="natfc-airplane-star-trail-script">
+(function(){
+  'use strict';
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const globe=document.querySelector('.profile-unified-circle.natfc-stepwise');
+  if(!globe)return;
+  const canvas=document.createElement('canvas');
+  canvas.id='natfc-star-flight-trail';canvas.setAttribute('aria-hidden','true');
+  document.body.appendChild(canvas);
+  const ctx=canvas.getContext('2d');if(!ctx)return;
+  let lastStar=null,points=[],lastTime=0,frame=0;
+  function resize(){
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    const w=window.innerWidth,h=window.innerHeight;
+    if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){
+      canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+      canvas.style.width=w+'px';canvas.style.height=h+'px';
+    }
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    return {w,h};
+  }
+  function render(now){
+    frame=requestAnimationFrame(render);
+    const {w,h}=resize();ctx.clearRect(0,0,w,h);
+    if(document.hidden){points=[];return;}
+    const star=globe.querySelector('.star-unlocked:not(.natfc-question-open)');
+    if(star!==lastStar){lastStar=star;points=[];lastTime=0;}
+    if(!star)return;
+    const flight=star.getAnimations().find(a=>a.animationName==='natfcStarlightLand'&&a.playState==='running');
+    const t=flight?Number(flight.currentTime)||0:Infinity;
+    // Trail follows the actual star position only while it is flying in.
+    if(t<7100){
+      const r=star.getBoundingClientRect();
+      const x=r.left+r.width/2,y=r.top+r.height/2;
+      if(Number.isFinite(x)&&Number.isFinite(y)&&now-lastTime>25){
+        points.push({x,y,t:now});lastTime=now;
+      }
+    }
+    // A short vapor trail slowly vanishes instead of leaving a line on Earth.
+    points=points.filter(p=>now-p.t<1850);
+    if(points.length<2)return;
+    ctx.lineJoin='round';ctx.lineCap='round';
+    for(let i=1;i<points.length;i++){
+      const a=points[i-1],b=points[i];
+      const age=(now-b.t)/1850;
+      const k=Math.max(0,1-age);
+      // Soft airplane-like white-blue wake, tapered and fading backward.
+      ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+      ctx.lineWidth=9*k+1;ctx.strokeStyle='rgba(172,222,255,'+(0.18*k)+')';ctx.stroke();
+      ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+      ctx.lineWidth=3*k+.35;ctx.strokeStyle='rgba(255,255,255,'+(0.72*k)+')';ctx.stroke();
+    }
+  }
+  frame=requestAnimationFrame(render);
+  window.addEventListener('pagehide',()=>{cancelAnimationFrame(frame);canvas.remove();},{once:true});
+})();
+</script>
+<style id="natfc-star-no-circular-shadow">
+/* Keep the 56px blinking star and its flight trail, but remove the circular light halo/shadow. */
+.profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open){
+  box-shadow:none!important;
+  filter:none!important;
+}
+.profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open)::before{
+  box-shadow:none!important;
+  filter:none!important;
+  outline:none!important;
+  border:0!important;
+  background:#fff!important;
+  animation:natfcCleanStarBlink 3.2s ease-in-out infinite!important;
+}
+.profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open)::after{
+  content:none!important;
+  display:none!important;
+}
+@keyframes natfcCleanStarBlink{
+  0%,100%{opacity:.4;transform:translate(-50%,-50%) scale(.90)}
+  27%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}
+  53%{opacity:.55;transform:translate(-50%,-50%) scale(.94)}
+  75%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}
+}
+@media(prefers-reduced-motion:reduce){
+  .profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open)::before{
+    animation:none!important;opacity:1!important;transform:translate(-50%,-50%)!important;
+  }
 }
 </style>
 </body></html>
