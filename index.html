@@ -996,6 +996,112 @@ body.natfc-dashboard-mode #natfcDashboardReturn {display:flex!important;justify-
 #natfcBackToQuestions {border-radius:999px;padding:10px 17px;font-weight:750;background:#173453;color:#fff;border:1px solid #87bce1;}
 body.natfc-dashboard-mode .profile-panel {max-width:1100px;margin:16px auto;padding:clamp(12px,2.6vw,28px);}
 </style>
+<style id="natfc-mobile-earth-layout-fix-2026">
+/* Mobile Earth repair: previous phone styles made the globe a tall rectangular
+   panel, while its Earth image was clipped to a circle. Keep the Earth genuinely
+   square/circular, with one interactive question centered over it. */
+@media screen and (max-width:650px) {
+  .natfc-orbit-wrapper {
+    box-sizing:border-box!important;
+    width:100%!important;
+    max-width:460px!important;
+    margin:0 auto 28px!important;
+    padding:10px 0 12px!important;
+    overflow:visible!important;
+  }
+  .natfc-orbit-wrapper > .profile-unified-circle {
+    box-sizing:border-box!important;
+    position:relative!important;
+    display:block!important;
+    width:min(100%,420px)!important;
+    max-width:420px!important;
+    height:auto!important;
+    min-height:0!important;
+    aspect-ratio:1 / 1!important;
+    padding:0!important;
+    margin:0 auto!important;
+    border-radius:50%!important;
+    border:0!important;
+    overflow:visible!important;
+    isolation:isolate!important;
+    /* Ocean-blue fallback while the satellite image loads on a mobile network. */
+    background:radial-gradient(circle at 28% 24%,#399dcc 0%,#116ba8 45%,#05376e 75%,#011b43 100%)!important;
+  }
+  .natfc-orbit-wrapper > .profile-unified-circle::before {
+    content:""!important;
+    position:absolute!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    border-radius:50%!important;
+    clip-path:circle(50% at 50%)!important;
+    opacity:.98!important;
+    background-position:center center!important;
+    background-size:cover!important;
+    background-repeat:no-repeat!important;
+    pointer-events:none!important;
+  }
+  .profile-unified-circle .profile-scroll,
+  .profile-unified-circle .profile-second-row {
+    box-sizing:border-box!important;
+    position:absolute!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    overflow:visible!important;
+    display:grid!important;
+    grid-template-columns:1fr!important;
+    place-items:center!important;
+    gap:0!important;
+  }
+  .profile-unified-circle .profile-grid {
+    box-sizing:border-box!important;
+    position:relative!important;
+    width:100%!important;
+    height:100%!important;
+    margin:0!important;
+    padding:0!important;
+    display:grid!important;
+    grid-template-columns:1fr!important;
+    grid-template-rows:1fr!important;
+    place-items:center!important;
+    gap:0!important;
+  }
+  /* Hiding inactive fields also removes their layout slots, so the active
+     question stays at the exact center of the Earth on every phone size. */
+  .profile-unified-circle.natfc-stepwise .profile-grid > .field:not(.star-unlocked),
+  .profile-unified-circle.natfc-stepwise .profile-second-row > .field:not(.star-unlocked),
+  .profile-unified-circle.natfc-stepwise .profile-second-row > .bmi-result:not(.star-unlocked) {
+    display:none!important;
+  }
+  .profile-unified-circle .profile-grid > .field,
+  .profile-unified-circle .profile-second-row > .field,
+  .profile-unified-circle .profile-second-row > .bmi-result {
+    box-sizing:border-box!important;
+    grid-column:1!important;
+    grid-row:1!important;
+    justify-self:center!important;
+    align-self:center!important;
+    max-width:min(82%,260px)!important;
+    margin:0!important;
+    z-index:4;
+  }
+  .profile-unified-circle.natfc-stepwise .star-unlocked.natfc-question-open {
+    width:clamp(180px,58vw,235px)!important;
+    max-width:82%!important;
+    min-height:205px!important;
+  }
+  .profile-unified-circle.natfc-stepwise .profile-second-row > .bmi-result.star-unlocked {
+    width:clamp(180px,58vw,235px)!important;
+    max-width:82%!important;
+    min-height:195px!important;
+  }
+  .profile-unified-circle .profile-swipe-hint {display:none!important;}
+}
+</style>
 </head><body><main class="app"><header class="top"><div class="brand"><div class="mark">⚽</div><div><strong>North American Tibetan FC · 40+ NUTRITION</strong><small>Fuel well. Play strong. Recover smart.</small></div></div><div class="badge">PERSONAL TRACKER · OFFLINE READY</div></header>
 <section class="natfc-welcome-copy" aria-label="North American Tibetan FC welcome">
   <p class="natfc-welcome-description">A focused wellness for players 40+. Track your measurements and understand changes over time.</p>
