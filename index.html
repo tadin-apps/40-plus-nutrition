@@ -81,7 +81,7 @@
 .field-goal-top{top:0;border-top:0}.field-goal-bottom{bottom:0;border-bottom:0}
 .hero-ball{position:absolute;font-size:55px;top:68px;left:76px;filter:drop-shadow(0 6px 7px rgba(0,0,0,.24));transform:rotate(10deg)}
 .hero-art-label{color:#d8f9d7;font-size:10px;letter-spacing:1.7px;font-weight:800;text-align:center}.hero-art-label span{color:#ddfca5}
-.profile-second-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(165px,.9fr);gap:14px;align-items:start;margin-top:15px;border-top:1px solid #e1ebe5;padding-top:15px}
+.profile-second-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;margin-top:15px;border-top:1px solid #e1ebe5;padding-top:15px}
 .profile-second-row .field{min-width:0;margin:0}.profile-second-row label{display:block;min-height:38px}.profile-second-row input{width:100%}.profile-second-row .bmi-result{min-height:94px}
 @media(max-width:800px){.hero-upgraded{grid-template-columns:minmax(0,1fr) 150px;padding:27px 25px}.hero-art-ring{width:145px;height:145px}.hero-field{transform:scale(.68)}.hero-ball{font-size:35px;top:50px;left:52px}.hero-art-label{font-size:8px}.profile-second-row{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-second-row label{min-height:0}}
 @media(max-width:580px){.hero-upgraded{grid-template-columns:1fr;gap:8px}.hero-art{display:none}.hero-upgraded h1{font-size:35px}.profile-second-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.profile-second-row label{font-size:12px;min-height:40px}.profile-second-row .bmi-result{align-self:stretch}}
@@ -275,6 +275,8 @@ body{background:linear-gradient(180deg,#fafbfb 0%,#f4f6f5 520px,#f5f6f7 100%);fo
 </div></div>
 <p class="profile-swipe-hint">↔ Swipe across the first row to view Age · Weight · Height · Blood oxygen.</p>
 <div aria-label="Additional player health measurements" class="profile-second-row">
+<div class="field"><label for="playerGender">Gender</label><select id="playerGender" aria-label="Select gender"><option value="">Select gender</option><option value="male">Male</option><option value="female">Female</option><option value="nonbinary">Non-binary</option><option value="other">Another identity</option><option value="private">Prefer not to say</option></select></div>
+<div class="field"><label for="playerHemoglobin">🩸 Hemoglobin (Hb, g/dL)</label><input id="playerHemoglobin" type="number" inputmode="decimal" min="3" max="25" step="0.1" placeholder="e.g., 14.5"/><small class="tiny muted">From a blood test; different from HbA1c.</small></div>
 <div class="field"><label for="playerSys">🩺 Blood pressure · Systolic (mmHg)</label><input id="playerSys" inputmode="numeric" max="260" min="50" placeholder="e.g., 120" step="1" type="number"/></div>
 <div class="field"><label for="playerDia">🩺 Blood pressure · Diastolic (mmHg)</label><input id="playerDia" inputmode="numeric" max="160" min="30" placeholder="e.g., 80" step="1" type="number"/></div>
 <div class="field"><label for="playerA1c">🧪 HbA1c (%)</label><input id="playerA1c" inputmode="decimal" max="20" min="3" placeholder="e.g., 5.7" step="0.1" type="number"/><small class="tiny muted">Enter your latest laboratory result, if available.</small></div>
@@ -292,8 +294,8 @@ body{background:linear-gradient(180deg,#fafbfb 0%,#f4f6f5 520px,#f5f6f7 100%);fo
   <span class="trend-legend-item"><strong>Latest</strong><span>— most recent saved result</span></span>
 </div>
 <div class="profile-trend-charts" id="profileTrendCharts"></div>
-<p class="profile-medical-note">Reference ranges are for adults and are educational, not medical diagnoses or fitness clearance. One blood-pressure reading does not establish hypertension. HbA1c screening thresholds do not by themselves confirm diabetes. SpO₂ readings can be affected by altitude, circulation, device accuracy, skin pigmentation and other factors. If a value is unexpectedly low, repeat it and consider your symptoms. Seek prompt medical advice for persistently concerning readings; severe symptoms warrant emergency care.</p>
-<p class="profile-sources">Sources: <a href="https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings" rel="noopener" target="_blank">American Heart Association — BP</a> · <a href="https://www.cdc.gov/diabetes/diabetes-testing/prediabetes-a1c-test.html" rel="noopener" target="_blank">CDC — HbA1c</a> · <a href="https://www.fda.gov/consumers/consumer-updates/pulse-oximeter-basics" rel="noopener" target="_blank">FDA — pulse oximeters</a> · <a href="https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html" rel="noopener" target="_blank">CDC — adult BMI</a>.</p>
+<p class="profile-medical-note">Reference ranges are for adults and are educational, not medical diagnoses or fitness clearance. One blood-pressure reading does not establish hypertension. HbA1c screening thresholds do not by themselves confirm diabetes. SpO₂ readings can be affected by altitude, circulation, device accuracy, skin pigmentation and other factors. Hemoglobin (Hb) lab reference ranges vary by laboratory and physiology; the selected gender is not a substitute for clinical interpretation. If a value is unexpectedly low, repeat it and consider your symptoms. Seek prompt medical advice for persistently concerning readings; severe symptoms warrant emergency care.</p>
+<p class="profile-sources">Sources: <a href="https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings" rel="noopener" target="_blank">American Heart Association — BP</a> · <a href="https://www.cdc.gov/diabetes/diabetes-testing/prediabetes-a1c-test.html" rel="noopener" target="_blank">CDC — HbA1c</a> · <a href="https://www.fda.gov/consumers/consumer-updates/pulse-oximeter-basics" rel="noopener" target="_blank">FDA — pulse oximeters</a> · <a href="https://medlineplus.gov/ency/article/003645.htm" rel="noopener" target="_blank">MedlinePlus — Hemoglobin</a> · <a href="https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html" rel="noopener" target="_blank">CDC — adult BMI</a>.</p>
 </section>
 </section><nav aria-label="App sections" class="tabs"><button class="tab active" data-tab="today">Today</button><button class="tab" data-tab="guide">Nutrition</button><button class="tab" data-tab="match">Match day</button><button class="tab" data-tab="recommend">Recommendations</button><button class="tab" data-tab="physical">Physical checks</button><button class="tab" data-tab="settings">Settings</button></nav>
 <section class="view active" id="today"><div class="grid"><div class="col12"><div class="row" style="flex-wrap:wrap"><div><h2 class="section-title">Today's overview</h2><p class="sub" id="dateText"></p></div><span class="pill" id="streakText">Every healthy choice counts</span></div></div><article class="card col4"><div class="row"><strong>💧 Water logged</strong><span class="tiny muted">Goal is editable</span></div><div class="kpi" id="waterMetric">0 <small>ml</small></div><div class="row tiny muted"><span>Daily progress</span><span id="waterGoalText"></span></div><div class="progress"><div class="fill" id="waterProgress"></div></div><div class="quick"><button class="secondary" data-water="250">+250 ml</button><button class="secondary" data-water="500">+500 ml</button></div></article><article class="card col4" style="display:none!important"><strong>🥗 Meals logged</strong><div class="kpi"><span id="mealMetric">0</span> <small>today</small></div><p class="tiny muted">Log your meals to see your daily nutrition record.</p></article><article class="card col4" style="display:none!important"><strong>💪 Protein logged</strong><div class="kpi" id="proteinMetric">0 <small>g</small></div><p class="tiny muted">Protein values are entered by you; the app does not calculate nutrients automatically from food names.</p><button class="secondary" data-goto="guide">Nutrition tips →</button></article><article class="card col7" style="display:none!important"><div class="row"><h2 class="section-title">Your food log</h2></div><p class="sub">Meals added today</p><div id="todayMeals"></div></article><article class="card col5"><h2 class="section-title">Today's 40+ checklist</h2><p class="sub">Small habits make a difference</p><div id="dailyChecks"></div><div class="notice">These suggestions are educational, not a diagnosis or a personalized eating plan. If you have kidney, heart, or metabolic conditions, or a fluid restriction, follow your clinician's guidance.</div></article></div></section>
@@ -402,7 +404,7 @@ qs('#physTasksClear').addEventListener('click',()=>{all('[data-phys-task]').forE
 /* Player profile: browser-local values, dated history, category descriptions and independent SVG trends. */
 (()=>{
 'use strict';
-const ids=['playerAge','playerWeight','playerWeightUnit','playerHeight','playerHeightUnit','playerSpO2','playerSys','playerDia','playerA1c'];
+const ids=['playerAge','playerWeight','playerWeightUnit','playerHeight','playerHeightUnit','playerSpO2','playerSys','playerDia','playerA1c','playerGender','playerHemoglobin'];
 const $=id=>document.getElementById(id), storeKey='natfc-player-profile-v1', historyKey='natfc-profile-measurements-v2';
 const num=id=>$(id).value.trim()===''?null:Number($(id).value);
 const nice=n=>Number.isFinite(n)?Number(n).toFixed(1):'—';
@@ -422,6 +424,14 @@ function category(metric,v,extra){
  if(metric==='bmi')return v<18.5?['Below healthy-weight category','caution','Adult BMI: under 18.5 is underweight; 18.5–24.9 healthy; 25–29.9 overweight; 30+ obesity. BMI is a screening tool.']:v<25?['Healthy-weight category','ok','Adult reference: 18.5–24.9; under 18.5 underweight; 25–29.9 overweight; 30+ obesity.']:v<30?['Overweight category','caution','Adult BMI: 25–29.9 overweight; 18.5–24.9 healthy; 30+ obesity.']:['Obesity category','high','Adult BMI: 30+ obesity; 18.5–24.9 healthy. BMI alone cannot assess fitness.'];
  if(metric==='spo2')return v>=95?['Typical range','ok','FDA: most healthy individuals have SpO₂ of 95–100% at sea level. Readings may vary with altitude and health conditions.']:v>=93?['Below usual range — recheck','caution','Typical SpO₂ is 95–100%. Repeat correctly and discuss persistent low readings promptly with a clinician.']:['Low — seek medical advice','high','Typical SpO₂ is 95–100%. Repeat promptly; a persistently low reading merits prompt medical evaluation. Severe symptoms warrant emergency care.'];
  if(metric==='a1c')return v<5.7?['Below prediabetes threshold','ok','CDC adult screening: below 5.7% normal; 5.7–6.4% prediabetes range; 6.5%+ diabetes range.']:v<6.5?['Prediabetes screening range','caution','CDC: 5.7–6.4% prediabetes range. A laboratory test and clinical assessment are needed to interpret this result.']:['Diabetes screening range','high','CDC: 6.5% or higher diabetes range. Confirmation and individual interpretation belong with a healthcare professional.'];
+ if(metric==='hb'){
+  const reference=extra==='male'?[13.8,17.2]:extra==='female'?[12.1,15.1]:null;
+  const explanation='Hemoglobin (Hb) is different from HbA1c. MedlinePlus lists typical adult male 13.8–17.2 g/dL and female 12.1–15.1 g/dL. Your laboratory’s reference interval and clinical context take priority. Gender selection alone does not establish the appropriate physiological reference interval.';
+  if(!reference)return ['Recorded · check lab range','neutral',explanation];
+  if(v<reference[0])return ['Below illustrative range','caution',explanation];
+  if(v>reference[1])return ['Above illustrative range','caution',explanation];
+  return ['Within illustrative range','ok',explanation];
+ }
  if(metric==='bp'){
  const s=v,d=extra;
  const note='Adult resting BP: normal <120 AND <80; elevated 120–129 AND <80; stage 1 130–139 OR 80–89; stage 2 ≥140 OR ≥90 mmHg. Classify by the higher category.';
@@ -461,10 +471,12 @@ function showInsights(history){
  if(!history.length){section.hidden=true;return}section.hidden=false;
  const last=history[history.length-1];const when=new Date(last.at);
  $('profileSavedNotice').textContent=`Updated ${Number.isFinite(when.getTime())?when.toLocaleString():'recently'}  ·  ${history.length} saved ${history.length===1?'check-in':'check-ins'} on this device`;
+ const genderLabel={male:'Male',female:'Female',nonbinary:'Non-binary',other:'Another identity',private:'Not specified'}[last.gender]||'Not specified';
  const entries=[
   {label:'Blood oxygen',icon:'🫁',val:last.spo2,unit:'%',key:'spo2',reference:'Typical at sea level: 95–100%'},
   {label:'Blood pressure',icon:'🩺',val:last.sys===null?null:last.sys,unit:'mmHg',key:'bp',extra:last.dia,reference:'Normal resting: below 120/80'},
   {label:'HbA1c',icon:'🧪',val:last.a1c,unit:'%',key:'a1c',reference:'Normal screening: below 5.7%'},
+  {label:'Hemoglobin (Hb)',icon:'🩸',val:last.hemoglobin??null,unit:'g/dL',key:'hb',extra:last.gender,reference:'Typical adult male: 13.8–17.2 · female: 12.1–15.1 g/dL · check your lab'},
   {label:'Body mass index',icon:'⚖️',val:last.bmi,unit:'kg/m²',key:'bmi',reference:'Adult healthy-weight: 18.5–24.9'}
  ];
  for(const metric of entries){
@@ -484,20 +496,21 @@ function showInsights(history){
   const desc=document.createElement('p');desc.textContent=cat[2];detail.appendChild(desc);card.appendChild(detail);
   range.appendChild(card);
  }
- const defs=[['Blood oxygen','spo2','%'],['Systolic blood pressure','sys','mmHg'],['Diastolic blood pressure','dia','mmHg'],['HbA1c','a1c','%'],['BMI','bmi','kg/m²']];
+ const defs=[['Blood oxygen','spo2','%'],['Systolic blood pressure','sys','mmHg'],['Diastolic blood pressure','dia','mmHg'],['HbA1c','a1c','%'],['BMI','bmi','kg/m²'],['Hemoglobin (Hb)','hemoglobin','g/dL']];
  for(const [title,key,unit] of defs){const points=history.filter(p=>Number.isFinite(p[key])).map(p=>({at:p.at,v:p[key]}));charts.appendChild(drawSvgChart(title,points,unit));}
 }
 try{const data=JSON.parse(localStorage.getItem(storeKey)||'null');if(data)ids.forEach(id=>{if(data[id]!==undefined)$(id).value=data[id]})}catch{}update();showInsights(loadHistory());
 $('savePlayerProfile').addEventListener('click',()=>{
- const age=num('playerAge'),spo=num('playerSpO2'),sys=num('playerSys'),dia=num('playerDia'),a1c=num('playerA1c'),w=num('playerWeight'),h=num('playerHeight');
+ const age=num('playerAge'),spo=num('playerSpO2'),sys=num('playerSys'),dia=num('playerDia'),a1c=num('playerA1c'),hemoglobin=num('playerHemoglobin'),gender=$('playerGender').value,w=num('playerWeight'),h=num('playerHeight');
  if(age!==null&&(!Number.isInteger(age)||age<18||age>120)){alert('Please enter an age between 18 and 120.');return}
  if((w!==null&&(!Number.isFinite(w)||w<=0))||(h!==null&&(!Number.isFinite(h)||h<=0))){alert('Please enter valid height and weight measurements.');return}
  if(spo!==null&&(!Number.isInteger(spo)||spo<50||spo>100)){alert('Please enter blood oxygen between 50 and 100%, or leave blank.');return}
  if((sys===null)!==(dia===null)){alert('Enter both blood pressure numbers or leave both blank.');return}
  if(sys!==null&&(!Number.isInteger(sys)||sys<50||sys>260||!Number.isInteger(dia)||dia<30||dia>160||sys<=dia)){alert('Please check systolic and diastolic blood pressure values.');return}
  if(a1c!==null&&(!Number.isFinite(a1c)||a1c<3||a1c>20)){alert('Please enter HbA1c between 3% and 20%, or leave blank.');return}
+ if(hemoglobin!==null&&(!Number.isFinite(hemoglobin)||hemoglobin<3||hemoglobin>25)){alert('Please enter hemoglobin between 3 and 25 g/dL, or leave blank.');return}
  const data={};ids.forEach(id=>data[id]=$(id).value);
- const entry={at:new Date().toISOString(),spo2:spo,sys,dia,a1c,bmi:getBmi()};
+ const entry={at:new Date().toISOString(),spo2:spo,sys,dia,a1c,hemoglobin,gender,bmi:getBmi()};
  try{localStorage.setItem(storeKey,JSON.stringify(data));const history=loadHistory();history.push(entry);const limited=history.slice(-60);localStorage.setItem(historyKey,JSON.stringify(limited));showInsights(limited);$('profileInsights').scrollIntoView({behavior:'smooth',block:'start'});}catch{alert('The browser could not save your profile. Check storage settings.');}
 });
 $('clearPlayerProfile').addEventListener('click',()=>{if(!confirm('Clear your profile AND saved measurement history on this device?'))return;localStorage.removeItem(storeKey);localStorage.removeItem(historyKey);ids.forEach(id=>$(id).value='');$('playerWeightUnit').value='kg';$('playerHeightUnit').value='cm';update();showInsights([])});
