@@ -1887,4 +1887,24 @@ resetForm();renderHistory();
   label();
 })();
 </script>
+
+<style id="natfc-clean-earth-edge-v1">
+/* Remove the artificial mint-colored halo and translucent light band at the globe edge.
+   Keep the Earth image rotating and allow incoming stars to travel outside the globe. */
+.profile-unified-circle{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+}
+.profile-unified-circle::before{
+  border-radius:50%!important;
+  clip-path:circle(49.9% at 50% 50%)!important;
+  box-shadow:none!important;
+}
+.profile-unified-circle::after{
+  content:none!important;
+  display:none!important;
+}
+</style>
 </body></html>
