@@ -1693,4 +1693,37 @@ resetForm();renderHistory();
   .profile-unified-circle.natfc-stepwise .star-unlocked::after{transform:translate(-50%,-50%) rotate(18deg)!important}
 }
 </style>
+
+<style id="natfc-distant-sky-star-v2">
+/* A distant star is a pinprick of light, not a glowing badge. Keep the
+   larger invisible field available for tapping to reveal the question. */
+.profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open)::before{
+  width:3px!important;height:3px!important;
+  background:radial-gradient(circle,#fff 0 42%,#eaf5ff 68%,rgba(225,241,255,0) 100%)!important;
+  box-shadow:0 0 2px 1px rgba(255,255,255,.72),0 0 6px 2px rgba(200,228,255,.30)!important;
+  animation:natfcDistantStarTwinkle 5.7s ease-in-out infinite!important;
+}
+.profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open)::after{
+  width:12px!important;height:12px!important;
+  background:linear-gradient(90deg,transparent 47%,rgba(238,247,255,.28) 50%,transparent 53%),
+             linear-gradient(0deg,transparent 47%,rgba(238,247,255,.22) 50%,transparent 53%)!important;
+  opacity:.23!important;filter:blur(.6px)!important;
+  animation:natfcDistantStarRay 6.1s ease-in-out infinite!important;
+}
+@keyframes natfcDistantStarTwinkle{
+  0%,100%{opacity:.62;filter:brightness(.85);transform:translate(-50%,-50%) scale(.9)}
+  38%{opacity:1;filter:brightness(1.28);transform:translate(-50%,-50%) scale(1.08)}
+  67%{opacity:.76;filter:brightness(1);transform:translate(-50%,-50%) scale(.94)}
+}
+@keyframes natfcDistantStarRay{
+  0%,100%{opacity:.13;transform:translate(-50%,-50%) rotate(18deg) scale(.88)}
+  48%{opacity:.28;transform:translate(-50%,-50%) rotate(20deg) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){
+ .profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open)::before,
+ .profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open)::after{
+   animation:none!important;transform:translate(-50%,-50%)!important;
+ }
+}
+</style>
 </body></html>
