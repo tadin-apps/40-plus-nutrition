@@ -2023,6 +2023,40 @@ resetForm();renderHistory();
       src.connect(filter);filter.connect(env);env.connect(ac.destination);
       src.start(when);src.stop(when+duration);
     }
+    // Short, punchy football-impact sound: an initial boot-to-ball click,
+    // followed by a low, damped thump. Played only when the ball launches.
+    function kick(ac,when=ac.currentTime){
+      const thump=ac.createOscillator();
+      thump.type='sine';
+      thump.frequency.setValueAtTime(165,when);
+      thump.frequency.exponentialRampToValueAtTime(58,when+.19);
+      const body=ac.createGain();
+      body.gain.setValueAtTime(.0001,when);
+      body.gain.exponentialRampToValueAtTime(.85,when+.008);
+      body.gain.exponentialRampToValueAtTime(.0001,when+.24);
+      thump.connect(body);body.connect(ac.destination);
+      thump.start(when);thump.stop(when+.25);
+
+      const length=Math.ceil(ac.sampleRate*.17);
+      const buffer=ac.createBuffer(1,length,ac.sampleRate);
+      const samples=buffer.getChannelData(0);
+      for(let i=0;i<length;i++)samples[i]=(Math.random()*2-1)*(1-i/length);
+      const impact=ac.createBufferSource();impact.buffer=buffer;
+      const filter=ac.createBiquadFilter();filter.type='lowpass';
+      filter.frequency.setValueAtTime(2200,when);
+      filter.frequency.exponentialRampToValueAtTime(320,when+.14);
+      const snap=ac.createGain();
+      snap.gain.setValueAtTime(.0001,when);
+      snap.gain.linearRampToValueAtTime(.52,when+.004);
+      snap.gain.exponentialRampToValueAtTime(.0001,when+.16);
+      impact.connect(filter);filter.connect(snap);snap.connect(ac.destination);
+      impact.start(when);impact.stop(when+.17);
+    }
+    async function playKick(){
+      if(!enabled||document.hidden)return;
+      try{const ac=await getContext();kick(ac,ac.currentTime+.008);}
+      catch(error){report('Kick audio error: '+error.message);}
+    }
     async function playMovement(){
       if(!enabled||document.hidden||performance.now()-lastMovement<900)return;
       lastMovement=performance.now();
@@ -2051,14 +2085,15 @@ resetForm();renderHistory();
       else{report('Sound enabled. Click ▶ Test whoosh to hear it.');try{await getContext();}catch(error){report('Audio error: '+error.message);}}
     });
     if(globe){
-      globe.addEventListener('change',event=>{if(event.target.matches('input,select'))void playMovement();});
-      globe.addEventListener('click',event=>{if(event.target.closest('.star-unlocked'))void playMovement();});
+      // No audio when opening/selecting a dropdown, typing, or clicking an answer.
+      // Sound is reserved for the star arrival, not user input interactions.
       globe.addEventListener('animationend',event=>{
         if(event.animationName==='natfcStarlightLand'&&event.target.matches('.star-unlocked'))void playLanding();
       });
     }
-    if(next)next.addEventListener('click',()=>void playMovement());
-    document.addEventListener('natfc:ball-move',()=>void playMovement());
+    // The soccer ball dispatches this event at the instant its launch animation begins.
+    // Play a kick (not a whoosh) here; form controls themselves stay silent.
+    document.addEventListener('natfc:ball-move',()=>{void playKick();});
     showToggle();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
@@ -2429,6 +2464,27 @@ resetForm();renderHistory();
   .profile-unified-circle.natfc-stepwise .star-unlocked.natfc-question-open,
   .profile-unified-circle.natfc-stepwise .star-unlocked.natfc-question-open::before,
   .profile-unified-circle.natfc-stepwise .star-unlocked.natfc-question-open::after{animation:none!important}
+}
+</style>
+
+<style id="natfc-no-select-audio-or-question-rectangle">
+/* Question floats over the star without a surrounding rectangular card.
+   Keep the native, rounded select/input controls readable and usable. */
+.profile-unified-circle.natfc-stepwise .star-unlocked.natfc-question-open::after {
+  display:none!important;
+  content:none!important;
+  background:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.profile-unified-circle.natfc-stepwise .star-unlocked.natfc-question-open {
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.profile-unified-circle.natfc-stepwise .star-unlocked.natfc-question-open > label {
+  text-shadow:0 1px 5px #06122d,0 0 9px #06122d!important;
 }
 </style>
 </body></html>
