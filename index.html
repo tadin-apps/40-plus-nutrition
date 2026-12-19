@@ -810,7 +810,7 @@ nav.tabs, section.view { display:none !important; }
 <div class="field"><label for="playerGender">Gender</label><select aria-label="Select gender" id="playerGender"><option value="">Select gender</option><option value="male">Male</option><option value="female">Female</option></select></div>
 <div class="field"><label for="playerAge">Age <span class="unit-caption">years</span></label><input id="playerAge" inputmode="numeric" max="120" min="18" placeholder="e.g., 45" type="number"/></div>
 <div class="field"><label for="playerWeight">Weight</label><div class="profile-twocol"><input id="playerWeight" inputmode="decimal" min="1" placeholder="e.g., 80" step="0.1" type="number"/><select aria-label="Weight unit" id="playerWeightUnit"><option value="kg">kg</option><option value="lb">lb</option></select></div></div>
-<div class="field"><label for="playerHeight">Height</label><div class="profile-twocol"><input id="playerHeight" inputmode="decimal" min="1" placeholder="e.g., 175" step="0.1" type="number"/><select aria-label="Height unit" id="playerHeightUnit"><option value="cm">cm</option><option value="in">inches</option></select></div></div>
+<div class="field"><label for="playerHeight">Height</label><div class="profile-twocol"><input id="playerHeight" inputmode="decimal" min="1" placeholder="e.g., 68" step="0.1" type="number"/><select aria-label="Height unit" id="playerHeightUnit"><option value="in">inches</option><option value="ft">feet</option></select></div></div>
 <div class="field"><label for="playerSpO2">Blood oxygen <span class="unit-caption">SpO₂ %</span></label><input aria-describedby="playerSpO2Note" id="playerSpO2" inputmode="numeric" max="100" min="50" placeholder="e.g., 98" step="1" type="number"/><small class="tiny muted" id="playerSpO2Note">Enter a fingertip oximeter reading; optional. Not a fitness clearance.</small></div>
 </div></div>
 <p class="profile-swipe-hint">Gender · Age · Weight · Height · Blood oxygen</p>
@@ -952,7 +952,7 @@ const $=id=>document.getElementById(id), storeKey='natfc-player-profile-v1', his
 const num=id=>$(id).value.trim()===''?null:Number($(id).value);
 const nice=n=>Number.isFinite(n)?Number(n).toFixed(1):'—';
 const validNumber=value=>value===null||value===undefined||value===''?null:(Number.isFinite(Number(value))?Number(value):null);
-function getBmi(){const w=num('playerWeight'),h=num('playerHeight');if(w===null||h===null||w<=0||h<=0)return null;const kg=$('playerWeightUnit').value==='lb'?w*0.45359237:w,m=($('playerHeightUnit').value==='in'?h*2.54:h)/100, bmi=kg/(m*m);return Number.isFinite(bmi)&&bmi>=5&&bmi<=100?bmi:null;}
+function getBmi(){const w=num('playerWeight'),h=num('playerHeight');if(w===null||h===null||w<=0||h<=0)return null;const kg=$('playerWeightUnit').value==='lb'?w*0.45359237:w,m=h*($('playerHeightUnit').value==='ft'?0.3048:0.0254), bmi=kg/(m*m);return Number.isFinite(bmi)&&bmi>=5&&bmi<=100?bmi:null;}
 function update(){
  const bmi=getBmi(),out=$('playerBmi'),status=$('playerBmiStatus'),live=$('playerBmiLive');
  const age=num('playerAge'), gender=$('playerGender').value;
@@ -1080,7 +1080,10 @@ function showInsights(history){
  for(const [title,key,unit] of defs){const points=history.filter(p=>Number.isFinite(p[key])).map(p=>({at:p.at,v:p[key]}));charts.appendChild(drawSvgChart(title,points,unit));}
  refreshBmiCard();
 }
-try{const data=JSON.parse(localStorage.getItem(storeKey)||'null');if(data)ids.forEach(id=>{if(data[id]!==undefined)$(id).value=data[id]})}catch{}update();showInsights(loadHistory());
+try{const data=JSON.parse(localStorage.getItem(storeKey)||'null');if(data){ids.forEach(id=>{if(data[id]!==undefined && id!=='playerHeightUnit')$(id).value=data[id]});const previousUnit=data.playerHeightUnit||'cm';if(previousUnit==='cm' && $('playerHeight').value!=='')$('playerHeight').value=(Number($('playerHeight').value)/2.54).toFixed(1);$('playerHeightUnit').value=previousUnit==='ft'?'ft':'in';}}catch{}
+let priorHeightUnit=$('playerHeightUnit').value;
+$('playerHeightUnit').addEventListener('change',()=>{const next=$('playerHeightUnit').value;const h=num('playerHeight');if(h!==null&&Number.isFinite(h)&&h>0){$('playerHeight').value=Number((priorHeightUnit==='ft'?h*12:h)/(next==='ft'?12:1)).toFixed(2).replace(/\.?0+$/,'');}priorHeightUnit=next;$('playerHeight').placeholder=next==='ft'?'e.g., 5.8':'e.g., 68';update();});
+$('playerHeight').placeholder=priorHeightUnit==='ft'?'e.g., 5.8':'e.g., 68';update();showInsights(loadHistory());
 $('savePlayerProfile').addEventListener('click',()=>{
  const age=num('playerAge'),spo=num('playerSpO2'),sys=num('playerSys'),dia=num('playerDia'),a1c=num('playerA1c'),hemoglobin=num('playerHemoglobin'),cholesterol=num('playerCholesterol'),gender=$('playerGender').value,w=num('playerWeight'),h=num('playerHeight');
  if(age!==null&&(!Number.isInteger(age)||age<18||age>120)){alert('Please enter an age between 18 and 120.');return}
@@ -1095,7 +1098,7 @@ $('savePlayerProfile').addEventListener('click',()=>{
  const entry={at:new Date().toISOString(),spo2:spo,sys,dia,a1c,hemoglobin,cholesterol,gender,bmi:getBmi(),weight:w,height:h,weightUnit:$('playerWeightUnit').value,heightUnit:$('playerHeightUnit').value};
  try{localStorage.setItem(storeKey,JSON.stringify(data));const history=loadHistory();history.push(entry);const limited=history.slice(-60);localStorage.setItem(historyKey,JSON.stringify(limited));showInsights(limited);$('profileInsights').scrollIntoView({behavior:'smooth',block:'start'});}catch{alert('The browser could not save your profile. Check storage settings.');}
 });
-$('clearPlayerProfile').addEventListener('click',()=>{if(!confirm('Clear your profile AND saved measurement history on this device?'))return;localStorage.removeItem(storeKey);localStorage.removeItem(historyKey);ids.forEach(id=>$(id).value='');$('playerWeightUnit').value='kg';$('playerHeightUnit').value='cm';update();showInsights([])});
+$('clearPlayerProfile').addEventListener('click',()=>{if(!confirm('Clear your profile AND saved measurement history on this device?'))return;localStorage.removeItem(storeKey);localStorage.removeItem(historyKey);ids.forEach(id=>$(id).value='');$('playerWeightUnit').value='kg';$('playerHeightUnit').value='in';priorHeightUnit='in';$('playerHeight').placeholder='e.g., 68';update();showInsights([])});
 })();
 </script><script>
 /* Time-linked activity checks: browser-local records; no diagnostic or clearance claims. */
@@ -2153,6 +2156,15 @@ resetForm();renderHistory();
  .profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open)::after{
   animation:none!important;opacity:1!important;transform:translate(-50%,-50%)!important;
  }
+}
+</style>
+<style id="natfc-star-grey-shadow">
+/* Neutral grey shadow follows the twinkling rays without adding a circular halo. */
+.profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open)::before{
+ filter:brightness(4) drop-shadow(1px 2px 2px rgba(85,90,100,.55))!important;
+}
+.profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open)::after{
+ filter:brightness(4) drop-shadow(2px 3px 3px rgba(85,90,100,.68))!important;
 }
 </style>
 </body></html>
