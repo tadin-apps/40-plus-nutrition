@@ -769,22 +769,32 @@ nav.tabs, section.view { display:none !important; }
  .natfc-orbit-wrapper{padding-top:8px;margin-bottom:18px}
 }
 </style>
-</head><body><main class="app"><header class="top"><div class="brand"><div class="mark">⚽</div><div><strong>North American Tibetan FC · 40+ NUTRITION</strong><small>Fuel well. Play strong. Recover smart.</small></div></div><div class="badge">PERSONAL TRACKER · OFFLINE READY</div></header><section aria-label="North American Tibetan FC 40 Plus Nutrition welcome" class="hero hero-upgraded">
+<style id="natfc-welcome-outside-earth">
+/* Welcome copy lives in the stationary page banner, wholly outside the animated Earth. */
+.hero-upgraded .natfc-external-heading{background:transparent;max-width:690px;margin:0;padding:0;align-items:flex-start;text-align:left;border-radius:0;box-shadow:none;isolation:isolate}
+.hero-upgraded .natfc-external-kicker{color:#cef4d7;letter-spacing:.11em;font-size:clamp(10px,1vw,13px)}
+.hero-upgraded .natfc-external-kicker span{color:#a2e4cf}
+.hero-upgraded .natfc-external-heading h1{color:#fff;font-size:clamp(31px,4.1vw,53px);line-height:1.12;margin:14px 0 12px;font-weight:800;letter-spacing:-.035em}
+.hero-upgraded .natfc-external-heading h1 em{color:#dcf9a7;font-style:normal}
+.hero-upgraded .natfc-external-heading p{color:#f0fff5;margin:0;max-width:560px;font-size:clamp(14px,1.3vw,16px);line-height:1.6}
+@media(max-width:580px){.hero-upgraded .natfc-external-heading{margin:0;padding:0}.hero-upgraded .natfc-external-heading h1{font-size:clamp(29px,8vw,40px)}}
+.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+</style></head><body><main class="app"><header class="top"><div class="brand"><div class="mark">⚽</div><div><strong>North American Tibetan FC · 40+ NUTRITION</strong><small>Fuel well. Play strong. Recover smart.</small></div></div><div class="badge">PERSONAL TRACKER · OFFLINE READY</div></header><section aria-label="North American Tibetan FC 40 Plus Nutrition welcome" class="hero hero-upgraded">
 <div class="hero-content">
-<p>A focused wellness profile for players 40+. Track your measurements and understand changes over time.</p>
+<div class="natfc-external-heading">
+<div class="natfc-external-kicker">NORTH AMERICAN TIBETAN FC <span>/</span> ACTIVE LIVING 40+</div>
+<h1>Fuel your health. <em>Elevate your game.</em></h1>
+<p>A focused wellness for players 40+. Track your measurements and understand changes over time.</p>
+</div>
 <div class="hero-tags"><span>🫀 Health profile</span><span>📈 Measurement trends</span><span>⚽ Active living 40+</span></div></div>
 <div aria-hidden="true" class="hero-art"><div class="hero-art-ring"><div class="hero-field"><span class="field-mid"></span><span class="field-circle"></span><span class="field-goal field-goal-top"></span><span class="field-goal field-goal-bottom"></span></div><span class="hero-ball">⚽</span></div><div class="hero-art-label">STRONGER, EVERY SEASON <span>✦</span></div></div>
 </section><section aria-labelledby="profileTitle" class="profile-panel">
-<div class="profile-header"><div><h2 id="profileTitle">Profile</h2><p>Track your key measurements. BMI calculates instantly from height and weight. Age and gender are saved for your profile and context.</p></div><div class="profile-header-meta"><span class="pill">Private · Saved on this device</span><span class="bmi-live-pill" aria-live="polite">Live BMI: <strong id="playerBmiLive">—</strong></span></div></div>
+<h2 id="profileTitle" class="visually-hidden">Profile</h2><strong id="playerBmiLive" hidden aria-hidden="true">—</strong>
 <div class="globe-location-controls" aria-label="Optional globe personalization">
 <button class="loc-primary" id="useProfileLocation" type="button">🌍 Use my location</button>
 <button class="loc-secondary" id="resetProfileGlobe" type="button">Reset globe</button>
 </div>
 <p class="globe-location-note" id="profileLocationStatus" role="status" aria-live="polite">Earth rotates until you select your location. Your precise coordinates are not displayed, stored, or sent.</p>
-<div class="natfc-external-heading">
-<div class="natfc-external-kicker">NORTH AMERICAN TIBETAN FC <span>/</span> ACTIVE LIVING 40+</div>
-<h1>Fuel your health. <em>Elevate your game.</em></h1>
-</div>
 <div class="natfc-orbit-wrapper" aria-label="Profile globe">
 <div class="profile-unified-circle" aria-label="Profile measurements in one circle">
 <div aria-label="Player measurements" class="profile-scroll" role="region" tabindex="0"><div class="profile-grid">
