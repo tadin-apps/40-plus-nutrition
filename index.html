@@ -1900,7 +1900,7 @@ resetForm();renderHistory();
       const gain=audio.createGain();
       gain.gain.setValueAtTime(.0001,t);
       // Louder travel sound, gently tapering as the star reaches Earth.
-      const peak=kind==='landing'?.035:.19;
+      const peak=kind==='landing'?.035:.38; // 2× travel whoosh level; keep landing soft
       gain.gain.exponentialRampToValueAtTime(peak,t+(kind==='landing'?.12:.28));
       if(kind!=='landing')gain.gain.exponentialRampToValueAtTime(.065,t+d*.68);
       gain.gain.exponentialRampToValueAtTime(.0001,t+d);
@@ -2054,7 +2054,7 @@ resetForm();renderHistory();
 /* Bright, unmistakable twinkle without a circular shadow, border, or halo. */
 .profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open)::before{
   content:""!important;display:block!important;
-  width:72px!important;height:72px!important;
+  width:92px!important;height:92px!important;
   background:radial-gradient(circle at center, #fff 0 4%, #fff9d8 5% 9%, rgba(238,248,255,.95) 10% 13%, transparent 17%)!important;
   box-shadow:none!important;filter:none!important;
   border:0!important;outline:0!important;
@@ -2065,7 +2065,7 @@ resetForm();renderHistory();
 .profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open)::after{
   content:""!important;display:block!important;
   position:absolute!important;top:50%!important;left:50%!important;
-  width:72px!important;height:72px!important;
+  width:92px!important;height:92px!important;
   border:0!important;border-radius:0!important;
   background:
     linear-gradient(90deg, transparent 1%, rgba(255,255,255,0) 28%, rgba(226,243,255,.33) 44%, #fff 50%, rgba(226,243,255,.33) 56%, transparent 72%),
@@ -2094,6 +2094,64 @@ resetForm();renderHistory();
  .profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open)::before,
  .profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open)::after{
    animation:none!important;opacity:1!important;transform:translate(-50%,-50%)!important;
+ }
+}
+</style>
+
+<style id="natfc-bright-shaped-twinkling-star-v4">
+/* Fourfold-intensity celestial starburst: defined tapered rays, not a round dot.
+   The 92px visual effect stays within the same invisible tap target. */
+.profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open)::before{
+  content:""!important;display:block!important;
+  position:absolute!important;left:50%!important;top:50%!important;
+  width:92px!important;height:92px!important;
+  border:0!important;outline:0!important;border-radius:0!important;
+  box-shadow:none!important;
+  background:radial-gradient(circle at center,#fff 0 3%,#fff9d1 4% 7%,rgba(255,255,255,.9) 8% 10%,transparent 15%)!important;
+  /* Elongated four-axis diffraction spikes, sharp in the center and tapered outward. */
+  clip-path:none!important;
+  filter:brightness(4)!important;
+  transform-origin:center!important;
+  animation:natfcRadiantStarCore 3.1s ease-in-out infinite!important;
+  pointer-events:none!important;
+  z-index:3!important;
+}
+.profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open)::after{
+  content:""!important;display:block!important;
+  position:absolute!important;left:50%!important;top:50%!important;
+  width:92px!important;height:92px!important;
+  border:0!important;outline:0!important;border-radius:0!important;
+  box-shadow:none!important;
+  background:
+    linear-gradient(90deg,transparent 0 7%,rgba(255,255,255,.06) 29%,rgba(255,255,255,.48) 46%,#fff 50%,rgba(255,255,255,.48) 54%,rgba(255,255,255,.06) 71%,transparent 93%),
+    linear-gradient(0deg,transparent 0 7%,rgba(255,255,255,.06) 29%,rgba(255,255,255,.48) 46%,#fff 50%,rgba(255,255,255,.48) 54%,rgba(255,255,255,.06) 71%,transparent 93%),
+    linear-gradient(45deg,transparent 0 31%,rgba(255,255,255,.14) 43%,#fff 50%,rgba(255,255,255,.14) 57%,transparent 69%),
+    linear-gradient(-45deg,transparent 0 31%,rgba(255,255,255,.14) 43%,#fff 50%,rgba(255,255,255,.14) 57%,transparent 69%)!important;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 0 7%,rgba(0,0,0,.92) 13%,rgba(0,0,0,.55) 36%,transparent 70%)!important;
+  mask-image:radial-gradient(ellipse at center,#000 0 7%,rgba(0,0,0,.92) 13%,rgba(0,0,0,.55) 36%,transparent 70%)!important;
+  filter:brightness(4)!important;
+  transform-origin:center!important;
+  animation:natfcRadiantStarRays 3.1s ease-in-out infinite!important;
+  pointer-events:none!important;z-index:4!important;
+}
+@keyframes natfcRadiantStarCore{
+  0%,100%{opacity:.40;transform:translate(-50%,-50%) scale(.72)}
+  18%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}
+  42%{opacity:.52;transform:translate(-50%,-50%) scale(.83)}
+  68%{opacity:1;transform:translate(-50%,-50%) scale(1.20)}
+  87%{opacity:.66;transform:translate(-50%,-50%) scale(.90)}
+}
+@keyframes natfcRadiantStarRays{
+  0%,100%{opacity:.28;transform:translate(-50%,-50%) rotate(-5deg) scale(.72)}
+  18%{opacity:1;transform:translate(-50%,-50%) rotate(0deg) scale(1.10)}
+  42%{opacity:.35;transform:translate(-50%,-50%) rotate(4deg) scale(.85)}
+  68%{opacity:1;transform:translate(-50%,-50%) rotate(-3deg) scale(1.24)}
+  87%{opacity:.48;transform:translate(-50%,-50%) rotate(3deg) scale(.92)}
+}
+@media(prefers-reduced-motion:reduce){
+ .profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open)::before,
+ .profile-unified-circle.natfc-stepwise .star-unlocked:not(.natfc-question-open)::after{
+  animation:none!important;opacity:1!important;transform:translate(-50%,-50%)!important;
  }
 }
 </style>
