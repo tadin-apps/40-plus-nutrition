@@ -126,6 +126,43 @@ input[type="checkbox"],input[type="radio"]{min-height:0}
  .brand strong{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style><style>
+/* NATFC Health Snapshot v3 · refined visual dashboard */
+.profile-insights{margin-top:24px;padding:24px;border:1px solid #dbe9e2;border-radius:24px;background:linear-gradient(180deg,#f5faf7 0%,#fff 54%);box-shadow:0 14px 38px rgba(11,72,58,.08);scroll-margin-top:16px}
+.profile-insights-head{background:linear-gradient(120deg,#093f39,#116b57);border-radius:19px;padding:22px 24px;align-items:center;color:white;position:relative;overflow:hidden;margin-bottom:18px}
+.profile-insights-head:after{content:'✦';position:absolute;right:95px;top:-36px;color:#fff;font-size:155px;opacity:.07;pointer-events:none}
+.profile-insights h3{font-size:24px;color:#fff;letter-spacing:-.65px;line-height:1.2;margin:0 0 7px}
+.profile-insights-head p{color:#d1e9dd;font-size:12px;margin:0;line-height:1.5}
+.profile-insights-head .pill{background:#ffffff24;border:1px solid #ffffff30;color:#f0ffe2;padding:8px 11px;white-space:nowrap}
+.profile-insights .snapshot-eyebrow{display:block;margin-bottom:6px;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:800;color:#bbedb7}
+.profile-range-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.profile-range-card{background:white;border:1px solid #e0eae4;border-radius:18px;padding:16px 16px 14px;box-shadow:0 6px 18px rgba(22,69,53,.035);display:flex;flex-direction:column;gap:0;min-height:204px;overflow:hidden;position:relative}
+.profile-range-card:before{content:'';width:100%;height:3px;position:absolute;left:0;top:0;background:#bdd8c8}
+.profile-range-card[data-tone='ok']:before{background:#2e9774}.profile-range-card[data-tone='caution']:before{background:#dfac4d}.profile-range-card[data-tone='high']:before{background:#d8786a}
+.profile-range-card .snapshot-metric-title{display:flex;align-items:center;gap:8px;color:#42645a;font-size:12px;font-weight:800;letter-spacing:.15px;min-height:34px}
+.profile-range-card .snapshot-icon{display:grid;place-items:center;width:31px;height:31px;border-radius:10px;background:#edf7f0;font-size:17px;flex:0 0 auto}
+.profile-range-card .snapshot-value{font-size:clamp(23px,2.8vw,29px);font-weight:850;line-height:1.15;margin:14px 0 9px;letter-spacing:-.7px;color:#123d34;white-space:nowrap}
+.profile-range-card .snapshot-value .snapshot-unit{font-size:12px;font-weight:700;color:#7a8d86;letter-spacing:0;margin-left:3px}
+.profile-range-card .reading-label{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;border-radius:30px;padding:5px 8px;font-size:10.5px;margin:0 0 14px;line-height:1.25}
+.profile-range-card .reading-label:before{content:'';width:6px;height:6px;flex:none;background:currentColor;border-radius:50%}
+.profile-range-card .snapshot-reference{font-size:11px;font-weight:750;color:#517365;margin-top:auto;border-top:1px solid #eaf0ec;padding-top:11px;line-height:1.45}
+.profile-range-card details{margin-top:6px;color:#60786e;font-size:11px;line-height:1.45}
+.profile-range-card summary{cursor:pointer;font-weight:700;color:#306e60;list-style:revert;padding:3px 0}
+.profile-range-card details p{font-size:11px;margin:5px 0 0;color:#557166}
+.profile-chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:25px 0 12px;border-top:1px solid #e3ede7;padding-top:18px}
+.profile-chart-head h3{font-size:19px;color:#153d35;margin:0 0 4px}
+.profile-chart-head p{margin:0;max-width:660px;font-size:12px;line-height:1.55}
+.profile-trend-charts{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.profile-trend-item{border:1px solid #dfece5;border-radius:18px;background:#fff;padding:17px 16px 12px;box-shadow:0 5px 18px rgba(17,68,53,.035)}
+.profile-trend-item h4{font-size:14px;color:#264e43;margin:0 0 3px;letter-spacing:-.2px}
+.profile-trend-item p{font-size:11px;margin-bottom:4px;color:#789086}
+.profile-trend-item svg{margin-top:4px;max-height:185px}
+.profile-trend-item .chart-empty{text-align:center;padding:32px 5px}
+.profile-medical-note{margin-top:20px;background:#f1f7f3;border:1px solid #e0ece4;border-left:4px solid #6b9a83;border-radius:11px;padding:13px 14px;color:#4b655a}
+.profile-sources{margin:10px 0 0;font-size:11px}
+@media(max-width:1050px){.profile-range-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-range-card{min-height:186px}}
+@media(max-width:650px){.profile-insights{padding:12px;border-radius:18px}.profile-insights-head{padding:18px 17px;border-radius:15px}.profile-insights h3{font-size:21px}.profile-insights-head .pill{font-size:10px}.profile-range-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.profile-range-card{padding:13px 11px;min-height:194px;border-radius:13px}.profile-range-card .snapshot-value{font-size:23px}.profile-range-card .snapshot-metric-title{font-size:11px;gap:5px}.profile-range-card .snapshot-icon{width:27px;height:27px;font-size:15px}.profile-range-card .reading-label{font-size:10px;max-width:100%;white-space:normal}.profile-trend-charts{grid-template-columns:1fr}.profile-trend-item{padding:14px 13px}.profile-chart-head{margin-top:19px}}
+@media(max-width:360px){.profile-range-cards{grid-template-columns:1fr}.profile-range-card{min-height:0}.profile-range-card .snapshot-value{font-size:28px}}
 </style></head><body><main class="app"><header class="top"><div class="brand"><div class="mark">⚽</div><div><strong>North American Tibetan FC · 40+ NUTRITION</strong><small>Fuel well. Play strong. Recover smart.</small></div></div><div class="badge">PERSONAL TRACKER · OFFLINE READY</div></header><section aria-label="North American Tibetan FC 40 Plus Nutrition welcome" class="hero hero-upgraded">
 <div class="hero-content"><div class="eyebrow"><span class="hero-dot"></span> NORTH AMERICAN TIBETAN FC <span class="eyebrow-divider">/</span> ACTIVE LIVING 40+</div>
 <h1>Fuel your health.<br/><em>Elevate your game.</em></h1>
@@ -149,7 +186,7 @@ input[type="checkbox"],input[type="radio"]{min-height:0}
 </div>
 <div class="profile-actions"><button class="primary" id="savePlayerProfile" type="button">Save profile</button><button class="secondary" id="clearPlayerProfile" type="button">Clear profile</button><span>BMI is an adult screening measure, not a diagnosis or a fitness clearance. Age is not part of the BMI formula.</span></div>
 <section aria-live="polite" class="profile-insights" hidden="" id="profileInsights">
-<div class="profile-insights-head"><div><h3>📈 Your health snapshot</h3><p id="profileSavedNotice">Saved measurements and reference ranges</p></div><span class="pill">On-device history</span></div>
+<div class="profile-insights-head"><div><span class="snapshot-eyebrow">NATFC · Wellness dashboard</span><h3>✦ Your health snapshot</h3><p id="profileSavedNotice">Saved measurements and reference ranges</p></div><span class="pill">On-device history</span></div>
 <div class="profile-range-cards" id="profileRangeCards"></div>
 <div class="profile-chart-head"><h3>📊 Measurement trends</h3><p>Charts update every time you save your profile. Each chart uses its own measurement scale; readings are never combined across different units.</p></div>
 <div class="profile-trend-charts" id="profileTrendCharts"></div>
@@ -305,18 +342,33 @@ function drawSvgChart(title,points,unit){
 function showInsights(history){
  const section=$('profileInsights'),range=$('profileRangeCards'),charts=$('profileTrendCharts');range.replaceChildren();charts.replaceChildren();
  if(!history.length){section.hidden=true;return}section.hidden=false;
- const last=history[history.length-1];$('profileSavedNotice').textContent=`Last saved ${new Date(last.at).toLocaleString()} · ${history.length} saved profile ${history.length===1?'entry':'entries'}`;
- const entries=[['Blood oxygen (SpO₂)',last.spo2,'%', 'spo2'],['Blood pressure',last.sys===null?null:last.sys,'mmHg','bp',last.dia],['HbA1c',last.a1c,'%','a1c'],['BMI',last.bmi,'kg/m²','bmi']];
- for(const [label,v,unit,key,extra] of entries){
+ const last=history[history.length-1];const when=new Date(last.at);
+ $('profileSavedNotice').textContent=`Updated ${Number.isFinite(when.getTime())?when.toLocaleString():'recently'}  ·  ${history.length} saved ${history.length===1?'check-in':'check-ins'} on this device`;
+ const entries=[
+  {label:'Blood oxygen',icon:'🫁',val:last.spo2,unit:'%',key:'spo2',reference:'Typical at sea level: 95–100%'},
+  {label:'Blood pressure',icon:'🩺',val:last.sys===null?null:last.sys,unit:'mmHg',key:'bp',extra:last.dia,reference:'Normal resting: below 120/80'},
+  {label:'HbA1c',icon:'🧪',val:last.a1c,unit:'%',key:'a1c',reference:'Normal screening: below 5.7%'},
+  {label:'Body mass index',icon:'⚖️',val:last.bmi,unit:'kg/m²',key:'bmi',reference:'Adult healthy-weight: 18.5–24.9'}
+ ];
+ for(const metric of entries){
+  const {label,icon,val,unit,key,extra,reference}=metric;
   const card=document.createElement('article');card.className='profile-range-card';
-  const title=document.createElement('h4');title.textContent=label;card.appendChild(title);
-  const value=document.createElement('strong');value.textContent=v===null?'Not entered':(key==='bp'?`${v} / ${extra}`:nice(v))+' '+unit;card.appendChild(value);
-  const cat=v===null?['No reading','neutral','Enter this measurement in your profile and tap Save profile.']:category(key,v,extra);
+  const cat=val===null?['No reading','neutral','Add this measurement above, then tap Save profile.']:category(key,val,extra);
+  card.dataset.tone=cat[1];
+  const title=document.createElement('div');title.className='snapshot-metric-title';
+  const ico=document.createElement('span');ico.className='snapshot-icon';ico.textContent=icon;
+  const nam=document.createElement('span');nam.textContent=label;title.append(ico,nam);card.appendChild(title);
+  const value=document.createElement('div');value.className='snapshot-value';
+  const number=document.createElement('span');number.textContent=val===null?'—':key==='bp'?`${val} / ${extra}`:nice(val);
+  value.appendChild(number);if(val!==null){const u=document.createElement('span');u.className='snapshot-unit';u.textContent=unit;value.appendChild(u)}card.appendChild(value);
   const chip=document.createElement('span');chip.className='reading-label '+cat[1];chip.textContent=cat[0];card.appendChild(chip);
-  const desc=document.createElement('p');desc.textContent=cat[2];card.appendChild(desc);range.appendChild(card);
+  const ref=document.createElement('div');ref.className='snapshot-reference';ref.textContent=reference;card.appendChild(ref);
+  const detail=document.createElement('details'),sum=document.createElement('summary');sum.textContent='What this means';detail.appendChild(sum);
+  const desc=document.createElement('p');desc.textContent=cat[2];detail.appendChild(desc);card.appendChild(detail);
+  range.appendChild(card);
  }
- const chartDefs=[['SpO₂ trend','spo2','%'],['Systolic BP trend','sys','mmHg'],['Diastolic BP trend','dia','mmHg'],['HbA1c trend','a1c','%'],['BMI trend','bmi','kg/m²']];
- for(const [title,key,unit] of chartDefs){const points=history.filter(p=>Number.isFinite(p[key])).map(p=>({at:p.at,v:p[key]}));charts.appendChild(drawSvgChart(title,points,unit));}
+ const defs=[['Blood oxygen','spo2','%'],['Systolic blood pressure','sys','mmHg'],['Diastolic blood pressure','dia','mmHg'],['HbA1c','a1c','%'],['BMI','bmi','kg/m²']];
+ for(const [title,key,unit] of defs){const points=history.filter(p=>Number.isFinite(p[key])).map(p=>({at:p.at,v:p[key]}));charts.appendChild(drawSvgChart(title,points,unit));}
 }
 try{const data=JSON.parse(localStorage.getItem(storeKey)||'null');if(data)ids.forEach(id=>{if(data[id]!==undefined)$(id).value=data[id]})}catch{}update();showInsights(loadHistory());
 $('savePlayerProfile').addEventListener('click',()=>{
