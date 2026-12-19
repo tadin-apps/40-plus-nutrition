@@ -565,6 +565,47 @@ nav.tabs, section.view { display:none !important; }
   .profile-unified-circle .field > label{font-size:11px!important}
 }
 
+
+/* Earth imagery inside the unified profile circle. Credit: NASA Blue Marble.
+   A soft translucent overlay keeps fields readable and touch-friendly. */
+.profile-unified-circle {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 34%, #f7fffb 0%, #e8f3f0 100%);
+}
+.profile-unified-circle::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background-image: url("https://www3.nasa.gov/specials/ocean-worlds/images/blue-marble.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: .34;
+  pointer-events: none;
+}
+.profile-unified-circle::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at center, rgba(255,255,255,.53) 0%, rgba(246,255,250,.25) 75%, rgba(224,246,239,.10) 100%);
+  pointer-events: none;
+}
+.profile-unified-circle .profile-grid > .field,
+.profile-unified-circle .profile-second-row > .field {
+  background: rgba(255,255,255,.91) !important;
+  backdrop-filter: blur(2px);
+}
+@media(max-width:650px) {
+  .profile-unified-circle::before {opacity:.22;background-size:cover;}
+  .profile-unified-circle .profile-grid > .field,
+  .profile-unified-circle .profile-second-row > .field {background:rgba(255,255,255,.96)!important}
+}
 </style></head><body><main class="app"><header class="top"><div class="brand"><div class="mark">⚽</div><div><strong>North American Tibetan FC · 40+ NUTRITION</strong><small>Fuel well. Play strong. Recover smart.</small></div></div><div class="badge">PERSONAL TRACKER · OFFLINE READY</div></header><section aria-label="North American Tibetan FC 40 Plus Nutrition welcome" class="hero hero-upgraded">
 <div class="hero-content"><div class="eyebrow"><span class="hero-dot"></span> NORTH AMERICAN TIBETAN FC <span class="eyebrow-divider">/</span> ACTIVE LIVING 40+</div>
 <h1>Fuel your health.<br/><em>Elevate your game.</em></h1>
@@ -591,6 +632,7 @@ nav.tabs, section.view { display:none !important; }
 <div aria-live="polite" class="bmi-result" role="status"><small>Body mass index (BMI) · Auto-calculated</small><strong id="playerBmi">—</strong><small id="playerBmiStatus">Enter weight and height to calculate</small><small style="display:block;margin-top:5px">BMI = weight (kg) ÷ height (m)² · Age and gender do not change the adult BMI formula.</small></div>
 </div>
 </div><!-- end single profile circle -->
+<p class="tiny muted" style="text-align:center;margin:0 0 10px">Earth image: NASA Blue Marble</p>
 <div class="profile-actions"><button class="primary" id="savePlayerProfile" type="button">Submit</button><button class="secondary" id="clearPlayerProfile" type="button">Clear</button><span>BMI is an adult screening measure, not a diagnosis or a fitness clearance. Age and gender do not change the standard adult BMI formula; they may inform clinical interpretation.</span></div>
 <section aria-live="polite" class="profile-insights" hidden="" id="profileInsights">
 <div class="profile-insights-head"><div><span class="snapshot-eyebrow">NATFC · Wellness dashboard</span><h3>✦ Your health snapshot</h3><p id="profileSavedNotice">Saved measurements and reference ranges</p></div><span class="pill">On-device history</span></div>
