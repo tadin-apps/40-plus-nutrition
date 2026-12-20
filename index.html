@@ -2219,13 +2219,13 @@ resetForm();renderHistory();
     {transform:move(x1+(x2-x1)*.65,y1+(y2-y1)*.65-4,155,.96),opacity:1,offset:.65},
     {transform:move(x1+(x2-x1)*.84,y1+(y2-y1)*.84,230,.85),opacity:1,offset:.84},
     {transform:move(x2,y2,290,.90),opacity:1,offset:.96},
-    {transform:move(x2,y2,305,.90),opacity:0,offset:1}
+    {transform:move(x2,y2,305,.90),opacity:1,offset:1}
    ] : [
-    {transform:move(x1,y1,0,.78),opacity:0,offset:0},
+    {transform:move(x1,y1,0,.78),opacity:1,offset:0},
     {transform:move(x1+(x2-x1)*.30,y1+(y2-y1)*.30-peak,110,1.15),opacity:1,offset:.30},
     {transform:move(x1+(x2-x1)*.64,y1+(y2-y1)*.64-peak*.72,255,1.08),opacity:1,offset:.65},
     {transform:move(x2,y2,375,.92),opacity:1,offset:.92},
-    {transform:move(x2,y2,390,1),opacity:0,offset:1}
+    {transform:move(x2,y2,390,1),opacity:1,offset:1}
    ],{duration:3000,easing:dribble?'linear':'cubic-bezier(.38,.08,.44,.94)',fill:'forwards'});
    const anim=running;
    anim.onfinish=function(){
@@ -3761,17 +3761,22 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
   }
   function showBallAtFeet(player,pt){
     if(!player||!pt||!(gender.value==='male'||gender.value==='female'))return;
-    const height=player.getBoundingClientRect().height||32;
-    const width=player.getBoundingClientRect().width||19;
+    if (orbit.classList.contains('natfc-ball-in-flight')) return;
+    const playerRect=player.getBoundingClientRect();
+    const orbitRect=orbit.getBoundingClientRect();
+    const width=playerRect.width||19;
+    const height=playerRect.height||32;
+    // Get the *rendered* position after running; use the actual shoe area.
+    const centerX=playerRect.width ? playerRect.left-orbitRect.left+width*.5 : pt.x;
+    const bottomY=playerRect.height ? playerRect.bottom-orbitRect.top : pt.y+height*.5;
     const facing=player.dataset.facing||'front';
-    const footX=pt.x+(facing==='left'?-1:1)*Math.max(5,width*.37);
-    const footY=pt.y+Math.max(7,height*.44);
+    const footX=centerX+(facing==='left'?-1:1)*Math.max(3,width*.27);
+    const footY=bottomY-Math.max(1,height*.07);
     trickBall.style.left=footX+'px';
     trickBall.style.top=footY+'px';
     trickBall.style.transform='translate(-50%,-50%)';
-    if (orbit.classList.contains('natfc-ball-in-flight')) return;
+    trickBall.style.display='block';
     trickBall.classList.add('visible');
-    trickBall.style.display = 'block';
   }
 
   function point(id){
@@ -3836,6 +3841,7 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
     anim.onfinish=()=>{
       if(skillAnimation!==anim)return;
       skillAnimation=null;
+      anim.cancel(); // Drop fill:forwards so the ball returns to its exact boot position.
       showBallAtFeet(player,at);
       player.classList.remove('natfc-juggling');
       // Optional subtle heading *gesture* after foot skills. The ball stays
@@ -3859,7 +3865,13 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
     orbit.classList.add('natfc-ball-in-flight');
     activeId=fromId;targetId=toId;
     const start=point(fromId),end=point(toId);
-    if(!start||!end)return;
+    if(!start||!end){
+      orbit.classList.remove('natfc-ball-in-flight');
+      targetId=null;
+      const fallback=point(activeId)||point('playerGender');
+      if(fallback){place(fallback,true);showBallAtFeet(player,fallback);}
+      return;
+    }
     place(start,true);
     face(player,end.x-start.x,end.y-start.y);
     void player.offsetWidth;
@@ -3868,7 +3880,11 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
     kickTimer=setTimeout(()=>{
       if(token!==flightToken)return;
       player.classList.remove('natfc-kicking');
-      if(reduced.matches){place(end,true);activeId=toId;targetId=null;showBallAtFeet(player,end);return;}
+      if(reduced.matches){
+        place(end,true);activeId=toId;targetId=null;
+        orbit.classList.remove('natfc-ball-in-flight');
+        showBallAtFeet(player,end);return;
+      }
       player.classList.add('natfc-walking');
       // Follow BEHIND the flying match ball throughout its 3-second journey.
       // The ball launches first and the player chases, never passing it.
@@ -3892,7 +3908,17 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
     },reduced.matches?0:(mode==='dribble'?70:330));
   });
   document.addEventListener('natfc:ball-arrived',()=>{
-    if(!targetId)return;
+    // The last health test has no next field to kick toward. Do not hide
+    // the selected player or foot ball just because the question sequence ends.
+    if(!targetId){
+      const player=selectedPlayer();
+      if(player && !document.body.classList.contains('natfc-dashboard-mode')){
+        orbit.classList.remove('natfc-ball-in-flight');
+        const stayAt=point(activeId)||point(order[order.length-1]);
+        if(stayAt){place(stayAt,true);showBallAtFeet(player,stayAt);}
+      }
+      return;
+    }
     const player=selectedPlayer(),end=point(targetId),token=flightToken;
     cancelAnimationFrame(frame);frame=0;
     if(player){
@@ -4159,6 +4185,39 @@ body.natfc-dashboard-mode #natfcResultPlayer .natfc-result-player-art .natfc-arm
   body.natfc-dashboard-mode #natfcResultPlayer .natfc-result-player-art .natfc-arm-b {
     animation:none !important;
   }
+}
+</style>
+
+<style id="natfc-keep-player-on-globe-after-tests">
+/* After the last question, the selected athlete stays at their final position
+   on Earth, alongside the same single stationary ball, until Submit. */
+body:not(.natfc-dashboard-mode) .natfc-orbit-wrapper[data-selected-gender="male"] .natfc-player--male,
+body:not(.natfc-dashboard-mode) .natfc-orbit-wrapper[data-selected-gender="female"] .natfc-player--female {
+  display:block !important;
+  visibility:visible !important;
+  opacity:1 !important;
+}
+body:not(.natfc-dashboard-mode) .natfc-orbit-wrapper:not(.natfc-ball-in-flight) .natfc-player-trick-ball.visible {
+  display:block !important;
+  visibility:visible !important;
+  opacity:1 !important;
+}
+</style>
+
+<style id="natfc-player-ball-always-visible-final">
+/* One player and one soccer ball for every active question, with ball at boots. */
+body:not(.natfc-dashboard-mode) .natfc-orbit-wrapper[data-selected-gender="male"] .natfc-player--male,
+body:not(.natfc-dashboard-mode) .natfc-orbit-wrapper[data-selected-gender="female"] .natfc-player--female{
+ display:block!important;visibility:visible!important;opacity:1!important;
+}
+body:not(.natfc-dashboard-mode) .natfc-orbit-wrapper:not(.natfc-ball-in-flight) .natfc-player-trick-ball.visible{
+ display:block!important;visibility:visible!important;opacity:1!important;
+}
+/* During a pass the traveling match ball takes over; prevent duplicate ball. */
+.natfc-orbit-wrapper.natfc-ball-in-flight .natfc-player-trick-ball{display:none!important;}
+/* Reduced-motion users should still be able to see the stationary ball. */
+@media(prefers-reduced-motion:reduce){
+ body:not(.natfc-dashboard-mode) .natfc-orbit-wrapper:not(.natfc-ball-in-flight) .natfc-player-trick-ball.visible{display:block!important;}
 }
 </style>
 </body></html>
