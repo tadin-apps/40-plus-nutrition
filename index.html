@@ -3779,6 +3779,9 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
     trickBall.classList.add('visible');
   }
 
+  // Position the athlete immediately beside a health test, NEVER underneath
+  // its interactive input/card. Both the standing ball and the player share
+  // this anchor, so they remain visible while entering health measurements.
   function point(id){
     const field=document.getElementById(id)?.closest('.field');
     if(!field)return null;
@@ -3786,32 +3789,62 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
     if(!parent.width||!parent.height)return null;
     const r=field.getBoundingClientRect();
     const globe=orbit.querySelector('.profile-unified-circle')?.getBoundingClientRect();
-    const isMobile=window.matchMedia('(max-width: 820px)').matches;
-    // Unanswered questions are display:none in stepwise/mobile mode. Their
-    // DOMRect is (0,0,0,0), so using that rectangle used to send the runner
-    // off the Earth (notably on the SpO2 -> Hemoglobin transition).
-    // On phones all questions occupy the same central position: keep the
-    // athlete in a stable visible area at the lower-left of the globe.
-    if(isMobile && globe && globe.width){
-      return {
-        x:Math.max(16,Math.min(parent.width-16,globe.left-parent.left+globe.width*.27)),
-        y:Math.max(24,Math.min(parent.height-24,globe.top-parent.top+globe.height*.70))
-      };
+    const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
+    const player=selectedPlayer();
+    const pw=player?.getBoundingClientRect().width||22;
+    const ph=player?.getBoundingClientRect().height||38;
+    const margin=12,halfW=pw*.5+11,halfH=ph*.5+8;
+    // Previously unlocked steps can be collapsed to a marker; use the actual
+    // interactive test box whenever it is visible rather than a hidden step.
+    const shown=r.width>2&&r.height>2&&r.right>parent.left&&r.left<parent.right;
+    if(shown){
+      const x0=r.left-parent.left,x1=r.right-parent.left;
+      const y0=r.top-parent.top,y1=r.bottom-parent.top;
+      const centerX=(x0+x1)/2,centerY=(y0+y1)/2;
+      const candidates=[
+        {x:x0-halfW-margin,y:centerY,preference:0},
+        {x:x1+halfW+margin,y:centerY,preference:1},
+        {x:centerX,y:y1+halfH+margin,preference:2},
+        {x:centerX,y:y0-halfH-margin,preference:3},
+        {x:x0-halfW-margin,y:y0+halfH,preference:4},
+        {x:x1+halfW+margin,y:y0+halfH,preference:5}
+      ];
+      let best=null,bestScore=Infinity;
+      for(const candidate of candidates){
+        const x=clamp(candidate.x,halfW,parent.width-halfW);
+        const y=clamp(candidate.y,halfH,parent.height-halfH);
+        const box={left:x-halfW,right:x+halfW,top:y-halfH,bottom:y+halfH};
+        const ix=Math.max(0,Math.min(box.right,x1+5)-Math.max(box.left,x0-5));
+        const iy=Math.max(0,Math.min(box.bottom,y1+5)-Math.max(box.top,y0-5));
+        // A candidate that overlaps the form is never chosen if a clear
+        // placement exists. Favor the closest clear side of the form.
+        const overlap=ix*iy;
+        const shift=Math.hypot(x-candidate.x,y-candidate.y);
+        const outsideGlobe=globe?.width &&
+          (x+parent.left<globe.left-15||x+parent.left>globe.right+15||
+           y+parent.top<globe.top-15||y+parent.top>globe.bottom+15);
+        const score=overlap*1000+shift*8+(outsideGlobe?25:0)+candidate.preference;
+        if(score<bestScore){bestScore=score;best={x,y};}
+      }
+      if(best)return best;
     }
-    if(r.width>1 && r.height>1 &&
-       r.right>=parent.left && r.left<=parent.right &&
-       r.bottom>=parent.top && r.top<=parent.bottom){
-      return {x:Math.max(16,Math.min(parent.width-16,r.left-parent.left-12)),
-              y:Math.max(24,Math.min(parent.height-24,r.top-parent.top+r.height*.55))};
+    // Hidden next question: use a visible step as a safe reference point,
+    // rather than (0,0) where the runner used to vanish behind the globe.
+    const visible=order.map(key=>document.getElementById(key)?.closest('.field'))
+      .find(el=>el&&el.getBoundingClientRect().width>2&&el.getBoundingClientRect().height>2);
+    if(visible&&visible!==field){
+      const vr=visible.getBoundingClientRect();
+      return {x:clamp(vr.left-parent.left-halfW-margin,halfW,parent.width-halfW),
+              y:clamp(vr.bottom-parent.top+halfH+margin,halfH,parent.height-halfH)};
     }
-    // Hidden target (not revealed until the soccer ball arrives): its last
-    // rendered position cannot be measured. Use the globe instead of (0,0).
-    if(globe && globe.width){
-      return {x:Math.max(16,Math.min(parent.width-16,globe.left-parent.left+globe.width*.27)),
-              y:Math.max(24,Math.min(parent.height-24,globe.top-parent.top+globe.height*.70))};
+    if(globe&&globe.width){
+      return {x:clamp(globe.left-parent.left+globe.width*.23,halfW,parent.width-halfW),
+              y:clamp(globe.top-parent.top+globe.height*.77,halfH,parent.height-halfH)};
     }
-    return {x:Math.max(16,parent.width*.28),y:Math.max(24,parent.height*.65)};
+    return {x:clamp(parent.width*.24,halfW,parent.width-halfW),
+            y:clamp(parent.height*.77,halfH,parent.height-halfH)};
   }
+
   function place(pt,immediate=false){
     if(!pt)return;
     players.forEach(player=>{
@@ -3969,6 +4002,13 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
     if(!player || player.classList.contains('natfc-walking') || player.classList.contains('natfc-kicking'))return;
     const at=point(activeId);
     if(!at)return;
+    // The pop-up can change size/position after the star lands; re-anchor
+    // the standing player OUTSIDE the newly visible form instead of leaving
+    // them hidden by its fillable box. The foot ball follows automatically.
+    const px=parseFloat(player.style.getPropertyValue('--natfc-mini-player-x'));
+    const py=parseFloat(player.style.getPropertyValue('--natfc-mini-player-y'));
+    if(!Number.isFinite(px)||!Number.isFinite(py)||Math.abs(px-at.x)>3||Math.abs(py-at.y)>3)
+      place(at,true);
     if(!trickBall.classList.contains('visible'))showBallAtFeet(player,at);
     else {
       const p=player.getBoundingClientRect(),o=orbit.getBoundingClientRect();
