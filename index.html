@@ -3782,10 +3782,35 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
   function point(id){
     const field=document.getElementById(id)?.closest('.field');
     if(!field)return null;
-    const parent=orbit.getBoundingClientRect(),r=field.getBoundingClientRect();
+    const parent=orbit.getBoundingClientRect();
     if(!parent.width||!parent.height)return null;
-    return {x:Math.max(13,Math.min(parent.width-13,r.left-parent.left-12)),
-            y:Math.max(20,Math.min(parent.height-20,r.top-parent.top+r.height*.55))};
+    const r=field.getBoundingClientRect();
+    const globe=orbit.querySelector('.profile-unified-circle')?.getBoundingClientRect();
+    const isMobile=window.matchMedia('(max-width: 820px)').matches;
+    // Unanswered questions are display:none in stepwise/mobile mode. Their
+    // DOMRect is (0,0,0,0), so using that rectangle used to send the runner
+    // off the Earth (notably on the SpO2 -> Hemoglobin transition).
+    // On phones all questions occupy the same central position: keep the
+    // athlete in a stable visible area at the lower-left of the globe.
+    if(isMobile && globe && globe.width){
+      return {
+        x:Math.max(16,Math.min(parent.width-16,globe.left-parent.left+globe.width*.27)),
+        y:Math.max(24,Math.min(parent.height-24,globe.top-parent.top+globe.height*.70))
+      };
+    }
+    if(r.width>1 && r.height>1 &&
+       r.right>=parent.left && r.left<=parent.right &&
+       r.bottom>=parent.top && r.top<=parent.bottom){
+      return {x:Math.max(16,Math.min(parent.width-16,r.left-parent.left-12)),
+              y:Math.max(24,Math.min(parent.height-24,r.top-parent.top+r.height*.55))};
+    }
+    // Hidden target (not revealed until the soccer ball arrives): its last
+    // rendered position cannot be measured. Use the globe instead of (0,0).
+    if(globe && globe.width){
+      return {x:Math.max(16,Math.min(parent.width-16,globe.left-parent.left+globe.width*.27)),
+              y:Math.max(24,Math.min(parent.height-24,globe.top-parent.top+globe.height*.70))};
+    }
+    return {x:Math.max(16,parent.width*.28),y:Math.max(24,parent.height*.65)};
   }
   function place(pt,immediate=false){
     if(!pt)return;
@@ -3886,12 +3911,12 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
         showBallAtFeet(player,end);return;
       }
       player.classList.add('natfc-walking');
-      // Follow BEHIND the flying match ball throughout its 3-second journey.
-      // The ball launches first and the player chases, never passing it.
+      // The ball launches first; the runner waits until it has a clear lead,
+      // then chases about 3x faster and reaches the test as the ball arrives.
       const began=performance.now();
       const chase=(now)=>{
         if(token!==flightToken)return;
-        const elapsed=Math.min(1,(now-began)/(mode==='dribble'?2820:2500));
+        const elapsed=Math.min(1,(now-began)/(mode==='dribble'?940:830));
         const eased=elapsed*elapsed*(3-2*elapsed);
         const behind=Math.max(0,1-eased)*10;
         const dx=end.x-start.x,dy=end.y-start.y;
@@ -3905,7 +3930,7 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
         }
       };
       frame=requestAnimationFrame(chase);
-    },reduced.matches?0:(mode==='dribble'?70:330));
+    },reduced.matches?0:(mode==='dribble'?1990:2110));
   });
   document.addEventListener('natfc:ball-arrived',()=>{
     // The last health test has no next field to kick toward. Do not hide
@@ -3933,6 +3958,28 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
     if(selectedPlayer()&&!targetId){const pt=point(activeId);place(pt,true);showBallAtFeet(selectedPlayer(),pt);}
   },{passive:true});
   setTimeout(reset,120);
+  // Keep the sole stationary football aligned with the rendered boots, including
+  // the two BP questions. Those fields can move after their star/popup animation,
+  // so a one-off position calculation may leave the ball underneath the form.
+  // Never create a second ball or reveal it while the match ball is in flight.
+  const stationaryBallSync=()=>{
+    if(document.hidden || document.body.classList.contains('natfc-dashboard-mode'))return;
+    if(orbit.classList.contains('natfc-ball-in-flight') || targetId || frame || skillAnimation)return;
+    const player=selectedPlayer();
+    if(!player || player.classList.contains('natfc-walking') || player.classList.contains('natfc-kicking'))return;
+    const at=point(activeId);
+    if(!at)return;
+    if(!trickBall.classList.contains('visible'))showBallAtFeet(player,at);
+    else {
+      const p=player.getBoundingClientRect(),o=orbit.getBoundingClientRect();
+      if(!p.width||!p.height||!o.width)return;
+      const facing=player.dataset.facing||'front';
+      const x=p.left-o.left+p.width*.5+(facing==='left'?-1:1)*Math.max(3,p.width*.27);
+      const y=p.bottom-o.top-Math.max(1,p.height*.07);
+      trickBall.style.left=x+'px';trickBall.style.top=y+'px';
+    }
+  };
+  setInterval(stationaryBallSync,300);
 })();
 </script>
 
@@ -4218,6 +4265,50 @@ body:not(.natfc-dashboard-mode) .natfc-orbit-wrapper:not(.natfc-ball-in-flight) 
 /* Reduced-motion users should still be able to see the stationary ball. */
 @media(prefers-reduced-motion:reduce){
  body:not(.natfc-dashboard-mode) .natfc-orbit-wrapper:not(.natfc-ball-in-flight) .natfc-player-trick-ball.visible{display:block!important;}
+}
+</style>
+<style id="natfc-bp-stationary-ball-visibility-fix">
+/* Ensure the existing, single football stays above BP question panels and
+   next to the player's feet; never show it during a pass or kick. */
+body:not(.natfc-dashboard-mode) .natfc-orbit-wrapper:not(.natfc-ball-in-flight) .natfc-player-trick-ball.visible {
+  position:absolute !important;
+  z-index:999 !important;
+  display:block !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.9));
+}
+.natfc-orbit-wrapper.natfc-ball-in-flight .natfc-player-trick-ball {display:none!important;}
+.natfc-orbit-wrapper {overflow:visible!important;}
+.natfc-player-trick-ball-pattern {font-size:12px!important;line-height:1!important;}
+</style>
+
+<style id="natfc-runner-hemoglobin-visibility-fix">
+/* Keep the gender-selected runner on-screen during every transition,
+   including the move into the hidden Hemoglobin question. */
+body:not(.natfc-dashboard-mode) .natfc-orbit-wrapper[data-selected-gender="male"] .natfc-player--male,
+body:not(.natfc-dashboard-mode) .natfc-orbit-wrapper[data-selected-gender="female"] .natfc-player--female {
+  z-index:80 !important;
+  visibility:visible !important;
+  opacity:1 !important;
+}
+body:not(.natfc-dashboard-mode) .natfc-orbit-wrapper .natfc-player-trick-ball.visible {
+  z-index:81 !important;
+}
+</style>
+<style id="natfc-player-triple-speed-running">
+/* Run cycle is 3x faster (0.38s -> ~0.127s); the ball always starts ahead. */
+.natfc-orbit-wrapper .natfc-player.natfc-walking .natfc-leg-a,
+.natfc-orbit-wrapper .natfc-player.natfc-walking .natfc-leg-b,
+.natfc-orbit-wrapper .natfc-player.natfc-walking .natfc-arm-a,
+.natfc-orbit-wrapper .natfc-player.natfc-walking .natfc-arm-b {
+  animation-duration: .127s !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .natfc-orbit-wrapper .natfc-player.natfc-walking .natfc-leg-a,
+  .natfc-orbit-wrapper .natfc-player.natfc-walking .natfc-leg-b,
+  .natfc-orbit-wrapper .natfc-player.natfc-walking .natfc-arm-a,
+  .natfc-orbit-wrapper .natfc-player.natfc-walking .natfc-arm-b {animation:none!important;}
 }
 </style>
 </body></html>
