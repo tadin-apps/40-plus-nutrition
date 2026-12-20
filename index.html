@@ -4510,5 +4510,49 @@ body:not(.natfc-dashboard-mode) .natfc-orbit-wrapper .natfc-player.natfc-bmi-jug
  body:not(.natfc-dashboard-mode) .natfc-orbit-wrapper .natfc-player.natfc-bmi-juggling .natfc-leg-b {animation:none!important;}
 }
 </style>
+<style id="natfc-exactly-one-ball-final-guard">
+/* One-ball priority: (1) moving match ball, (2) stationary/juggling
+   ball at the boots, (3) single result-dashboard ball. Never overlap. */
+body:not(.natfc-dashboard-mode) .natfc-orbit-wrapper:has(.natfc-guiding-ball.is-active) .natfc-player-trick-ball,
+body:not(.natfc-dashboard-mode) .natfc-orbit-wrapper:has(.natfc-guiding-ball.is-active) .natfc-player-trick-ball.visible,
+body:not(.natfc-dashboard-mode) .natfc-orbit-wrapper.natfc-ball-in-flight .natfc-player-trick-ball,
+body:not(.natfc-dashboard-mode) .natfc-orbit-wrapper.natfc-ball-in-flight .natfc-player-trick-ball.visible {
+  display:none !important; visibility:hidden !important; opacity:0 !important;
+}
+/* The dashboard has its own single ball. The old Earth scene may remain
+   mounted in the DOM, so never let its balls shine through the result. */
+body.natfc-dashboard-mode .natfc-orbit-wrapper .natfc-player-trick-ball,
+body.natfc-dashboard-mode .natfc-orbit-wrapper .natfc-guiding-ball {
+  display:none !important; visibility:hidden !important; opacity:0 !important;
+}
+/* Embedded soccer balls in the player's SVG must stay suppressed in all states. */
+.natfc-orbit-wrapper .natfc-player .natfc-training-ball,
+#natfcResultPlayer .natfc-training-ball {display:none !important;}
+</style>
+<script id="natfc-single-ball-ownership-synchronizer">
+(function(){
+ 'use strict';
+ const orbit=document.querySelector('.natfc-orbit-wrapper');
+ if(!orbit)return;
+ const moving=orbit.querySelector('.natfc-guiding-ball');
+ const stationary=orbit.querySelector('.natfc-player-trick-ball');
+ if(!moving||!stationary)return;
+ // The flight flag is also applied by the chase controller, but the ball
+ // itself is the source of truth. Keep visibility synchronized even if the
+ // question popup or BMI juggling starts in the same animation frame.
+ const sync=()=>{
+   const flying=moving.classList.contains('is-active');
+   const dashboard=document.body.classList.contains('natfc-dashboard-mode');
+   if(flying||dashboard){
+     stationary.setAttribute('aria-hidden','true');
+   }
+   if(dashboard)moving.setAttribute('aria-hidden','true');
+ };
+ new MutationObserver(sync).observe(moving,{attributes:true,attributeFilter:['class']});
+ document.addEventListener('natfc:ball-move',sync);
+ document.addEventListener('natfc:ball-arrived',sync);
+ sync();
+})();
+</script>
 </body></html>
 
