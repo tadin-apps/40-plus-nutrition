@@ -3353,5 +3353,75 @@ function observe(){
 #profileInsights .profile-range-card details p{line-height:1.8}
 @media(max-width:600px){#profileInsights .natfc-detail-bo,#profileInsights .natfc-reference-bo{font-size:13px}#profileInsights .natfc-bp-legend{flex-wrap:wrap}}
 </style>
+<!-- NATFC bilingual Tibetan digits on Result dashboard -->
+<style id="natfc-result-tibetan-numerals">
+#profileInsights .natfc-tibetan-numerals{
+  display:block; width:100%; margin-top:4px; color:#ffef9c!important;
+  font-family:"Noto Sans Tibetan","Kailasa","Microsoft Himalaya",sans-serif;
+  font-weight:750; font-size:clamp(15px,1.9vw,21px); line-height:1.55;
+  letter-spacing:.02em; overflow-wrap:anywhere;
+}
+#profileInsights .snapshot-value{flex-wrap:wrap}
+#profileInsights .snapshot-value>.natfc-tibetan-numerals{flex-basis:100%;font-size:clamp(19px,2.3vw,25px);margin:2px 0 0}
+#profileInsights .natfc-reference-digits{display:block;font-size:clamp(13px,1.6vw,16px);margin-top:5px}
+#profileInsights .natfc-gauge-caption .natfc-tibetan-numerals{font-size:14px;color:#ffef9c!important}
+#profileInsights .natfc-chart-digits{font-size:clamp(13px,1.55vw,16px);margin:9px 0 0;color:#ffef9c}
+@media(max-width:600px){#profileInsights .snapshot-value>.natfc-tibetan-numerals{font-size:19px}}
+</style>
+<script id="natfc-result-tibetan-number-support">
+(()=>{
+ 'use strict';
+ const dashboard=document.getElementById('profileInsights');
+ if(!dashboard)return;
+ const digits='༠༡༢༣༤༥༦༧༨༩';
+ const toBo=str=>String(str).replace(/[0-9]/g,d=>digits[Number(d)]);
+ const hasDigits=text=>/[0-9]/.test(text||'');
+ function addNumerals(el,source,cls){
+  if(!el || !hasDigits(source))return;
+  const existing=el.querySelector(':scope > .natfc-tibetan-numerals');
+  const tibetan=toBo(source);
+  if(existing){if(existing.textContent!==tibetan)existing.textContent=tibetan;return;}
+  const span=document.createElement('span');
+  span.className='natfc-tibetan-numerals'+(cls?' '+cls:'');
+  span.lang='bo';span.textContent=tibetan;span.setAttribute('aria-label','Tibetan numerals: '+tibetan);
+  el.appendChild(span);
+ }
+ function annotate(){
+  if(dashboard.hidden)return;
+  // Main readings: retain standard Arabic numerals for clinical readability and show Tibetan equivalents.
+  dashboard.querySelectorAll('.profile-range-card .snapshot-value').forEach(el=>{
+   const num=el.querySelector(':scope > span:first-child');
+   if(num)addNumerals(el,num.textContent);
+  });
+  // Reference ranges and gauge scales (e.g. 95–100% / ༩༥–༡༠༠%).
+  dashboard.querySelectorAll('.profile-range-card .snapshot-reference').forEach(el=>{
+   const english=[...el.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join(' ').trim();
+   addNumerals(el,english,'natfc-reference-digits');
+  });
+  dashboard.querySelectorAll('.profile-range-card .natfc-gauge-caption').forEach(el=>{
+   const english=[...el.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE).map(n=>n.textContent).join(' ').trim();
+   addNumerals(el,english);
+  });
+  // The same number system is used for chart latest-value labels without changing chart scales.
+  dashboard.querySelectorAll('#profileTrendCharts .profile-trend-item').forEach(el=>{
+   const latest=[...el.querySelectorAll('svg text')].find(n=>n.textContent.startsWith('Latest:'));
+   if(!latest)return;
+   const target=el.querySelector(':scope > .natfc-chart-digits');
+   const display=toBo(latest.textContent);
+   if(target){if(target.textContent!==display)target.textContent=display;return}
+   const span=document.createElement('div');span.className='natfc-chart-digits';span.lang='bo';span.textContent=display;
+   el.appendChild(span);
+  });
+ }
+ let scheduled=false;
+ const obs=new MutationObserver(()=>{
+  if(scheduled)return;
+  scheduled=true;
+  requestAnimationFrame(()=>{scheduled=false;annotate()});
+ });
+ obs.observe(dashboard,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden']});
+ annotate();
+})();
+</script>
 </body></html>
 
