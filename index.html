@@ -3605,7 +3605,7 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
 </script>
 
 <style id="natfc-mini-gender-player-kick-v1">
-/* Players are 1/4 the previous visual size and never block the active question. */
+/* Smaller field-side player: only one player is shown after Gender is chosen. */
 .natfc-orbit-wrapper .natfc-player,
 .natfc-orbit-wrapper .natfc-player--male,
 .natfc-orbit-wrapper .natfc-player--female {
@@ -3613,7 +3613,7 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
   top:var(--natfc-mini-player-y, 50%) !important;
   left:var(--natfc-mini-player-x, 8%) !important;
   right:auto !important;
-  width:clamp(27px,3vw,39px) !important;
+  width:clamp(16px,1.9vw,24px) !important;
   height:auto !important;
   margin:0 !important;
   flex:none !important;
@@ -3621,24 +3621,26 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
   transform:translate(-50%, -50%) !important;
   z-index:17 !important;
   pointer-events:none !important;
-  transition:left .65s ease-out,top .65s ease-out !important;
+  transition:left 2.0s ease-in-out, top 2.0s ease-in-out !important;
 }
 .natfc-orbit-wrapper .natfc-player svg {width:100%;height:auto;overflow:visible;}
 .natfc-orbit-wrapper .natfc-player-label {display:none !important;}
-/* There is one football: the existing FIFA-inspired flying ball. */
 .natfc-orbit-wrapper .natfc-player .natfc-training-ball {display:none !important;}
 .natfc-orbit-wrapper .natfc-player .natfc-leg-a,
 .natfc-orbit-wrapper .natfc-player .natfc-leg-b,
 .natfc-orbit-wrapper .natfc-player .natfc-arm-a,
-.natfc-orbit-wrapper .natfc-player .natfc-arm-b {
-  animation:none !important;
-}
+.natfc-orbit-wrapper .natfc-player .natfc-arm-b {animation:none !important;}
 .natfc-orbit-wrapper .natfc-player.natfc-kicking .natfc-leg-b {
   animation:natfc-mini-foot-kick .48s cubic-bezier(.25,.2,.3,1) 1 !important;
 }
 .natfc-orbit-wrapper .natfc-player.natfc-kicking .natfc-arm-a {
   animation:natfc-mini-arm-counter .48s ease-out 1 !important;
 }
+.natfc-orbit-wrapper .natfc-player.natfc-walking .natfc-leg-a,
+.natfc-orbit-wrapper .natfc-player.natfc-walking .natfc-leg-b {
+  animation:natfc-mini-walk .38s ease-in-out infinite alternate !important;
+}
+.natfc-orbit-wrapper .natfc-player.natfc-walking .natfc-leg-b {animation-direction:alternate-reverse !important;}
 @keyframes natfc-mini-foot-kick {
   0%,100% {transform:rotate(-5deg)}
   35% {transform:rotate(-25deg)}
@@ -3648,17 +3650,18 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
   0%,100% {transform:rotate(0)}
   55% {transform:rotate(-22deg)}
 }
+@keyframes natfc-mini-walk {from{transform:rotate(-15deg)}to{transform:rotate(16deg)}}
 @media(max-width:650px) {
   .natfc-orbit-wrapper .natfc-player,
   .natfc-orbit-wrapper .natfc-player--male,
-  .natfc-orbit-wrapper .natfc-player--female {
-    width:clamp(25px,8vw,35px) !important;
-  }
+  .natfc-orbit-wrapper .natfc-player--female {width:clamp(16px,5vw,21px) !important;}
 }
 @media(prefers-reduced-motion:reduce) {
  .natfc-orbit-wrapper .natfc-player{transition:none !important;}
  .natfc-orbit-wrapper .natfc-player.natfc-kicking .natfc-leg-b,
- .natfc-orbit-wrapper .natfc-player.natfc-kicking .natfc-arm-a {animation:none !important;}
+ .natfc-orbit-wrapper .natfc-player.natfc-kicking .natfc-arm-a,
+ .natfc-orbit-wrapper .natfc-player.natfc-walking .natfc-leg-a,
+ .natfc-orbit-wrapper .natfc-player.natfc-walking .natfc-leg-b {animation:none !important;}
 }
 </style>
 <script id="natfc-mini-gender-player-kick-controller">
@@ -3667,43 +3670,68 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
   const orbit=document.querySelector('.natfc-orbit-wrapper');
   const gender=document.getElementById('playerGender');
   if(!orbit||!gender)return;
-  let activeInput='playerGender',kickTimer=0;
   const players=[...orbit.querySelectorAll('.natfc-player')];
+  const order=['playerGender','playerAge','playerWeight','playerHeight','playerSpO2',
+    'playerHemoglobin','playerSys','playerDia','playerA1c','playerCholesterol'];
+  let activeId='playerGender', nextId=null, moveTimer=0, stopTimer=0, kickTimer=0;
   function locatePlayer(fieldId){
-    const input=document.getElementById(fieldId);
-    const field=input?.closest('.field');
+    const field=document.getElementById(fieldId)?.closest('.field');
     if(!field)return;
     const host=orbit.getBoundingClientRect();
     const rect=field.getBoundingClientRect();
-    // Position just to the left of the current question inside the globe.
-    const x=Math.max(24,Math.min(host.width-24,rect.left-host.left+Math.min(8,rect.width*.12)));
-    const y=Math.max(42,Math.min(host.height-42,rect.top-host.top+rect.height*.47));
+    if(!host.width||!host.height)return;
+    // Stand just beside the current measurement rather than covering its input.
+    const x=Math.max(13,Math.min(host.width-13, rect.left-host.left-12));
+    const y=Math.max(20,Math.min(host.height-20, rect.top-host.top+rect.height*.55));
     for(const player of players){
       player.style.setProperty('--natfc-mini-player-x',x+'px');
       player.style.setProperty('--natfc-mini-player-y',y+'px');
     }
   }
-  function sync(){
-    if(gender.value==='male'||gender.value==='female') locatePlayer(activeInput);
-  }
-  gender.addEventListener('change',()=>{activeInput='playerGender';sync();});
-  gender.addEventListener('input',()=>{activeInput='playerGender';sync();});
-  document.addEventListener('natfc:ball-move',e=>{
-    const from=e.detail?.fromId;
-    if(from)activeInput=from;
+  function stopWalking(){for(const player of players)player.classList.remove('natfc-walking');}
+  function sync(){if(gender.value==='male'||gender.value==='female')locatePlayer(activeId);}
+  function genderChanged(){
+    window.clearTimeout(moveTimer);window.clearTimeout(stopTimer);
+    stopWalking();nextId=null;activeId='playerGender';
     sync();
-    window.clearTimeout(kickTimer);
-    for(const player of players){player.classList.remove('natfc-kicking');void player.offsetWidth;}
-    const chosen=orbit.querySelector('.natfc-player--'+gender.value);
-    if(!chosen)return;
-    chosen.classList.add('natfc-kicking');
-    kickTimer=window.setTimeout(()=>chosen.classList.remove('natfc-kicking'),520);
+  }
+  gender.addEventListener('change',genderChanged);
+  gender.addEventListener('input',genderChanged);
+  document.getElementById('clearPlayerProfile')?.addEventListener('click',()=>window.setTimeout(genderChanged,0));
+  document.addEventListener('natfc:ball-move',event=>{
+    const fromId=event.detail?.fromId;
+    const toId=event.detail?.toId;
+    if(!order.includes(toId))return;
+    window.clearTimeout(moveTimer);window.clearTimeout(stopTimer);window.clearTimeout(kickTimer);
+    stopWalking();
+    if(order.includes(fromId))activeId=fromId;
+    nextId=toId;
+    sync();
+    for(const player of players)player.classList.remove('natfc-kicking');
+    const selected=orbit.querySelector('.natfc-player--'+gender.value);
+    if(!selected)return;
+    void selected.offsetWidth;
+    selected.classList.add('natfc-kicking');
+    kickTimer=window.setTimeout(()=>selected.classList.remove('natfc-kicking'),520);
+    // Finish the kicking motion first, then travel to the NEXT test.
+    moveTimer=window.setTimeout(()=>{
+      if(nextId!==toId)return;
+      selected.classList.add('natfc-walking');
+      activeId=toId;
+      locatePlayer(toId);
+    },560);
+    stopTimer=window.setTimeout(stopWalking,2860);
   });
   document.addEventListener('natfc:ball-arrived',()=>{
-    // The next question appears only after the ball has completed its flight.
-    const ids=['playerGender','playerAge','playerWeight','playerHeight','playerSpO2','playerHemoglobin','playerSys','playerDia','playerA1c','playerCholesterol'];
-    const current=ids.indexOf(activeInput);
-    if(current>=0 && current<ids.length-1){activeInput=ids[current+1];window.setTimeout(sync,90);}
+    // Arrive beside exactly the question the football targeted, not a guessed next field.
+    if(nextId&&order.includes(nextId)){
+      activeId=nextId;
+      window.clearTimeout(moveTimer);
+      locatePlayer(activeId);
+      nextId=null;
+    }
+    window.clearTimeout(stopTimer);
+    stopWalking();
   });
   window.addEventListener('resize',sync,{passive:true});
   window.setTimeout(sync,120);
