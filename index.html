@@ -4697,5 +4697,43 @@ body:not(.natfc-dashboard-mode) .profile-unified-circle .bmi-result #playerBmiSt
   body:not(.natfc-dashboard-mode) .profile-unified-circle .bmi-result #playerBmiStatus {font-size:9.5px !important;max-width:142px !important;}
 }
 </style>
+<style id="natfc-bmi-double-size-2026">
+/* Double the BMI circle diameter on roomy screens while fitting small screens. */
+body:not(.natfc-dashboard-mode) .profile-unified-circle .profile-second-row > .bmi-result,
+body:not(.natfc-dashboard-mode) .profile-unified-circle.natfc-stepwise .profile-second-row > .bmi-result.star-unlocked,
+body:not(.natfc-dashboard-mode) .profile-unified-circle.natfc-stepwise .profile-second-row > .bmi-result.star-unlocked.natfc-question-open {
+  width: min(500px, 94%) !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1 !important;
+  max-width: 94% !important;
+  min-height: 0 !important;
+  padding: clamp(24px, 5vw, 75px) !important;
+  border-radius: 50% !important;
+  clip-path: circle(49.5% at 50% 50%) !important;
+  flex-shrink: 0 !important;
+}
+body:not(.natfc-dashboard-mode) .profile-unified-circle .bmi-result > small:first-child {
+  font-size: clamp(11px, 1.6vw, 16px) !important;
+}
+body:not(.natfc-dashboard-mode) .profile-unified-circle .bmi-result > small:first-child .natfc-tibetan {
+  font-size: clamp(10px, 1.35vw, 14px) !important;
+}
+body:not(.natfc-dashboard-mode) .profile-unified-circle .bmi-result #playerBmi {
+  font-size: clamp(34px, 5vw, 58px) !important;
+}
+body:not(.natfc-dashboard-mode) .profile-unified-circle .bmi-result #playerBmiStatus {
+  font-size: clamp(11px, 1.6vw, 16px) !important;
+  max-width: 85% !important;
+}
+@media (max-width: 650px) {
+  body:not(.natfc-dashboard-mode) .profile-unified-circle .profile-second-row > .bmi-result,
+  body:not(.natfc-dashboard-mode) .profile-unified-circle.natfc-stepwise .profile-second-row > .bmi-result.star-unlocked,
+  body:not(.natfc-dashboard-mode) .profile-unified-circle.natfc-stepwise .profile-second-row > .bmi-result.star-unlocked.natfc-question-open {
+    width: min(390px, 94%) !important;
+    max-width: 94% !important;
+    padding: 32px !important;
+  }
+}
+</style>
 </body></html>
 
