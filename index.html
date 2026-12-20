@@ -4058,5 +4058,108 @@ body.natfc-dashboard-mode #natfcResultPlayer[data-gender="female"]{display:flex!
 .natfc-orbit-wrapper .natfc-player .natfc-training-ball,
 #natfcResultPlayer .natfc-training-ball {display:none !important;}
 </style>
+
+<!-- NATFC: animated football skills in the Result dashboard -->
+<style id="natfc-result-football-skills-v1">
+/* This animation uses the ONE existing result football and the current
+   gender-selected player SVG; it does not create any additional balls. */
+body.natfc-dashboard-mode #natfcResultPlayer[data-gender="male"],
+body.natfc-dashboard-mode #natfcResultPlayer[data-gender="female"] {
+  overflow:visible;
+  align-items:flex-end;
+  isolation:isolate;
+}
+body.natfc-dashboard-mode #natfcResultPlayer .natfc-result-player-art {
+  transform-origin:50% 100%;
+  animation:natfc-result-athlete-skill-cycle 10s ease-in-out infinite;
+}
+body.natfc-dashboard-mode #natfcResultPlayer .natfc-result-football {
+  position:relative;
+  z-index:3;
+  will-change:transform;
+  transform-origin:center;
+  animation:natfc-result-one-ball-tricks 10s ease-in-out infinite;
+}
+/* Override the old result-view static pose *only* on this dashboard. */
+body.natfc-dashboard-mode #natfcResultPlayer .natfc-result-player-art .natfc-leg-a {
+  transform-origin:58px 145px;
+  animation:natfc-result-skill-left-foot 10s ease-in-out infinite !important;
+}
+body.natfc-dashboard-mode #natfcResultPlayer .natfc-result-player-art .natfc-leg-b {
+  transform-origin:74px 145px;
+  animation:natfc-result-skill-right-foot 10s ease-in-out infinite !important;
+}
+body.natfc-dashboard-mode #natfcResultPlayer .natfc-result-player-art .natfc-arm-a {
+  transform-origin:50px 80px;
+  animation:natfc-result-skill-arm-a 10s ease-in-out infinite !important;
+}
+body.natfc-dashboard-mode #natfcResultPlayer .natfc-result-player-art .natfc-arm-b {
+  transform-origin:78px 80px;
+  animation:natfc-result-skill-arm-b 10s ease-in-out infinite !important;
+}
+/* Dribble at boots -> alternating low foot-juggles -> small flourish ->
+   a controlled head touch -> return to feet. */
+@keyframes natfc-result-one-ball-tricks {
+  0%,5%   {transform:translate(-13px,-3px) rotate(0deg)}
+  10%     {transform:translate(-4px,-5px) rotate(45deg)}
+  15%     {transform:translate(-19px,-3px) rotate(90deg)}
+  21%     {transform:translate(-9px,-4px) rotate(140deg)}
+  27%     {transform:translate(-13px,-8px) rotate(180deg)}
+  33%     {transform:translate(-8px,-19px) rotate(230deg)}
+  39%     {transform:translate(-17px,-7px) rotate(280deg)}
+  45%     {transform:translate(-5px,-24px) rotate(330deg)}
+  52%     {transform:translate(-13px,-5px) rotate(390deg)}
+  59%     {transform:translate(-10px,-36px) rotate(440deg)}
+  66%     {transform:translate(-11px,-75px) rotate(500deg)}
+  72%     {transform:translate(-13px,-82px) rotate(520deg)}
+  78%     {transform:translate(-15px,-49px) rotate(560deg)}
+  85%     {transform:translate(-8px,-20px) rotate(610deg)}
+  92%,100%{transform:translate(-13px,-3px) rotate(660deg)}
+}
+@keyframes natfc-result-athlete-skill-cycle {
+  0%,24%,86%,100% {transform:translateY(0) rotate(0deg)}
+  10%,18%{transform:translateY(-1px) rotate(-2deg)}
+  34%,46%{transform:translateY(-2px) rotate(2deg)}
+  60%    {transform:translateY(-3px) rotate(-3deg)}
+  70%    {transform:translateY(-5px) rotate(4deg)}
+  77%    {transform:translateY(-3px) rotate(-2deg)}
+}
+@keyframes natfc-result-skill-left-foot {
+  0%,8%,22%,28%,42%,52%,60%,82%,100%{transform:rotate(0deg)}
+  12%,35%{transform:rotate(-19deg)}
+  46%{transform:rotate(23deg)}
+  70%{transform:rotate(-8deg)}
+}
+@keyframes natfc-result-skill-right-foot {
+  0%,8%,22%,28%,42%,52%,60%,82%,100%{transform:rotate(0deg)}
+  17%,45%{transform:rotate(20deg)}
+  34%{transform:rotate(-22deg)}
+  70%{transform:rotate(8deg)}
+}
+@keyframes natfc-result-skill-arm-a {
+  0%,25%,55%,90%,100%{transform:rotate(0deg)}
+  36%,45%{transform:rotate(9deg)}
+  68%,77%{transform:rotate(-15deg)}
+}
+@keyframes natfc-result-skill-arm-b {
+  0%,25%,55%,90%,100%{transform:rotate(0deg)}
+  36%,45%{transform:rotate(-8deg)}
+  68%,77%{transform:rotate(16deg)}
+}
+@media (max-width:650px){
+  /* Keep the flourish proportional to the smaller mobile player. */
+  body.natfc-dashboard-mode #natfcResultPlayer .natfc-result-player-art{overflow:visible}
+}
+@media (prefers-reduced-motion:reduce){
+  body.natfc-dashboard-mode #natfcResultPlayer .natfc-result-player-art,
+  body.natfc-dashboard-mode #natfcResultPlayer .natfc-result-football,
+  body.natfc-dashboard-mode #natfcResultPlayer .natfc-result-player-art .natfc-leg-a,
+  body.natfc-dashboard-mode #natfcResultPlayer .natfc-result-player-art .natfc-leg-b,
+  body.natfc-dashboard-mode #natfcResultPlayer .natfc-result-player-art .natfc-arm-a,
+  body.natfc-dashboard-mode #natfcResultPlayer .natfc-result-player-art .natfc-arm-b {
+    animation:none !important;
+  }
+}
+</style>
 </body></html>
 
