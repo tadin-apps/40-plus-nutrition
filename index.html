@@ -1170,7 +1170,16 @@ body.natfc-dashboard-mode .profile-panel {max-width:1100px;margin:16px auto;padd
 #profileInsights .natfc-tibetan-result {color:#ffe19a;font-size:.78em;}
 @media(max-width:650px){.natfc-tibetan {font-size:.82em;line-height:1.55;margin-left:.2em;}}
 </style>
-</head><body><main class="app"><header class="top"><div class="brand"><div class="mark">⚽</div><div><strong>North American Tibetan FC · 40+ NUTRITION</strong><small>Fuel well. Play strong. Recover smart.</small></div></div><div class="badge">PERSONAL TRACKER · OFFLINE READY</div></header>
+<style id="natfc-expanded-tibetan-ui-2026">
+#profileInsights .natfc-tibetan-result{display:block;margin:4px 0 0;font-family:"Noto Sans Tibetan","Kailasa","Microsoft Himalaya",sans-serif;font-size:clamp(13px,1.65vw,17px);font-weight:700;line-height:1.7;color:#ffe6a3;letter-spacing:0;white-space:normal;overflow-wrap:anywhere}
+#profileInsights .snapshot-metric-title .natfc-metric-bo{font-size:14px;font-weight:650;color:#ffe7ad}
+#profileInsights .natfc-range-verdict .natfc-verdict-bo{font-size:clamp(13px,2vw,16px);color:inherit}
+#profileInsights .reading-label .natfc-category-bo{font-size:13px;color:inherit;line-height:1.7}
+#profileInsights .snapshot-reference .natfc-reference-bo{font-size:13px;color:#f5e8bc}
+#profileInsights .profile-range-card{min-width:0;overflow-wrap:anywhere}
+#profileInsights select, #playerGender,#playerWeightUnit,#playerHeightUnit{font-family:system-ui,"Noto Sans Tibetan","Kailasa","Microsoft Himalaya",sans-serif}
+@media(max-width:650px){#profileInsights .natfc-range-verdict{line-height:1.65}#profileInsights .snapshot-metric-title{flex-wrap:wrap}}
+</style></head><body><main class="app"><header class="top"><div class="brand"><div class="mark">⚽</div><div><strong>North American Tibetan FC · 40+ NUTRITION</strong><small>Fuel well. Play strong. Recover smart.</small></div></div><div class="badge">PERSONAL TRACKER · OFFLINE READY</div></header>
 <section class="natfc-welcome-copy" aria-label="North American Tibetan FC welcome">
   <p class="natfc-welcome-description">A focused wellness for players 40+. Track your measurements and understand changes over time.</p>
   <p class="natfc-welcome-kicker">NORTH AMERICAN TIBETAN FC <span>/</span> ACTIVE LIVING 40+</p>
@@ -1191,10 +1200,10 @@ body.natfc-dashboard-mode .profile-panel {max-width:1100px;margin:16px auto;padd
 <div aria-label="Profile globe" class="natfc-orbit-wrapper">
 <div aria-label="Profile measurements in one circle" class="profile-unified-circle">
 <div aria-label="Player measurements" class="profile-scroll" role="region" tabindex="0"><div class="profile-grid">
-<div class="field"><label for="playerGender">Gender <span class="natfc-tibetan" lang="bo">ཕོ་མོ།</span></label><select aria-label="Select gender" id="playerGender"><option value="">Select gender</option><option value="male">Male</option><option value="female">Female</option></select></div>
+<div class="field"><label for="playerGender">Gender <span class="natfc-tibetan" lang="bo">ཕོ་མོ།</span></label><select aria-label="Select gender" id="playerGender"><option value="">Select gender · ཕོ་མོ་འདེམས་རོགས།</option><option value="male">Male · ཕོ།</option><option value="female">Female · མོ།</option></select></div>
 <div class="field"><label for="playerAge">Age <span class="natfc-tibetan" lang="bo">ལོ་ཚད།</span> <span class="unit-caption">years</span></label><input id="playerAge" inputmode="numeric" max="120" min="18" placeholder="e.g., 45" type="number"/></div>
-<div class="field"><label for="playerWeight">Weight <span class="natfc-tibetan" lang="bo">ལྗིད་ཚད།</span></label><div class="profile-twocol"><input id="playerWeight" inputmode="decimal" min="1" placeholder="e.g., 80" step="0.1" type="number"/><select aria-label="Weight unit" id="playerWeightUnit"><option value="kg">kg</option><option value="lb">lb</option></select></div></div>
-<div class="field"><label for="playerHeight">Height <span class="natfc-tibetan" lang="bo">གཟུགས་ཚད།</span></label><div class="profile-twocol"><input id="playerHeight" inputmode="decimal" min="1" placeholder="e.g., 68" step="0.1" type="number"/><select aria-label="Height unit" id="playerHeightUnit"><option value="in">inches</option><option value="ft">feet</option></select></div></div>
+<div class="field"><label for="playerWeight">Weight <span class="natfc-tibetan" lang="bo">ལྗིད་ཚད།</span></label><div class="profile-twocol"><input id="playerWeight" inputmode="decimal" min="1" placeholder="e.g., 80" step="0.1" type="number"/><select aria-label="Weight unit" id="playerWeightUnit"><option value="kg">kg · ཀི་ལོ་གྷ་རམ།</option><option value="lb">lb · པོན།</option></select></div></div>
+<div class="field"><label for="playerHeight">Height <span class="natfc-tibetan" lang="bo">གཟུགས་ཚད།</span></label><div class="profile-twocol"><input id="playerHeight" inputmode="decimal" min="1" placeholder="e.g., 68" step="0.1" type="number"/><select aria-label="Height unit" id="playerHeightUnit"><option value="in">inches · ཨིན་ཅི།</option><option value="ft">feet · རྐང་པ།</option></select></div></div>
 <div class="field"><label for="playerSpO2">Blood oxygen <span class="natfc-tibetan" lang="bo">ཁྲག་ནང་གི་དབྱང་རླུང་།</span> <span class="unit-caption">SpO₂ %</span></label><input aria-describedby="playerSpO2Note" id="playerSpO2" inputmode="numeric" max="100" min="50" placeholder="e.g., 98" step="1" type="number"/><small class="tiny muted" id="playerSpO2Note">Enter a fingertip oximeter reading; optional. Not a fitness clearance.</small></div>
 </div></div>
 <p class="profile-swipe-hint">Gender · Age · Weight · Height · Blood oxygen</p>
@@ -1212,24 +1221,24 @@ body.natfc-dashboard-mode .profile-panel {max-width:1100px;margin:16px auto;padd
 <div class="profile-actions"><button class="primary" id="savePlayerProfile" type="button">Submit</button><button class="secondary" id="clearPlayerProfile" type="button">Clear</button><span>BMI is an adult screening measure, not a diagnosis or a fitness clearance. Age and gender do not change the standard adult BMI formula; they may inform clinical interpretation.</span></div>
 <div class="natfc-dashboard-return" hidden id="natfcDashboardReturn"><button type="button" class="secondary" id="natfcBackToQuestions">← Back to questions</button></div>
 <section aria-live="polite" class="profile-insights" hidden="" id="profileInsights">
-<div class="profile-insights-head"><div><span class="snapshot-eyebrow">NATFC · Wellness dashboard</span><h3>✦ Result <span class="natfc-tibetan natfc-tibetan-result" lang="bo">གྲུབ་འབྲས།</span></h3><p id="profileSavedNotice">Saved measurements and reference ranges</p></div><span class="pill">On-device history</span></div>
+<div class="profile-insights-head"><div><span class="snapshot-eyebrow">NATFC · Wellness dashboard <span lang="bo" class="natfc-tibetan">བདེ་ཐང་གྲུབ་འབྲས།</span></span><h3>✦ Result <span class="natfc-tibetan natfc-tibetan-result" lang="bo">གྲུབ་འབྲས།</span></h3><p id="profileSavedNotice">Saved measurements and reference ranges</p></div><span class="pill">On-device history</span></div>
 <div class="profile-range-cards" id="profileRangeCards"></div>
-<div class="profile-chart-head"><h3>📊 Measurement trends</h3><p>Charts update every time you save your profile. Each chart uses its own measurement scale; readings are never combined across different units.</p></div>
+<div class="profile-chart-head"><h3>📊 Measurement trends <span lang="bo" class="natfc-tibetan">ཚད་འཇལ་གྱི་འགྱུར་བ།</span></h3><p>Charts update every time you save your profile. Each chart uses its own measurement scale; readings are never combined across different units.</p></div>
 <div aria-label="Measurement chart legend" class="trend-legend">
-<span class="trend-legend-item"><span aria-hidden="true" class="trend-legend-line"></span><strong>Trend</strong><span>— connects saved measurements</span></span>
-<span class="trend-legend-item"><span aria-hidden="true" class="trend-legend-point"></span><strong>Reading</strong><span>— each recorded result</span></span>
+<span class="trend-legend-item"><span aria-hidden="true" class="trend-legend-line"></span><strong>Trend · འགྱུར་བ།</strong><span>— connects saved measurements</span></span>
+<span class="trend-legend-item"><span aria-hidden="true" class="trend-legend-point"></span><strong>Reading · ཚད་འཇལ།</strong><span>— each recorded result</span></span>
 <span class="trend-legend-item"><span aria-hidden="true" class="trend-legend-grid"></span><strong>Grid</strong><span>— measurement scale</span></span>
-<span class="trend-legend-item"><strong>Latest</strong><span>— most recent saved result</span></span>
+<span class="trend-legend-item"><strong>Latest · ཉེ་ཆར་གྱི།</strong><span>— most recent saved result</span></span>
 </div>
 <div class="natfc-graph-selector">
-  <label for="natfcGraphMetric">Explore your progress</label>
+  <label for="natfcGraphMetric">Explore your progress <span lang="bo" class="natfc-tibetan">རང་གི་འཕེལ་རྒྱས་ལ་གཟིགས།</span></label>
   <select id="natfcGraphMetric" aria-label="Choose a measurement to graph">
-    <option value="bmi">BMI</option>
-    <option value="weight">Weight</option>
-    <option value="a1c">HbA1c</option>
-    <option value="cholesterol">Total cholesterol</option>
-    <option value="spo2">Blood oxygen (SpO₂)</option>
-    <option value="hemoglobin">Hemoglobin (Hb)</option>
+    <option value="bmi">BMI · གཟུགས་ཚད་སྟོན་གྲངས།</option>
+    <option value="weight">Weight · ལྗིད་ཚད།</option>
+    <option value="a1c">HbA1c · ཁྲག་མངར་སྟོན་གྲངས།</option>
+    <option value="cholesterol">Total cholesterol · ཁྲག་ཚིལ་བསྡོམས་འབོར།</option>
+    <option value="spo2">Blood oxygen (SpO₂) · ཁྲག་ནང་གི་དབྱང་རླུང་།</option>
+    <option value="hemoglobin">Hemoglobin (Hb) · ཧེ་མོ་གྷོ་བིན།</option>
   </select>
   <span class="natfc-graph-helper">Select a measurement to view its saved history. Each chart has its own units.</span>
 </div>
@@ -1240,7 +1249,7 @@ body.natfc-dashboard-mode .profile-panel {max-width:1100px;margin:16px auto;padd
 </section>
 </section><nav aria-label="App sections" class="tabs"><button class="tab active" data-tab="today">Today</button><button class="tab" data-tab="guide">Nutrition</button><button class="tab" data-tab="match">Match day</button><button class="tab" data-tab="recommend">Recommendations</button><button class="tab" data-tab="physical">Physical checks</button><button class="tab" data-tab="settings">Settings</button></nav>
 <section class="view active" id="today"><div class="grid"><div class="col12"><div class="row" style="flex-wrap:wrap"><div><h2 class="section-title">Today's overview</h2><p class="sub" id="dateText"></p></div><span class="pill" id="streakText">Every healthy choice counts</span></div></div><article class="card col4"><div class="row"><strong>💧 Water logged</strong><span class="tiny muted">Goal is editable</span></div><div class="kpi" id="waterMetric">0 <small>ml</small></div><div class="row tiny muted"><span>Daily progress</span><span id="waterGoalText"></span></div><div class="progress"><div class="fill" id="waterProgress"></div></div><div class="quick"><button class="secondary" data-water="250">+250 ml</button><button class="secondary" data-water="500">+500 ml</button></div></article><article class="card col4" style="display:none!important"><strong>🥗 Meals logged</strong><div class="kpi"><span id="mealMetric">0</span> <small>today</small></div><p class="tiny muted">Log your meals to see your daily nutrition record.</p></article><article class="card col4" style="display:none!important"><strong>💪 Protein logged</strong><div class="kpi" id="proteinMetric">0 <small>g</small></div><p class="tiny muted">Protein values are entered by you; the app does not calculate nutrients automatically from food names.</p><button class="secondary" data-goto="guide">Nutrition tips →</button></article><article class="card col7" style="display:none!important"><div class="row"><h2 class="section-title">Your food log</h2></div><p class="sub">Meals added today</p><div id="todayMeals"></div></article><article class="card col5"><h2 class="section-title">Today's 40+ checklist</h2><p class="sub">Small habits make a difference</p><div id="dailyChecks"></div><div class="notice">These suggestions are educational, not a diagnosis or a personalized eating plan. If you have kidney, heart, or metabolic conditions, or a fluid restriction, follow your clinician's guidance.</div></article></div></section>
-<section class="view" id="recommend"><div class="grid"><div class="col12"><h2 class="section-title">Personalized food recommendations</h2><p class="sub">Tell us about your soccer day and food preferences. Get practical meal ideas, fueling timing, and suggestions based on today's food and water logs.</p></div><article class="card col5"><h3 class="section-title">⚽ Your activity</h3><div class="field"><label for="recDay">What's your day like?</label><select id="recDay"><option value="match">Match day</option><option value="training">Training day</option><option value="rest">Rest or recovery day</option></select></div><div class="field"><label for="recWhen">When is your activity?</label><select id="recWhen"><option value="soon">Within 60 minutes</option><option value="later">In 2–4 hours</option><option value="after">I just finished</option><option value="none">No scheduled activity</option></select></div><div class="field"><label for="recDiet">Food preference</label><select id="recDiet"><option value="mixed">No restrictions</option><option value="vegetarian">Vegetarian</option><option value="vegan">Vegan</option></select></div><div class="field"><label for="recFocus">Main goal</label><select id="recFocus"><option value="energy">Energy and stamina</option><option value="recovery">Muscle recovery</option><option value="balance">Everyday healthy eating</option></select></div><button class="primary" id="recGenerate" type="button">✨ Get my recommendations</button><p class="tiny muted" style="margin-top:12px">Suggestions are general educational guidance, not individual medical advice. No diagnosis or calorie prescription.</p></article><article aria-live="polite" class="card col7"><div class="row"><h3 class="section-title">Your recommended plan</h3><span class="pill" id="recBadge">Ready to personalize</span></div><div id="recOutput"><p class="muted">Choose your activity and food preferences, then tap <strong>Get my recommendations</strong>.</p></div></article><article class="card col12"><h3 class="section-title">How recommendations work</h3><p class="sub">The app matches your day type, activity timing, dietary preference, and your locally saved meal and water entries. It does not fetch verified food nutrition data or replace an individualized sports nutrition assessment.</p><div class="notice">For diabetes, kidney or heart conditions, fluid restrictions, or other special dietary needs, get personalized guidance from an appropriate healthcare professional. During prolonged or hot-weather exercise, hydration needs vary considerably.</div></article></div></section>
+<section class="view" id="recommend"><div class="grid"><div class="col12"><h2 class="section-title">Personalized food recommendations</h2><p class="sub">Tell us about your soccer day and food preferences. Get practical meal ideas, fueling timing, and suggestions based on today's food and water logs.</p></div><article class="card col5"><h3 class="section-title">⚽ Your activity</h3><div class="field"><label for="recDay">What's your day like?</label><select id="recDay"><option value="match">Match day · རྩེད་འགྲན་གྱི་ཉིན།</option><option value="training">Training day · སྦྱོང་བརྡར་གྱི་ཉིན།</option><option value="rest">Rest or recovery day · ངལ་གསོའི་ཉིན།</option></select></div><div class="field"><label for="recWhen">When is your activity?</label><select id="recWhen"><option value="soon">Within 60 minutes · སྐར་མ་ ༦༠ ནང་།</option><option value="later">In 2–4 hours · ཆུ་ཚོད་ ༢–༤ ནང་།</option><option value="after">I just finished · ད་ལྟ་ཚར་སོང་།</option><option value="none">No scheduled activity · བྱེད་སྒོ་བཀོད་སྒྲིག་མེད།</option></select></div><div class="field"><label for="recDiet">Food preference</label><select id="recDiet"><option value="mixed">No restrictions · ཚད་བཀག་མེད།</option><option value="vegetarian">Vegetarian · དཀར་ཟས།</option><option value="vegan">Vegan · སྲོག་ཆགས་ཀྱི་ཐོན་རྫས་མི་ཟ།</option></select></div><div class="field"><label for="recFocus">Main goal</label><select id="recFocus"><option value="energy">Energy and stamina · ནུས་ཤུགས་དང་བཟོད་སྲན།</option><option value="recovery">Muscle recovery · ཤ་གནད་ངལ་གསོ།</option><option value="balance">Everyday healthy eating · ཉིན་རེའི་བདེ་ཐང་ཟས་སྤྱོད།</option></select></div><button class="primary" id="recGenerate" type="button">✨ Get my recommendations</button><p class="tiny muted" style="margin-top:12px">Suggestions are general educational guidance, not individual medical advice. No diagnosis or calorie prescription.</p></article><article aria-live="polite" class="card col7"><div class="row"><h3 class="section-title">Your recommended plan</h3><span class="pill" id="recBadge">Ready to personalize</span></div><div id="recOutput"><p class="muted">Choose your activity and food preferences, then tap <strong>Get my recommendations</strong>.</p></div></article><article class="card col12"><h3 class="section-title">How recommendations work</h3><p class="sub">The app matches your day type, activity timing, dietary preference, and your locally saved meal and water entries. It does not fetch verified food nutrition data or replace an individualized sports nutrition assessment.</p><div class="notice">For diabetes, kidney or heart conditions, fluid restrictions, or other special dietary needs, get personalized guidance from an appropriate healthcare professional. During prolonged or hot-weather exercise, hydration needs vary considerably.</div></article></div></section>
 <section class="view" id="food" style="display:none!important"><div class="grid"><article class="card col5"><h2 class="section-title">Add a meal or snack</h2><p class="sub">Values are optional—add only what you know from the label or recipe.</p><form id="mealForm"><div class="field"><label for="mealType">Meal type</label><select id="mealType"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select></div><div class="field"><label for="foodName">Food / meal description</label><input id="foodName" maxlength="100" placeholder="e.g., eggs, toast, fruit" required=""/></div><div class="fields"><div class="field"><label for="calories">Calories (optional)</label><input id="calories" max="10000" min="0" placeholder="e.g., 400" type="number"/></div><div class="field"><label for="protein">Protein g (optional)</label><input id="protein" max="500" min="0" placeholder="e.g., 25" step="0.1" type="number"/></div></div><button class="primary" style="width:100%;margin-top:16px" type="submit">+ Add to today's log</button></form><div class="notice">No calorie target or weight-loss prescription is generated. For individualized targets, use qualified clinical or sports-nutrition advice.</div></article><article class="card col7"><div class="row"><h2 class="section-title">Today's meals</h2><span class="pill" id="foodCount">0 entries</span></div><div id="fullMeals"></div><div class="row" style="border-top:1px solid var(--line);padding-top:16px;margin-top:10px"><span class="muted">Total logged (only entered values)</span><strong id="foodTotals">0 kcal · 0 g protein</strong></div><div class="quick"><button class="secondary" id="exportCSV">↓ Export food log CSV</button><button class="secondary" id="printPage">🖨 Print</button></div></article></div></section>
 <section class="view" id="guide"><div class="grid"><article class="card col5"><h2 class="section-title">Build a balanced plate</h2><p class="sub">A simple visual starting point—not a fixed meal plan</p><div aria-label="Half plate vegetables and fruit, quarter grains, quarter protein" class="plate" role="img"></div><div class="legend"><div><span class="dot" style="background:#84bf80"></span><strong>½ vegetables + fruit</strong><div class="tiny muted">Aim for a variety of colors.</div></div><div><span class="dot" style="background:#efba69"></span><strong>¼ grains / starches</strong><div class="tiny muted">Choose whole grains often; carbs help fuel activity.</div></div><div><span class="dot" style="background:#77b2c0"></span><strong>¼ protein foods</strong><div class="tiny muted">Fish, beans, eggs, poultry, tofu, yogurt.</div></div></div></article><article class="card col7"><h2 class="section-title">Nutrition priorities after 40</h2><p class="sub">General guidance for healthy aging and activity</p><div class="grid"><div class="guide col6"><div class="count">1</div><h3>Protein through the day</h3><p>Include protein-rich foods at breakfast, lunch, and dinner to support muscle maintenance.</p></div><div class="guide col6"><div class="count">2</div><h3>Color and fiber</h3><p>Include fruits, vegetables, beans, and whole grains regularly.</p></div><div class="guide col6"><div class="count">3</div><h3>Bone-supporting foods</h3><p>Choose sources of calcium and vitamin D, such as dairy or fortified alternatives.</p></div><div class="guide col6"><div class="count">4</div><h3>Fluids matter</h3><p>Drink routinely and adjust for sweat, weather, and activity. Avoid forcing excessive water.</p></div></div></article><article class="card col12 sources"><h2 class="section-title">Evidence and useful reading</h2><p class="sub">General resources that informed the app's educational tips</p><p>USDA <a href="https://www.myplate.gov/life-stages/older-adults" rel="noopener" target="_blank">MyPlate for Older Adults</a> · NIH <a href="https://www.nia.nih.gov/health/healthy-eating-nutrition-and-diet/healthy-meal-planning-tips-older-adults" rel="noopener" target="_blank">Healthy Meal Planning</a> · <a href="https://www.sportsmed.org/hydration-issues-in-sports" rel="noopener" target="_blank">American Orthopaedic Society for Sports Medicine: Hydration</a></p></article></div></section>
 <section class="view" id="match"><div class="grid"><article class="card col7"><h2 class="section-title">Match-day fueling timeline</h2><p class="sub">General examples to adapt based on your comfort and medical needs</p><div class="timeline"><div class="event"><h3>🍚 3–4 hours before</h3><p>Eat a familiar, balanced meal with carbohydrate, some protein, and fluids. Avoid new foods that upset your stomach.</p><div class="ideas"><span class="idea">Rice + vegetables + chicken/tofu</span><span class="idea">Oatmeal + yogurt + fruit</span></div></div><div class="event"><h3>🍌 30–60 minutes before</h3><p>If hungry, choose a light, familiar carbohydrate snack. Some players prefer no snack this close to kickoff.</p><div class="ideas"><span class="idea">Banana</span><span class="idea">Toast</span></div></div><div class="event"><h3>💧 During play</h3><p>Use water breaks and respond to conditions and thirst. Longer, hotter, or more intense sessions may require additional fluid and electrolytes.</p></div><div class="event"><h3>🥪 After the final whistle</h3><p>Rehydrate and eat a normal meal or snack with both protein and carbohydrate as practical.</p><div class="ideas"><span class="idea">Sandwich + fruit</span><span class="idea">Yogurt + oats</span><span class="idea">Rice + beans</span></div></div></div></article><article class="card col5"><h2 class="section-title">Match-day checklist</h2><p class="sub">Tap to prepare for the game</p><div id="matchChecks"></div><div class="callout" style="margin-top:20px"><strong>⚽ Playing over 40?</strong><p style="margin:8px 0 0">Fueling depends more on activity, health, and individual needs than an age cutoff. New symptoms like chest pain, confusion, or fainting during exercise warrant urgent medical assessment.</p></div></article></div></section>
@@ -1454,6 +1463,7 @@ function renderNatfcResultCharts(history){
  };
  const key=Object.hasOwn(metrics,selector.value)?selector.value:'bmi';
  const [title,unit]=metrics[key];
+ const bilingualTitle=title+' · '+({bmi:natfcBoMetric.bmi,weight:'ལྗིད་ཚད།',a1c:natfcBoMetric.a1c,cholesterol:natfcBoMetric.cholesterol,spo2:natfcBoMetric.spo2,hemoglobin:natfcBoMetric.hb})[key];
  const points=history.map(p=>{
   if(key==='weight'){
    const w=Number(p.weight);
@@ -1461,13 +1471,13 @@ function renderNatfcResultCharts(history){
   }
   const v=p[key];return {at:p.at,v:typeof v==='number'&&Number.isFinite(v)?v:null};
  }).filter(p=>p.v!==null);
- graphs.replaceChildren(drawSvgChart(title,points,unit));
+ graphs.replaceChildren(drawSvgChart(bilingualTitle,points,unit));
  graphs.classList.add('natfc-single-trend');
  bp.replaceChildren(drawNatfcBPBars(history));
 }
 function drawNatfcBPBars(history){
  const wrap=document.createElement('article');wrap.className='profile-trend-item natfc-bp-chart';
- const h=document.createElement('h4');h.textContent='🩺 Blood pressure history';wrap.appendChild(h);
+ const h=document.createElement('h4');h.textContent='🩺 Blood pressure history · ཁྲག་ཤེད་ཀྱི་ཟིན་ཐོ།';wrap.appendChild(h);
  const caption=document.createElement('p');caption.textContent='Systolic and diastolic readings · mmHg · latest 8 complete check-ins';wrap.appendChild(caption);
  const rows=history.filter(p=>Number.isFinite(p.sys)&&Number.isFinite(p.dia)&&p.sys>p.dia).slice(-8);
  if(!rows.length){const empty=document.createElement('div');empty.className='chart-empty';empty.textContent='No paired blood-pressure readings saved yet.';wrap.appendChild(empty);return wrap;}
@@ -1490,6 +1500,49 @@ function drawNatfcBPBars(history){
  const legend=document.createElement('div');legend.className='natfc-bp-legend';legend.innerHTML='<span><i class="natfc-sys-key"></i> Systolic</span><span><i class="natfc-dia-key"></i> Diastolic</span>';wrap.appendChild(legend);
  return wrap;
 }
+// English remains the primary medical text. Tibetan captions are concise supporting translations.
+// Preserve clinical numbers, units and classification logic in their original English form.
+const natfcBoMetric={
+  spo2:'ཁྲག་ནང་གི་དབྱང་རླུང་།',bp:'ཁྲག་ཤེད།',a1c:'ཁྲག་མངར་སྟོན་གྲངས།',
+  hb:'ཧེ་མོ་གྷོ་བིན།',cholesterol:'ཁྲག་ཚིལ་བསྡོམས་འབོར།',bmi:'གཟུགས་ཚད་སྟོན་གྲངས།'
+};
+const natfcBoReferences={
+ spo2:'སྤྱིར་བཏང་གི་ཚད། 95–100%',bp:'དམའ་བའི་སྐབས་ཀྱི་ཚད། 120/80 ལས་དམའ།',
+ a1c:'སྤྱིར་བཏང་གི་ཚད། 5.7% ལས་དམའ།',hb:'ཚོད་ལྟ་ཁང་གི་ཚད་གཞི་ལ་གཟིགས།',
+ cholesterol:'འདོད་པའི་ཚད། 200 mg/dL ལས་དམའ།',bmi:'མི་རྒན་པའི་ཚད་གཞི། 18.5–24.9'
+};
+function natfcBoVerdict(tone,readingAvailable){
+ if(!readingAvailable)return 'ཚད་འཇལ་ཆ་ཚང་མེད།';
+ if(tone==='ok')return '✓ སྤྱིར་བཏང་གི་ཚད་གཞིའི་ནང་ཡོད།';
+ if(tone==='high')return '! ཚད་གཞི་ལས་འགལ་བ། སྨན་པར་བསྟེན་གྲོས་ཞུ་རོགས།';
+ if(tone==='caution')return '! ཚད་གཞིའི་ཕྱིར་ཡོད། བསྐྱར་དུ་ཞིབ་བཤེར་གནང་རོགས།';
+ return 'ཚད་གཞི་གཏན་འཁེལ་བྱས་མེད།';
+}
+function natfcBoCategory(key,english){
+ const map={
+  'Healthy-weight category':'བདེ་ཐང་གི་ལྗིད་ཚད།','Below healthy-weight category':'ལྗིད་ཚད་དམའ།',
+  'Overweight category':'ལྗིད་ཚད་མཐོ།','Obesity category':'ཚོ་དྲགས་པའི་རིགས།',
+  'Typical range':'སྤྱིར་བཏང་གི་ཚད།','Below usual range — recheck':'ཚད་དམའ། བསྐྱར་ཞིབ་གནང་རོགས།',
+  'Low — seek medical advice':'ཚད་དམའ། སྨན་པར་བཀའ་འདྲི་ཞུ་རོགས།',
+  'Below prediabetes threshold':'སྤྱིར་བཏང་གི་ཁྲག་མངར་ཚད།',
+  'Prediabetes screening range':'གཅིན་སྙི་ནད་ཀྱི་སྔོན་ཚུལ།',
+  'Diabetes screening range':'གཅིན་སྙི་ནད་ཀྱི་ཚད་ཁོངས།',
+  'Within illustrative range':'དཔེ་མཚོན་ཚད་གཞིའི་ནང་ཡོད།',
+  'Below illustrative range':'དཔེ་མཚོན་ཚད་གཞི་ལས་དམའ།',
+  'Above illustrative range':'དཔེ་མཚོན་ཚད་གཞི་ལས་མཐོ།',
+  'Desirable range':'འདོད་པའི་ཚད་ཁོངས།',
+  'Borderline high range':'ཚད་མཐོའི་མཚམས།','High range':'ཚད་མཐོ།',
+  'Normal resting BP range':'ཁྲག་ཤེད་སྤྱིར་བཏང་།',
+  'Elevated BP range':'ཁྲག་ཤེད་ཅུང་མཐོ།',
+  'Stage 1 high BP range':'ཁྲག་ཤེད་མཐོ་པོ། རིམ་པ་དང་པོ།',
+  'Stage 2 high BP range':'ཁྲག་ཤེད་མཐོ་པོ། རིམ་པ་གཉིས་པ།',
+  'Severely elevated — repeat and seek advice':'ཁྲག་ཤེད་ཧ་ཅང་མཐོ། སྨན་པར་བཀའ་འདྲི་ཞུ་རོགས།',
+  'Recorded · check lab range':'ཟིན་ཐོར་བཀོད་ཟིན། ཚོད་ལྟ་ཁང་གི་ཚད་གཞི་ལ་གཟིགས།',
+  'No reading':'ཚད་འཇལ་མེད།','Enter height and weight':'གཟུགས་ཚད་དང་ལྗིད་ཚད་འཇུག་རོགས།'
+ };
+ return map[english]||'';
+}
+function natfcBoAppend(parent,text,cls){if(!text)return;const span=document.createElement('span');span.lang='bo';span.className='natfc-tibetan natfc-tibetan-result '+(cls||'');span.textContent=text;parent.appendChild(span);}
 function showInsights(history){
  const section=$('profileInsights'),range=$('profileRangeCards'),charts=$('profileTrendCharts');range.replaceChildren();charts.replaceChildren();
  if(!history.length){section.hidden=true;return}section.hidden=false;
@@ -1511,7 +1564,7 @@ function showInsights(history){
   card.dataset.tone=cat[1];
   const title=document.createElement('div');title.className='snapshot-metric-title';
   const ico=document.createElement('span');ico.className='snapshot-icon';ico.textContent=icon;
-  const nam=document.createElement('span');nam.textContent=label;title.append(ico,nam);card.appendChild(title);
+  const nam=document.createElement('span');nam.textContent=label;natfcBoAppend(nam,natfcBoMetric[key],'natfc-metric-bo');title.append(ico,nam);card.appendChild(title);
   const value=document.createElement('div');value.className='snapshot-value';
   const number=document.createElement('span');number.textContent=val===null?'—':key==='bp'?`${val} / ${extra}`:nice(val);
   value.appendChild(number);if(val!==null){const u=document.createElement('span');u.className='snapshot-unit';u.textContent=unit;value.appendChild(u)}card.appendChild(value);
@@ -1535,8 +1588,9 @@ function showInsights(history){
   }else{
     interpretation.textContent=cat[1]==='ok'?'✓ WITHIN TYPICAL RANGE':'! OUTSIDE TYPICAL RANGE';
   }
+  natfcBoAppend(interpretation,natfcBoVerdict(cat[1],readingAvailable),'natfc-verdict-bo');
   card.appendChild(interpretation);
-  const chip=document.createElement('span');chip.className='reading-label '+cat[1];chip.textContent=cat[0];card.appendChild(chip);
+  const chip=document.createElement('span');chip.className='reading-label '+cat[1];chip.textContent=cat[0];natfcBoAppend(chip,natfcBoCategory(key,cat[0]),'natfc-category-bo');card.appendChild(chip);
   // These rings indicate location on a labeled DISPLAY scale, not a health score.
   const ranges={bmi:[10,40],spo2:[85,100],a1c:[3,12],cholesterol:[100,300],hb:[8,20]};
   if(val!==null && Number.isFinite(val) && ranges[key]){
@@ -1548,8 +1602,8 @@ function showInsights(history){
     const rangeText=document.createElement('span');rangeText.className='natfc-gauge-caption';rangeText.textContent='Display scale '+lo+'–'+hi+' '+unit;
     gauge.append(ring,rangeText);card.appendChild(gauge);
   }
-  const ref=document.createElement('div');ref.className='snapshot-reference';ref.textContent=reference;card.appendChild(ref);
-  const detail=document.createElement('details'),sum=document.createElement('summary');sum.textContent='What this means';detail.appendChild(sum);
+  const ref=document.createElement('div');ref.className='snapshot-reference';ref.textContent=reference;natfcBoAppend(ref,natfcBoReferences[key],'natfc-reference-bo');card.appendChild(ref);
+  const detail=document.createElement('details'),sum=document.createElement('summary');sum.textContent='What this means · དོན་དག་གང་ཡིན།';detail.appendChild(sum);
   const desc=document.createElement('p');desc.textContent=cat[2];detail.appendChild(desc);card.appendChild(detail);
   range.appendChild(card);
  }
