@@ -2083,7 +2083,7 @@ resetForm();renderHistory();
       window.setTimeout(function() {
         star.classList.remove('natfc-landing-sparkle');
         if (current === index && star.classList.contains('star-unlocked')) openAnswer();
-      }, 1250);
+      }, 280);
     });
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       window.setTimeout(function() {
@@ -2177,7 +2177,7 @@ resetForm();renderHistory();
  ball.setAttribute('aria-hidden','true');
  globe.appendChild(ball);
  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
- let running=null,highlighted=null;
+ let running=null,highlighted=null,closeDribbleCount=0;
  function guide(fromId){
    const idx=order.indexOf(fromId),source=document.getElementById(fromId);
    if(idx<0||idx===order.length-1||!source){
@@ -2201,17 +2201,32 @@ resetForm();renderHistory();
      document.dispatchEvent(new Event('natfc:ball-arrived'));
      return;
    }
+   const distance=Math.hypot(x2-x1,y2-y1);
+   // Occasionally dribble between nearby questions; long passes remain kicks.
+   // Alternating eligible short links prevents repetitive dribbling.
+   const closeEnough=distance<=Math.min(190,Math.max(105,container.width*.28));
+   const dribble=closeEnough && (++closeDribbleCount%2===1);
    const peak=Math.max(30,Math.min(76,Math.abs(x2-x1)*.13+30));
    const move=(x,y,angle,scale)=>`translate(${x-23}px, ${y-23}px) rotate(${angle}deg) scale(${scale})`;
    ball.classList.add('is-active');
-   document.dispatchEvent(new CustomEvent('natfc:ball-move', {detail:{fromId:fromId, toId:order[idx+1]}}));
-   running=ball.animate([
+   document.dispatchEvent(new CustomEvent('natfc:ball-move', {detail:{fromId:fromId, toId:order[idx+1],mode:dribble?'dribble':'kick'}}));
+   // For dribbles, small ground-level touches follow the player's feet.
+   // The ball never makes the high flying arc used for a kick.
+   running=ball.animate(dribble ? [
+    {transform:move(x1,y1,0,.85),opacity:1,offset:0},
+    {transform:move(x1+(x2-x1)*.20,y1+(y2-y1)*.20-3,35,.95),opacity:1,offset:.20},
+    {transform:move(x1+(x2-x1)*.42,y1+(y2-y1)*.42,90,.86),opacity:1,offset:.42},
+    {transform:move(x1+(x2-x1)*.65,y1+(y2-y1)*.65-4,155,.96),opacity:1,offset:.65},
+    {transform:move(x1+(x2-x1)*.84,y1+(y2-y1)*.84,230,.85),opacity:1,offset:.84},
+    {transform:move(x2,y2,290,.90),opacity:1,offset:.96},
+    {transform:move(x2,y2,305,.90),opacity:0,offset:1}
+   ] : [
     {transform:move(x1,y1,0,.78),opacity:0,offset:0},
     {transform:move(x1+(x2-x1)*.30,y1+(y2-y1)*.30-peak,110,1.15),opacity:1,offset:.30},
     {transform:move(x1+(x2-x1)*.64,y1+(y2-y1)*.64-peak*.72,255,1.08),opacity:1,offset:.65},
     {transform:move(x2,y2,375,.92),opacity:1,offset:.92},
     {transform:move(x2,y2,390,1),opacity:0,offset:1}
-   ],{duration:3000,easing:'cubic-bezier(.38,.08,.44,.94)',fill:'forwards'});
+   ],{duration:3000,easing:dribble?'linear':'cubic-bezier(.38,.08,.44,.94)',fill:'forwards'});
    const anim=running;
    anim.onfinish=function(){
       if(running!==anim)return;
@@ -2766,7 +2781,7 @@ resetForm();renderHistory();
     document.addEventListener('keydown',unlockSilently);
     // The soccer ball dispatches this event at the instant its launch animation begins.
     // Play a kick (not a whoosh) here; form controls themselves stay silent.
-    document.addEventListener('natfc:ball-move',()=>{void playKick();});
+    document.addEventListener('natfc:ball-move',event=>{if(event.detail?.mode!=='dribble')void playKick();});
     showToggle();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
@@ -3341,7 +3356,7 @@ resetForm();renderHistory();
 /* Star travel after Add/Skip: faster, while the first star remains slow.
    The soccer ball must land before this animation starts. */
 .profile-unified-circle.natfc-stepwise.natfc-fast-followup .star-unlocked:not(.natfc-question-open){
-  animation-duration:4s !important;
+  animation-duration:2s !important;
 }
 @media (prefers-reduced-motion:reduce){
   .profile-unified-circle.natfc-stepwise.natfc-fast-followup .star-unlocked:not(.natfc-question-open){animation:none!important}
@@ -3755,6 +3770,7 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
     trickBall.style.top=footY+'px';
     trickBall.style.transform='translate(-50%,-50%)';
     trickBall.classList.add('visible');
+    trickBall.style.display = 'block';
   }
 
   function point(id){
@@ -3834,7 +3850,7 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
     stop();activeId='playerGender';targetId=null;setTimeout(reset,0);
   });
   document.addEventListener('natfc:ball-move',event=>{
-    const {fromId,toId}=event.detail||{};
+    const {fromId,toId,mode}=event.detail||{};
     const player=selectedPlayer();
     if(!player||!order.includes(toId)||!order.includes(fromId))return;
     stop();const token=flightToken;
@@ -3844,7 +3860,8 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
     place(start,true);
     face(player,end.x-start.x,end.y-start.y);
     void player.offsetWidth;
-    player.classList.add('natfc-kicking');
+    if(mode==='dribble')player.classList.add('natfc-walking');
+    else player.classList.add('natfc-kicking');
     kickTimer=setTimeout(()=>{
       if(token!==flightToken)return;
       player.classList.remove('natfc-kicking');
@@ -3855,7 +3872,7 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
       const began=performance.now();
       const chase=(now)=>{
         if(token!==flightToken)return;
-        const elapsed=Math.min(1,(now-began)/2500);
+        const elapsed=Math.min(1,(now-began)/(mode==='dribble'?2820:2500));
         const eased=elapsed*elapsed*(3-2*elapsed);
         const behind=Math.max(0,1-eased)*10;
         const dx=end.x-start.x,dy=end.y-start.y;
@@ -3869,7 +3886,7 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
         }
       };
       frame=requestAnimationFrame(chase);
-    },reduced.matches?0:330);
+    },reduced.matches?0:(mode==='dribble'?70:330));
   });
   document.addEventListener('natfc:ball-arrived',()=>{
     if(!targetId)return;
@@ -3920,6 +3937,21 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
  .natfc-orbit-wrapper .natfc-player *{animation:none!important;}
 }
 </style>
+<style id="natfc-question-fast-pop-and-player-presence">
+/* Keep the selected soccer player and its foot-level ball clearly visible
+   whenever the app is waiting at a question. The flight animation temporarily
+   takes over the ball only while moving between questions. */
+.natfc-orbit-wrapper[data-selected-gender="male"] .natfc-player--male,
+.natfc-orbit-wrapper[data-selected-gender="female"] .natfc-player--female {
+  visibility:visible !important;
+  opacity:1 !important;
+}
+.natfc-orbit-wrapper .natfc-player-trick-ball.visible {
+  display:block !important;
+  visibility:visible !important;
+  opacity:1 !important;
+}
+</style>
 
 <style id="natfc-directional-footballer-and-stationary-ball">
 /* Directional running: left/right profile, overhead downhill, rear uphill. */
@@ -3949,5 +3981,51 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
  .natfc-orbit-wrapper .natfc-player > svg{transition:none;}
 }
 </style>
+
+<!-- NATFC: show the gender-selected soccer player beside the Result dashboard heading -->
+<style id="natfc-result-player-display-v1">
+#profileInsights .profile-insights-head{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+#natfcResultPlayer{display:none;flex:0 0 auto;align-items:flex-end;gap:7px;min-height:80px;padding:5px 14px 5px 5px;position:relative}
+body.natfc-dashboard-mode #natfcResultPlayer[data-gender="male"],
+body.natfc-dashboard-mode #natfcResultPlayer[data-gender="female"]{display:flex!important}
+#natfcResultPlayer .natfc-result-player-art{width:clamp(42px,5.2vw,65px);height:auto;display:block;position:relative;line-height:0;flex:0 0 auto}
+#natfcResultPlayer .natfc-result-player-art svg{display:block;width:100%;height:auto;max-height:110px;overflow:visible}
+#natfcResultPlayer .natfc-result-football{width:12px;height:12px;border-radius:50%;display:grid;place-items:center;font-size:12px;line-height:1;transform:translate(-13px,-3px);flex:0 0 auto}
+#natfcResultPlayer .natfc-result-player-art .natfc-training-ball{display:none!important}
+#natfcResultPlayer .natfc-result-player-art .natfc-leg-a,
+#natfcResultPlayer .natfc-result-player-art .natfc-leg-b,
+#natfcResultPlayer .natfc-result-player-art .natfc-arm-a,
+#natfcResultPlayer .natfc-result-player-art .natfc-arm-b{animation:none!important}
+@media(max-width:650px){#profileInsights .profile-insights-head{gap:8px}#natfcResultPlayer{min-height:56px;padding:2px 3px}#natfcResultPlayer .natfc-result-player-art{width:38px}#natfcResultPlayer .natfc-result-football{font-size:10px;width:10px;height:10px;transform:translate(-8px,-2px)}}
+</style>
+<script id="natfc-result-player-display-controller">
+(()=>{
+ 'use strict';
+ const dashboard=document.getElementById('profileInsights');
+ const gender=document.getElementById('playerGender');
+ const heading=dashboard?.querySelector('.profile-insights-head');
+ if(!dashboard||!gender||!heading)return;
+ const holder=document.createElement('div');
+ holder.id='natfcResultPlayer';holder.setAttribute('aria-label','NATFC soccer player');
+ const art=document.createElement('span');art.className='natfc-result-player-art';
+ const football=document.createElement('span');football.className='natfc-result-football';football.textContent='⚽';football.setAttribute('aria-hidden','true');
+ holder.append(art,football);heading.appendChild(holder);
+ function update(){
+  const choice=gender.value==='male'||gender.value==='female'?gender.value:'';
+  holder.dataset.gender=choice;
+  art.replaceChildren();
+  if(!choice){holder.setAttribute('aria-hidden','true');return;}
+  const source=document.querySelector('.natfc-orbit-wrapper .natfc-player--'+choice+' > svg');
+  if(source){const clone=source.cloneNode(true);clone.removeAttribute('id');clone.setAttribute('aria-hidden','true');art.appendChild(clone);}
+  holder.setAttribute('aria-hidden','false');
+  holder.setAttribute('aria-label',choice==='male'?'Male NATFC soccer player beside results':'Female NATFC soccer player beside results');
+ }
+ gender.addEventListener('input',update);
+ gender.addEventListener('change',update);
+ document.getElementById('savePlayerProfile')?.addEventListener('click',()=>queueMicrotask(update));
+ document.getElementById('clearPlayerProfile')?.addEventListener('click',()=>setTimeout(update,0));
+ update();
+})();
+</script>
 </body></html>
 
