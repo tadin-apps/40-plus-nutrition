@@ -1987,7 +1987,9 @@ resetForm();renderHistory();
         event.stopPropagation();
         if (index === current) revealNext(false);
       });
-      row.append(add, skip);
+      // Gender determines which soccer player appears; it cannot be skipped.
+      row.appendChild(add);
+      if (index !== 0) row.appendChild(skip);
     } else {
       var done = document.createElement('button');
       done.type = 'button'; done.className = 'natfc-question-add';
