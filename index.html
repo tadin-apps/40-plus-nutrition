@@ -3664,6 +3664,10 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
  .natfc-orbit-wrapper .natfc-player.natfc-walking .natfc-leg-b {animation:none !important;}
 }
 </style>
+<style id="natfc-player-stationary-between-tests">
+/* A running player travels to the next test, then stands completely still. */
+.natfc-orbit-wrapper .natfc-player.natfc-instant-position {transition:none !important;}
+</style>
 <script id="natfc-mini-gender-player-kick-controller">
 (function(){
   'use strict';
@@ -3673,68 +3677,75 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
   const players=[...orbit.querySelectorAll('.natfc-player')];
   const order=['playerGender','playerAge','playerWeight','playerHeight','playerSpO2',
     'playerHemoglobin','playerSys','playerDia','playerA1c','playerCholesterol'];
-  let activeId='playerGender', nextId=null, moveTimer=0, stopTimer=0, kickTimer=0;
-  function locatePlayer(fieldId){
+  let activeId='playerGender', destination=null, kickTimer=0, runTimer=0, runEndTimer=0;
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const selectedPlayer=()=>orbit.querySelector('.natfc-player--'+gender.value);
+  function stopAll(){
+    clearTimeout(kickTimer);clearTimeout(runTimer);clearTimeout(runEndTimer);
+    players.forEach(player=>player.classList.remove('natfc-kicking','natfc-walking'));
+  }
+  function locatePlayer(fieldId,immediate=false){
     const field=document.getElementById(fieldId)?.closest('.field');
     if(!field)return;
-    const host=orbit.getBoundingClientRect();
-    const rect=field.getBoundingClientRect();
+    const host=orbit.getBoundingClientRect(),rect=field.getBoundingClientRect();
     if(!host.width||!host.height)return;
-    // Stand just beside the current measurement rather than covering its input.
-    const x=Math.max(13,Math.min(host.width-13, rect.left-host.left-12));
-    const y=Math.max(20,Math.min(host.height-20, rect.top-host.top+rect.height*.55));
+    // Leave space for the question and its input: player stands beside its star.
+    const x=Math.max(13,Math.min(host.width-13,rect.left-host.left-12));
+    const y=Math.max(20,Math.min(host.height-20,rect.top-host.top+rect.height*.55));
     for(const player of players){
+      if(immediate)player.classList.add('natfc-instant-position');
       player.style.setProperty('--natfc-mini-player-x',x+'px');
       player.style.setProperty('--natfc-mini-player-y',y+'px');
+      if(immediate)requestAnimationFrame(()=>requestAnimationFrame(()=>player.classList.remove('natfc-instant-position')));
     }
   }
-  function stopWalking(){for(const player of players)player.classList.remove('natfc-walking');}
-  function sync(){if(gender.value==='male'||gender.value==='female')locatePlayer(activeId);}
-  function genderChanged(){
-    window.clearTimeout(moveTimer);window.clearTimeout(stopTimer);
-    stopWalking();nextId=null;activeId='playerGender';
-    sync();
+  // No idle wandering: simply stand at the current question until Add or Skip.
+  function updateGender(){
+    stopAll();destination=null;
+    if(gender.value==='male'||gender.value==='female')locatePlayer(activeId,true);
   }
-  gender.addEventListener('change',genderChanged);
-  gender.addEventListener('input',genderChanged);
-  document.getElementById('clearPlayerProfile')?.addEventListener('click',()=>window.setTimeout(genderChanged,0));
+  gender.addEventListener('change',updateGender);
+  gender.addEventListener('input',updateGender);
+  document.getElementById('clearPlayerProfile')?.addEventListener('click',()=>{
+    stopAll();activeId='playerGender';destination=null;
+    setTimeout(updateGender,0);
+  });
   document.addEventListener('natfc:ball-move',event=>{
-    const fromId=event.detail?.fromId;
-    const toId=event.detail?.toId;
-    if(!order.includes(toId))return;
-    window.clearTimeout(moveTimer);window.clearTimeout(stopTimer);window.clearTimeout(kickTimer);
-    stopWalking();
+    const {fromId,toId}=event.detail||{};
+    if(!order.includes(toId)||!selectedPlayer())return;
+    stopAll();
+    // Stand beside the answer just completed, perform a kick, THEN run.
     if(order.includes(fromId))activeId=fromId;
-    nextId=toId;
-    sync();
-    for(const player of players)player.classList.remove('natfc-kicking');
-    const selected=orbit.querySelector('.natfc-player--'+gender.value);
-    if(!selected)return;
-    void selected.offsetWidth;
-    selected.classList.add('natfc-kicking');
-    kickTimer=window.setTimeout(()=>selected.classList.remove('natfc-kicking'),520);
-    // Finish the kicking motion first, then travel to the NEXT test.
-    moveTimer=window.setTimeout(()=>{
-      if(nextId!==toId)return;
-      selected.classList.add('natfc-walking');
-      activeId=toId;
-      locatePlayer(toId);
-    },560);
-    stopTimer=window.setTimeout(stopWalking,2860);
+    destination=toId;
+    locatePlayer(activeId,true);
+    const player=selectedPlayer();
+    void player.offsetWidth;
+    player.classList.add('natfc-kicking');
+    kickTimer=setTimeout(()=>player.classList.remove('natfc-kicking'),500);
+    runTimer=setTimeout(()=>{
+      if(destination!==toId||selectedPlayer()!==player)return;
+      player.classList.add('natfc-walking');
+      // Trigger the run only after Add/Skip; never on typing or selecting a value.
+      locatePlayer(toId,reduced.matches);
+      // The player settles and stands still at the next test.
+      runEndTimer=setTimeout(()=>{
+        player.classList.remove('natfc-walking');
+        activeId=toId;
+        destination=null;
+      },reduced.matches?30:2100);
+    },reduced.matches?0:540);
   });
   document.addEventListener('natfc:ball-arrived',()=>{
-    // Arrive beside exactly the question the football targeted, not a guessed next field.
-    if(nextId&&order.includes(nextId)){
-      activeId=nextId;
-      window.clearTimeout(moveTimer);
-      locatePlayer(activeId);
-      nextId=null;
+    // Arrival normally follows the player's run. Just ensure no pending movement.
+    if(destination&&reduced.matches){
+      activeId=destination;destination=null;
+      stopAll();locatePlayer(activeId,true);
     }
-    window.clearTimeout(stopTimer);
-    stopWalking();
   });
-  window.addEventListener('resize',sync,{passive:true});
-  window.setTimeout(sync,120);
+  window.addEventListener('resize',()=>{
+    if(selectedPlayer()&&!destination)locatePlayer(activeId,true);
+  },{passive:true});
+  setTimeout(updateGender,120);
 })();
 </script>
 </body></html>
