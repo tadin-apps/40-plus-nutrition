@@ -2134,7 +2134,8 @@ resetForm();renderHistory();
   transform:translate(-50%,-50%);
 }
 .profile-unified-circle .natfc-guiding-ball.is-active{opacity:1}
-.profile-unified-circle .natfc-guiding-ball .natfc-match-ball{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 2px rgba(12,37,60,.25))}
+/* Display the flying match ball at one-fifth its previous diameter (46px -> 9.2px). Keep its 46px positioning box so the original flight coordinates and timing still work. */
+.profile-unified-circle .natfc-guiding-ball .natfc-match-ball{display:block;width:20%;height:20%;filter:drop-shadow(0 1px 1px rgba(12,37,60,.30))}
 .profile-unified-circle .field.natfc-ball-target{
   outline:3px solid rgba(255,255,255,.92)!important;
   outline-offset:3px;
@@ -2598,13 +2599,21 @@ resetForm();renderHistory();
     // Start the first star's animation on page load. Audio playback is
     // attempted immediately, and resumes on a user gesture when necessary.
     const firstStar=document.getElementById('playerGender')?.closest('.field');
+    // Sound preference is changed ONLY by pressing the Sound button.
+    // Remember the selection across page reloads, including on mobile.
+    const soundPreferenceKey='natfc_sound_enabled';
     let enabled=true;
+    try { const saved=localStorage.getItem(soundPreferenceKey); if(saved!==null)enabled=(saved==='true'); }
+    catch (_) { /* Private browsing may prevent localStorage. */ }
     let ctx=null;
     let lastMovement=0;
     function report(msg){status.textContent=msg;}
     function showToggle(){
-      toggle.textContent=enabled?'🔊 Sound on':'🔇 Sound off';
+      // Include Tibetan in the label itself so the translation observer cannot
+      // replace the button text or make its visual state appear to flip.
+      toggle.textContent=enabled?'🔊 Sound on · སྒྲ་ཡོད།':'🔇 Sound off · སྒྲ་མེད།';
       toggle.setAttribute('aria-pressed',String(enabled));
+      toggle.setAttribute('aria-label',enabled?'Mute sound effects':'Unmute sound effects');
     }
     async function getContext(){
       const AudioCtor=window.AudioContext||window.webkitAudioContext;
@@ -2710,9 +2719,17 @@ resetForm();renderHistory();
     // first tap can activate sound while the star remains in flight.
     requestAnimationFrame(()=>{void playFirstFlightWhoosh();});
     toggle.addEventListener('click',async()=>{
-      enabled=!enabled;showToggle();
-      if(!enabled){report('Sound muted');if(ctx&&ctx.state==='running')await ctx.suspend();}
-      else{report('Sound enabled.');try{await getContext();void playFirstFlightWhoosh();}catch(error){report('Audio error: '+error.message);}}
+      enabled=!enabled;
+      try { localStorage.setItem(soundPreferenceKey,String(enabled)); } catch (_) {}
+      showToggle();
+      if(!enabled){
+        report('Sound muted');
+        if(ctx&&ctx.state==='running')try{await ctx.suspend();}catch(_){}
+      }else{
+        report('Sound enabled.');
+        try{await getContext();void playFirstFlightWhoosh();}
+        catch(error){report('Audio error: '+error.message);}
+      }
     });
     if(globe){
       // No audio when opening/selecting a dropdown, typing, or clicking an answer.
@@ -3677,76 +3694,171 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
   const players=[...orbit.querySelectorAll('.natfc-player')];
   const order=['playerGender','playerAge','playerWeight','playerHeight','playerSpO2',
     'playerHemoglobin','playerSys','playerDia','playerA1c','playerCholesterol'];
-  let activeId='playerGender', destination=null, kickTimer=0, runTimer=0, runEndTimer=0;
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   const selectedPlayer=()=>orbit.querySelector('.natfc-player--'+gender.value);
-  function stopAll(){
-    clearTimeout(kickTimer);clearTimeout(runTimer);clearTimeout(runEndTimer);
-    players.forEach(player=>player.classList.remove('natfc-kicking','natfc-walking'));
+  let activeId='playerGender', targetId=null, kickTimer=0, frame=0, skillAnimation=null, flightToken=0;
+  // This is a temporarily visible representation of the SAME match ball,
+  // shown only AFTER the flying ball disappears; never show two balls together.
+  const trickBall=document.createElement('span');
+  trickBall.className='natfc-player-trick-ball';
+  trickBall.setAttribute('aria-hidden','true');
+  trickBall.innerHTML='<span class="natfc-player-trick-ball-pattern">⚽</span>';
+  orbit.appendChild(trickBall);
+  function point(id){
+    const field=document.getElementById(id)?.closest('.field');
+    if(!field)return null;
+    const parent=orbit.getBoundingClientRect(),r=field.getBoundingClientRect();
+    if(!parent.width||!parent.height)return null;
+    return {x:Math.max(13,Math.min(parent.width-13,r.left-parent.left-12)),
+            y:Math.max(20,Math.min(parent.height-20,r.top-parent.top+r.height*.55))};
   }
-  function locatePlayer(fieldId,immediate=false){
-    const field=document.getElementById(fieldId)?.closest('.field');
-    if(!field)return;
-    const host=orbit.getBoundingClientRect(),rect=field.getBoundingClientRect();
-    if(!host.width||!host.height)return;
-    // Leave space for the question and its input: player stands beside its star.
-    const x=Math.max(13,Math.min(host.width-13,rect.left-host.left-12));
-    const y=Math.max(20,Math.min(host.height-20,rect.top-host.top+rect.height*.55));
-    for(const player of players){
+  function place(pt,immediate=false){
+    if(!pt)return;
+    players.forEach(player=>{
       if(immediate)player.classList.add('natfc-instant-position');
-      player.style.setProperty('--natfc-mini-player-x',x+'px');
-      player.style.setProperty('--natfc-mini-player-y',y+'px');
+      player.style.setProperty('--natfc-mini-player-x',pt.x+'px');
+      player.style.setProperty('--natfc-mini-player-y',pt.y+'px');
       if(immediate)requestAnimationFrame(()=>requestAnimationFrame(()=>player.classList.remove('natfc-instant-position')));
-    }
+    });
   }
-  // No idle wandering: simply stand at the current question until Add or Skip.
-  function updateGender(){
-    stopAll();destination=null;
-    if(gender.value==='male'||gender.value==='female')locatePlayer(activeId,true);
+  function stop(){
+    flightToken++;
+    cancelAnimationFrame(frame);frame=0;
+    clearTimeout(kickTimer);
+    if(skillAnimation){skillAnimation.cancel();skillAnimation=null;}
+    trickBall.classList.remove('visible');
+    players.forEach(player=>player.classList.remove('natfc-kicking','natfc-walking','natfc-juggling','natfc-heading'));
   }
-  gender.addEventListener('change',updateGender);
-  gender.addEventListener('input',updateGender);
+  function reset(){
+    stop();targetId=null;
+    if(gender.value==='male'||gender.value==='female')place(point(activeId),true);
+  }
+  // Feet -> knees -> head -> feet; a short dribble, juggling touches and header.
+  // No sound is played while the member is entering a health measurement.
+  function playSkills(player,at,token){
+    if(!player||!at||reduced.matches||token!==flightToken)return;
+    const footY=at.y+Math.max(11,player.getBoundingClientRect().height*.34);
+    const headY=at.y-Math.max(8,player.getBoundingClientRect().height*.38);
+    trickBall.style.left=(at.x+7)+'px';
+    trickBall.style.top=footY+'px';
+    trickBall.classList.add('visible');
+    player.classList.add('natfc-juggling');
+    const h=headY-footY;
+    skillAnimation=trickBall.animate([
+      {transform:'translate(0,0) scale(1) rotate(0deg)',offset:0},
+      {transform:'translate(10px,-4px) scale(1) rotate(60deg)',offset:.16},
+      {transform:'translate(1px,-12px) scale(1) rotate(125deg)',offset:.34},
+      {transform:'translate(7px,-3px) scale(1) rotate(190deg)',offset:.49},
+      {transform:`translate(1px,${h}px) scale(.98) rotate(235deg)`,offset:.69},
+      {transform:`translate(13px,${h-7}px) scale(1) rotate(295deg)`,offset:.81},
+      {transform:'translate(3px,0) scale(1) rotate(380deg)',offset:1}
+    ],{duration:2500,easing:'ease-in-out',fill:'forwards'});
+    const anim=skillAnimation;
+    // Heading gesture as the ball arrives at head height.
+    const headTimer=setTimeout(()=>{
+      if(token===flightToken&&skillAnimation===anim){
+        player.classList.remove('natfc-juggling');player.classList.add('natfc-heading');
+      }
+    },1700);
+    anim.onfinish=()=>{
+      clearTimeout(headTimer);
+      if(skillAnimation!==anim)return;
+      skillAnimation=null;
+      trickBall.classList.remove('visible');
+      player.classList.remove('natfc-juggling','natfc-heading');
+    };
+    anim.oncancel=()=>clearTimeout(headTimer);
+  }
+  gender.addEventListener('input',reset);
+  gender.addEventListener('change',reset);
   document.getElementById('clearPlayerProfile')?.addEventListener('click',()=>{
-    stopAll();activeId='playerGender';destination=null;
-    setTimeout(updateGender,0);
+    stop();activeId='playerGender';targetId=null;setTimeout(reset,0);
   });
   document.addEventListener('natfc:ball-move',event=>{
     const {fromId,toId}=event.detail||{};
-    if(!order.includes(toId)||!selectedPlayer())return;
-    stopAll();
-    // Stand beside the answer just completed, perform a kick, THEN run.
-    if(order.includes(fromId))activeId=fromId;
-    destination=toId;
-    locatePlayer(activeId,true);
     const player=selectedPlayer();
+    if(!player||!order.includes(toId)||!order.includes(fromId))return;
+    stop();const token=flightToken;
+    activeId=fromId;targetId=toId;
+    const start=point(fromId),end=point(toId);
+    if(!start||!end)return;
+    place(start,true);
     void player.offsetWidth;
     player.classList.add('natfc-kicking');
-    kickTimer=setTimeout(()=>player.classList.remove('natfc-kicking'),500);
-    runTimer=setTimeout(()=>{
-      if(destination!==toId||selectedPlayer()!==player)return;
+    kickTimer=setTimeout(()=>{
+      if(token!==flightToken)return;
+      player.classList.remove('natfc-kicking');
+      if(reduced.matches){place(end,true);activeId=toId;targetId=null;return;}
       player.classList.add('natfc-walking');
-      // Trigger the run only after Add/Skip; never on typing or selecting a value.
-      locatePlayer(toId,reduced.matches);
-      // The player settles and stands still at the next test.
-      runEndTimer=setTimeout(()=>{
-        player.classList.remove('natfc-walking');
-        activeId=toId;
-        destination=null;
-      },reduced.matches?30:2100);
-    },reduced.matches?0:540);
+      // Follow BEHIND the flying match ball throughout its 3-second journey.
+      // The ball launches first and the player chases, never passing it.
+      const began=performance.now();
+      const chase=(now)=>{
+        if(token!==flightToken)return;
+        const elapsed=Math.min(1,(now-began)/2500);
+        const eased=elapsed*elapsed*(3-2*elapsed);
+        const behind=Math.max(0,1-eased)*10;
+        const dx=end.x-start.x,dy=end.y-start.y;
+        const length=Math.hypot(dx,dy)||1;
+        place({x:start.x+dx*eased-dx/length*behind,
+               y:start.y+dy*eased-dy/length*behind},true);
+        if(elapsed<1)frame=requestAnimationFrame(chase);
+        else{
+          frame=0;place(end,true);player.classList.remove('natfc-walking');
+          activeId=toId;targetId=null;
+        }
+      };
+      frame=requestAnimationFrame(chase);
+    },reduced.matches?0:330);
   });
   document.addEventListener('natfc:ball-arrived',()=>{
-    // Arrival normally follows the player's run. Just ensure no pending movement.
-    if(destination&&reduced.matches){
-      activeId=destination;destination=null;
-      stopAll();locatePlayer(activeId,true);
+    if(!targetId)return;
+    const player=selectedPlayer(),end=point(targetId),token=flightToken;
+    cancelAnimationFrame(frame);frame=0;
+    if(player){
+      place(end,true);player.classList.remove('natfc-walking','natfc-kicking');
     }
+    activeId=targetId;targetId=null;
+    // The original flying match ball is hidden by its owner at arrival.
+    if(player&&end)requestAnimationFrame(()=>playSkills(player,end,token));
   });
   window.addEventListener('resize',()=>{
-    if(selectedPlayer()&&!destination)locatePlayer(activeId,true);
+    if(selectedPlayer()&&!targetId)place(point(activeId),true);
   },{passive:true});
-  setTimeout(updateGender,120);
+  setTimeout(reset,120);
 })();
 </script>
+
+<style id="natfc-player-chase-juggle-header-v1">
+/* Keep the athlete visually behind the moving match ball. */
+.natfc-orbit-wrapper .natfc-player{z-index:8 !important;}
+.natfc-orbit-wrapper .natfc-player.natfc-walking{transition:none !important;}
+.natfc-orbit-wrapper .natfc-player.natfc-walking .natfc-arm-a,
+.natfc-orbit-wrapper .natfc-player.natfc-walking .natfc-arm-b{
+  animation:natfc-mini-walk .38s ease-in-out infinite alternate !important;
+}
+.natfc-orbit-wrapper .natfc-player.natfc-walking .natfc-arm-b{animation-direction:alternate-reverse !important;}
+.natfc-orbit-wrapper .natfc-player.natfc-juggling .natfc-leg-a,
+.natfc-orbit-wrapper .natfc-player.natfc-juggling .natfc-leg-b{
+  animation:natfc-foot-juggle .42s ease-in-out infinite alternate !important;
+}
+.natfc-orbit-wrapper .natfc-player.natfc-juggling .natfc-leg-b{animation-direction:alternate-reverse !important;}
+.natfc-orbit-wrapper .natfc-player.natfc-heading .natfc-player-body{
+  animation:natfc-head-nod .45s ease-out 2 !important;
+}
+@keyframes natfc-foot-juggle{from{transform:rotate(-12deg)}to{transform:rotate(25deg)}}
+@keyframes natfc-head-nod{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px) rotate(-4deg)}}
+.natfc-player-trick-ball{
+  position:absolute;z-index:11;width:12px;height:12px;display:none;
+  pointer-events:none;transform:translate(-50%,-50%);
+  filter:drop-shadow(0 1px 1px #04162d);
+}
+.natfc-player-trick-ball.visible{display:block;}
+.natfc-player-trick-ball-pattern{display:block;font-size:12px;line-height:1;}
+@media(prefers-reduced-motion:reduce){
+ .natfc-player-trick-ball{display:none!important;}
+ .natfc-orbit-wrapper .natfc-player *{animation:none!important;}
+}
+</style>
 </body></html>
 
