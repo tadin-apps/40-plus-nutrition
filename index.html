@@ -1468,7 +1468,7 @@ function update(){
    status.textContent='Calculated BMI · Adult categories are not applicable to this age';refreshBmiCard();return;
  }
  const category=bmi<18.5?'Underweight':bmi<25?'Healthy weight':bmi<30?'Overweight':'Obesity';
- status.textContent=category+' · Calculated automatically'+(age!==null?' · Age '+age:'')+(gender?' · Gender recorded':'');
+ status.textContent=category+' · Calculated automatically';
  refreshBmiCard();
 }
 ids.forEach(id=>{ $(id).addEventListener('input',update); $(id).addEventListener('change',update); $(id).addEventListener('keyup',update); });
@@ -4556,5 +4556,133 @@ body.natfc-dashboard-mode .natfc-orbit-wrapper .natfc-guiding-ball {
  sync();
 })();
 </script>
+
+<style id="natfc-bmi-circle-all-white-readable-2026">
+/* The BMI step is a true circle; all visible BMI result text fits inside its edge. */
+.profile-unified-circle .profile-second-row > .bmi-result,
+.profile-unified-circle.natfc-stepwise .profile-second-row > .bmi-result.star-unlocked,
+.profile-unified-circle.natfc-stepwise .profile-second-row > .bmi-result.star-unlocked.natfc-question-open {
+  box-sizing:border-box !important;
+  width:clamp(205px, 27vw, 250px) !important;
+  height:clamp(205px, 27vw, 250px) !important;
+  min-height:0 !important;
+  max-width:90% !important;
+  aspect-ratio:1 / 1 !important;
+  border-radius:50% !important;
+  clip-path:circle(49.5% at 50% 50%) !important;
+  padding:31px 29px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
+  align-items:center !important;
+  gap:5px !important;
+  overflow:hidden !important;
+  text-align:center !important;
+  background:#163b56 !important;
+  background-image:radial-gradient(circle at 30% 23%,#375d79,#102f4b 62%,#071e34) !important;
+}
+.profile-unified-circle .bmi-result > small:first-child,
+.profile-unified-circle .bmi-result > small:first-child .natfc-tibetan {
+  display:block !important;
+  position:relative !important;
+  color:#fff !important;
+  font-size:clamp(10px,1.1vw,13px) !important;
+  font-weight:750 !important;
+  line-height:1.2 !important;
+  max-width:100% !important;
+  margin:0 !important;
+  text-shadow:0 1px 3px #061525 !important;
+  overflow-wrap:anywhere !important;
+}
+.profile-unified-circle .bmi-result > small:first-child .natfc-tibetan {
+  font-size:clamp(9px,1vw,11px) !important;
+  margin-top:3px !important;
+}
+.profile-unified-circle .bmi-result #playerBmi {
+  display:block !important;
+  color:#fff !important;
+  font-size:clamp(30px,3.4vw,42px) !important;
+  font-weight:950 !important;
+  line-height:1.05 !important;
+  margin:2px 0 !important;
+  text-shadow:0 2px 5px #041521 !important;
+}
+.profile-unified-circle .bmi-result #playerBmiStatus {
+  display:block !important;
+  color:#fff !important;
+  font-size:clamp(11px,1.25vw,14px) !important;
+  font-weight:800 !important;
+  line-height:1.2 !important;
+  width:100% !important;
+  max-width:160px !important;
+  margin:0 !important;
+  padding:0 !important;
+  text-shadow:0 1px 3px #041521 !important;
+  animation:none !important;
+  overflow-wrap:break-word !important;
+}
+/* Formula is explanatory copy, not the BMI result, and is shown elsewhere. */
+.profile-unified-circle .bmi-result > small:last-child {display:none !important;}
+@media(max-width:650px) {
+  .profile-unified-circle .profile-second-row > .bmi-result,
+  .profile-unified-circle.natfc-stepwise .profile-second-row > .bmi-result.star-unlocked,
+  .profile-unified-circle.natfc-stepwise .profile-second-row > .bmi-result.star-unlocked.natfc-question-open {
+    width:clamp(195px,62vw,225px) !important;
+    height:clamp(195px,62vw,225px) !important;
+    padding:27px 24px !important;
+  }
+  .profile-unified-circle .bmi-result #playerBmiStatus {font-size:11px !important;max-width:145px !important;}
+  .profile-unified-circle .bmi-result #playerBmi {font-size:34px !important;}
+}
+/* Result Dashboard BMI reading and category stay white too. */
+#profileInsights .profile-range-card[data-snapshot-metric="bmi"] .snapshot-value,
+#profileInsights .profile-range-card[data-snapshot-metric="bmi"] .snapshot-value span,
+#profileInsights .profile-range-card[data-snapshot-metric="bmi"] .reading-label {color:#fff !important;}
+</style>
+<style id="natfc-bmi-pre-submit-compact-white-2026">
+/* Keep every BMI label/value/status legible within the BMI circle before Submit. */
+body:not(.natfc-dashboard-mode) .profile-unified-circle .bmi-result,
+body:not(.natfc-dashboard-mode) .profile-unified-circle .bmi-result * {
+  color:#ffffff !important;
+  -webkit-text-fill-color:#ffffff !important;
+}
+body:not(.natfc-dashboard-mode) .profile-unified-circle .profile-second-row > .bmi-result {
+  gap:3px !important;
+  padding:25px 26px !important;
+  align-content:center !important;
+}
+body:not(.natfc-dashboard-mode) .profile-unified-circle .bmi-result > small:first-child {
+  font-size:10px !important;
+  font-weight:700 !important;
+  line-height:1.12 !important;
+  max-width:100% !important;
+}
+body:not(.natfc-dashboard-mode) .profile-unified-circle .bmi-result > small:first-child .natfc-tibetan {
+  font-size:9px !important;
+  line-height:1.1 !important;
+  margin-top:2px !important;
+}
+body:not(.natfc-dashboard-mode) .profile-unified-circle .bmi-result #playerBmi {
+  font-size:clamp(26px,2.8vw,34px) !important;
+  line-height:1 !important;
+  margin:1px 0 !important;
+}
+body:not(.natfc-dashboard-mode) .profile-unified-circle .bmi-result #playerBmiStatus {
+  font-size:10px !important;
+  line-height:1.16 !important;
+  font-weight:700 !important;
+  max-width:155px !important;
+  overflow-wrap:anywhere !important;
+  word-break:normal !important;
+}
+@media(max-width:650px){
+  body:not(.natfc-dashboard-mode) .profile-unified-circle .profile-second-row > .bmi-result {
+    padding:23px 22px !important;
+    gap:2px !important;
+  }
+  body:not(.natfc-dashboard-mode) .profile-unified-circle .bmi-result #playerBmi {font-size:28px !important;}
+  body:not(.natfc-dashboard-mode) .profile-unified-circle .bmi-result #playerBmiStatus {font-size:9.5px !important;max-width:142px !important;}
+}
+</style>
 </body></html>
 
