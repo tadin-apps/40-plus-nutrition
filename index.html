@@ -3713,6 +3713,8 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   const selectedPlayer=()=>orbit.querySelector('.natfc-player--'+gender.value);
   let activeId='playerGender', targetId=null, kickTimer=0, frame=0, skillAnimation=null, flightToken=0;
+  let bmiJuggling=false;
+  const bmiCard=orbit.querySelector('.profile-second-row > .bmi-result');
   // This is a temporarily visible representation of the SAME match ball,
   // shown only AFTER the flying ball disappears; never show two balls together.
   const trickBall=document.createElement('span');
@@ -3888,7 +3890,8 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
     clearTimeout(kickTimer);
     if(skillAnimation){skillAnimation.cancel();skillAnimation=null;}
     trickBall.classList.remove('visible');
-    players.forEach(player=>player.classList.remove('natfc-kicking','natfc-walking','natfc-juggling','natfc-heading'));
+    bmiJuggling=false;
+    players.forEach(player=>player.classList.remove('natfc-kicking','natfc-walking','natfc-juggling','natfc-heading','natfc-bmi-juggling'));
   }
   function reset(){
     stop();orbit.classList.remove('natfc-ball-in-flight');targetId=null;
@@ -3937,6 +3940,71 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
         if(token===flightToken)player.classList.remove('natfc-heading');
       },460);
     };
+  }
+  // BMI is the eleventh, automatically calculated test. Keep the selected
+  // player beside (never behind) that tile, continuously juggling ONE ball.
+  // The flying ball is hidden before the stationary ball becomes visible.
+  function bmiPosition(){
+    if(!bmiCard)return point('playerCholesterol');
+    const parent=orbit.getBoundingClientRect(),tile=bmiCard.getBoundingClientRect();
+    const player=selectedPlayer();
+    if(!player||!parent.width||!tile.width)return point('playerCholesterol');
+    const pw=player.getBoundingClientRect().width||22;
+    const ph=player.getBoundingClientRect().height||38;
+    const halfW=pw/2+8,halfH=ph/2+7,gap=12;
+    const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+    const left=tile.left-parent.left-halfW-gap;
+    const right=tile.right-parent.left+halfW+gap;
+    const centerY=clamp(tile.top-parent.top+tile.height*.55,halfH,parent.height-halfH);
+    if(left>=halfW)return {x:left,y:centerY};
+    if(right<=parent.width-halfW)return {x:right,y:centerY};
+    const above=tile.top-parent.top-halfH-gap;
+    if(above>=halfH)return {x:clamp(tile.left-parent.left+tile.width/2,halfW,parent.width-halfW),y:above};
+    return {x:clamp(tile.left-parent.left+tile.width/2,halfW,parent.width-halfW),
+            y:clamp(tile.bottom-parent.top+halfH+gap,halfH,parent.height-halfH)};
+  }
+  function startBmiJuggling(){
+    if(!bmiCard?.classList.contains('star-unlocked') ||
+       document.body.classList.contains('natfc-dashboard-mode') ||
+       orbit.classList.contains('natfc-ball-in-flight') || targetId || bmiJuggling)return;
+    const player=selectedPlayer();
+    if(!player)return;
+    if(skillAnimation){skillAnimation.cancel();skillAnimation=null;}
+    players.forEach(p=>p.classList.remove('natfc-walking','natfc-kicking','natfc-juggling','natfc-heading','natfc-bmi-juggling'));
+    const at=bmiPosition();if(!at)return;
+    activeId='playerCholesterol';
+    place(at,true);
+    // Use the already-existing single foot ball; never instantiate another.
+    showBallAtFeet(player,at);
+    bmiJuggling=true;
+    if(reduced.matches)return;
+    player.classList.add('natfc-bmi-juggling');
+    // Continuous low juggling and alternating touches. All movements stay
+    // within a few pixels of the player's boots, and are cancelled on reset.
+    skillAnimation=trickBall.animate([
+      {transform:'translate(-50%,-50%) translate(0,0) rotate(0deg)',offset:0},
+      {transform:'translate(-50%,-50%) translate(4px,-3px) rotate(55deg)',offset:.16},
+      {transform:'translate(-50%,-50%) translate(-2px,-13px) rotate(115deg)',offset:.33},
+      {transform:'translate(-50%,-50%) translate(-5px,-3px) rotate(170deg)',offset:.50},
+      {transform:'translate(-50%,-50%) translate(2px,-11px) rotate(235deg)',offset:.67},
+      {transform:'translate(-50%,-50%) translate(5px,-3px) rotate(290deg)',offset:.83},
+      {transform:'translate(-50%,-50%) translate(0,0) rotate(360deg)',offset:1}
+    ],{duration:1750,iterations:Infinity,easing:'ease-in-out'});
+  }
+  // BMI isn't a form field, so it does not emit natfc:question-open.
+  // Observe the final star instead, after the preceding ball has arrived.
+  if(bmiCard){
+    const bmiObserver=new MutationObserver(()=>{
+      if(bmiCard.classList.contains('star-unlocked')){
+        requestAnimationFrame(()=>requestAnimationFrame(startBmiJuggling));
+      }else if(bmiJuggling){
+        if(skillAnimation){skillAnimation.cancel();skillAnimation=null;}
+        bmiJuggling=false;
+        players.forEach(p=>p.classList.remove('natfc-bmi-juggling'));
+      }
+    });
+    bmiObserver.observe(bmiCard,{attributes:true,attributeFilter:['class']});
+    if(bmiCard.classList.contains('star-unlocked'))setTimeout(startBmiJuggling,200);
   }
   // A star is initially just a tiny marker. Once its input actually opens,
   // immediately bring the player beside that newly rendered control. This is
@@ -4024,6 +4092,10 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
     // The last health test has no next field to kick toward. Do not hide
     // the selected player or foot ball just because the question sequence ends.
     if(!targetId){
+      if(bmiCard?.classList.contains('star-unlocked')){
+        requestAnimationFrame(startBmiJuggling);
+        return;
+      }
       const player=selectedPlayer();
       if(player && !document.body.classList.contains('natfc-dashboard-mode')){
         orbit.classList.remove('natfc-ball-in-flight');
@@ -4052,6 +4124,10 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
   // Never create a second ball or reveal it while the match ball is in flight.
   const stationaryBallSync=()=>{
     if(document.hidden || document.body.classList.contains('natfc-dashboard-mode'))return;
+    if(bmiCard?.classList.contains('star-unlocked')){
+      if(!bmiJuggling)startBmiJuggling();
+      return;
+    }
     if(orbit.classList.contains('natfc-ball-in-flight') || targetId || frame || skillAnimation)return;
     const player=selectedPlayer();
     if(!player || player.classList.contains('natfc-walking') || player.classList.contains('natfc-kicking'))return;
@@ -4417,6 +4493,21 @@ body:not(.natfc-dashboard-mode) .natfc-orbit-wrapper .natfc-player:not(.natfc-wa
 body:not(.natfc-dashboard-mode) .natfc-orbit-wrapper .natfc-player:not(.natfc-walking):not(.natfc-kicking) .natfc-arm-a,
 body:not(.natfc-dashboard-mode) .natfc-orbit-wrapper .natfc-player:not(.natfc-walking):not(.natfc-kicking) .natfc-arm-b {
   animation:none !important;
+}
+</style>
+<style id="natfc-bmi-continuous-single-ball-juggling">
+/* On the BMI step the player continuously alternates foot touches in place.
+   Override the normal 'stand still between questions' rule for BMI only. */
+body:not(.natfc-dashboard-mode) .natfc-orbit-wrapper .natfc-player.natfc-bmi-juggling .natfc-leg-a,
+body:not(.natfc-dashboard-mode) .natfc-orbit-wrapper .natfc-player.natfc-bmi-juggling .natfc-leg-b {
+  animation:natfc-foot-juggle .35s ease-in-out infinite alternate !important;
+}
+body:not(.natfc-dashboard-mode) .natfc-orbit-wrapper .natfc-player.natfc-bmi-juggling .natfc-leg-b {
+  animation-direction:alternate-reverse !important;
+}
+@media (prefers-reduced-motion:reduce){
+ body:not(.natfc-dashboard-mode) .natfc-orbit-wrapper .natfc-player.natfc-bmi-juggling .natfc-leg-a,
+ body:not(.natfc-dashboard-mode) .natfc-orbit-wrapper .natfc-player.natfc-bmi-juggling .natfc-leg-b {animation:none!important;}
 }
 </style>
 </body></html>
