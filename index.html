@@ -3769,6 +3769,7 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
     trickBall.style.left=footX+'px';
     trickBall.style.top=footY+'px';
     trickBall.style.transform='translate(-50%,-50%)';
+    if (orbit.classList.contains('natfc-ball-in-flight')) return;
     trickBall.classList.add('visible');
     trickBall.style.display = 'block';
   }
@@ -3799,7 +3800,7 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
     players.forEach(player=>player.classList.remove('natfc-kicking','natfc-walking','natfc-juggling','natfc-heading'));
   }
   function reset(){
-    stop();targetId=null;
+    stop();orbit.classList.remove('natfc-ball-in-flight');targetId=null;
     if(gender.value==='male'||gender.value==='female'){
       const pt=point(activeId);place(pt,true);
       showBallAtFeet(selectedPlayer(),pt);
@@ -3817,6 +3818,7 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
     const footX=at.x+Math.max(5,player.getBoundingClientRect().width*.30);
     trickBall.style.left=footX+'px';
     trickBall.style.top=footY+'px';
+    if (orbit.classList.contains('natfc-ball-in-flight')) return;
     trickBall.classList.add('visible');
     player.classList.add('natfc-juggling');
     // Keep every touch within ~6px horizontally and ~8px vertically of boots.
@@ -3854,6 +3856,7 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
     const player=selectedPlayer();
     if(!player||!order.includes(toId)||!order.includes(fromId))return;
     stop();const token=flightToken;
+    orbit.classList.add('natfc-ball-in-flight');
     activeId=fromId;targetId=toId;
     const start=point(fromId),end=point(toId);
     if(!start||!end)return;
@@ -3896,6 +3899,7 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
       place(end,true);player.classList.remove('natfc-walking','natfc-kicking');
     }
     activeId=targetId;targetId=null;
+    orbit.classList.remove('natfc-ball-in-flight');
     // The original flying match ball is hidden by its owner at arrival.
     if(player&&end){showBallAtFeet(player,end);requestAnimationFrame(()=>playSkills(player,end,token));}
   });
@@ -4027,5 +4031,32 @@ body.natfc-dashboard-mode #natfcResultPlayer[data-gender="female"]{display:flex!
  update();
 })();
 </script>
+
+<style id="natfc-bmi-white-contrast-fix">
+/* Make the formerly green BMI NUMBER legible on the dark globe and Result dashboard.
+   Preserve the yellow BMI category/description and red abnormal indicators. */
+.profile-unified-circle .bmi-result #playerBmi,
+.profile-unified-circle .bmi-result strong#playerBmi {
+  color:#ffffff !important;
+  text-shadow:0 2px 5px rgba(0,0,0,.9),0 0 12px rgba(255,255,255,.42) !important;
+  font-weight:950 !important;
+}
+#profileInsights .profile-range-card[data-snapshot-metric="bmi"] .snapshot-value,
+#profileInsights .profile-range-card[data-snapshot-metric="bmi"] .snapshot-value > span {
+  color:#ffffff !important;
+  text-shadow:0 1px 4px rgba(0,0,0,.65) !important;
+  font-weight:900 !important;
+}
+</style>
+
+<style id="natfc-single-soccer-ball-rule">
+/* Exactly one ball is visible: the moving match ball OR the player's foot ball. */
+.natfc-orbit-wrapper.natfc-ball-in-flight .natfc-player-trick-ball,
+.natfc-orbit-wrapper.natfc-ball-in-flight .natfc-player-trick-ball.visible {
+  display:none !important; visibility:hidden !important; opacity:0 !important;
+}
+.natfc-orbit-wrapper .natfc-player .natfc-training-ball,
+#natfcResultPlayer .natfc-training-ball {display:none !important;}
+</style>
 </body></html>
 
