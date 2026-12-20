@@ -1221,14 +1221,14 @@ body.natfc-dashboard-mode .profile-panel {max-width:1100px;margin:16px auto;padd
 <div class="profile-actions"><button class="primary" id="savePlayerProfile" type="button">Submit</button><button class="secondary" id="clearPlayerProfile" type="button">Clear</button><span>BMI is an adult screening measure, not a diagnosis or a fitness clearance. Age and gender do not change the standard adult BMI formula; they may inform clinical interpretation.</span></div>
 <div class="natfc-dashboard-return" hidden id="natfcDashboardReturn"><button type="button" class="secondary" id="natfcBackToQuestions">← Back to questions</button></div>
 <section aria-live="polite" class="profile-insights" hidden="" id="profileInsights">
-<div class="profile-insights-head"><div><span class="snapshot-eyebrow">NATFC · Wellness dashboard <span lang="bo" class="natfc-tibetan">བདེ་ཐང་གྲུབ་འབྲས།</span></span><h3>✦ Result <span class="natfc-tibetan natfc-tibetan-result" lang="bo">གྲུབ་འབྲས།</span></h3><p id="profileSavedNotice">Saved measurements and reference ranges</p></div><span class="pill">On-device history</span></div>
+<div class="profile-insights-head"><div><span class="snapshot-eyebrow">NATFC · Wellness dashboard <span lang="bo" class="natfc-tibetan">བདེ་ཐང་གྲུབ་འབྲས།</span></span><h3>✦ Result <span class="natfc-tibetan natfc-tibetan-result" lang="bo">གྲུབ་འབྲས།</span></h3><p id="profileSavedNotice">Saved measurements and reference ranges <span lang="bo" class="natfc-tibetan natfc-tibetan-result">ཉར་ཚགས་བྱས་པའི་ཚད་འཇལ་དང་ཚད་གཞི།</span></p></div><span class="pill">On-device history <span lang="bo" class="natfc-tibetan natfc-tibetan-result">སྒྲིག་ཆས་འདིའི་ནང་ཉར་བའི་ཟིན་ཐོ།</span></span></div>
 <div class="profile-range-cards" id="profileRangeCards"></div>
-<div class="profile-chart-head"><h3>📊 Measurement trends <span lang="bo" class="natfc-tibetan">ཚད་འཇལ་གྱི་འགྱུར་བ།</span></h3><p>Charts update every time you save your profile. Each chart uses its own measurement scale; readings are never combined across different units.</p></div>
+<div class="profile-chart-head"><h3>📊 Measurement trends <span lang="bo" class="natfc-tibetan">ཚད་འཇལ་གྱི་འགྱུར་བ།</span></h3><p>Charts update every time you save your profile. Each chart uses its own measurement scale; readings are never combined across different units.<span lang="bo" class="natfc-bo-added">གཞི་གྲངས་ཉར་ཚགས་བྱས་ཐེངས་རེར་རི་མོ་གསར་བརྗེ་བྱེད། ཚད་འཇལ་སོ་སོར་རང་གི་ཚད་གཞི་ཡོད་པས་ཚད་གཞི་མི་འདྲ་བ་རྣམས་མཉམ་དུ་མི་བསྲེ།</span></p></div>
 <div aria-label="Measurement chart legend" class="trend-legend">
-<span class="trend-legend-item"><span aria-hidden="true" class="trend-legend-line"></span><strong>Trend · འགྱུར་བ།</strong><span>— connects saved measurements</span></span>
-<span class="trend-legend-item"><span aria-hidden="true" class="trend-legend-point"></span><strong>Reading · ཚད་འཇལ།</strong><span>— each recorded result</span></span>
-<span class="trend-legend-item"><span aria-hidden="true" class="trend-legend-grid"></span><strong>Grid</strong><span>— measurement scale</span></span>
-<span class="trend-legend-item"><strong>Latest · ཉེ་ཆར་གྱི།</strong><span>— most recent saved result</span></span>
+<span class="trend-legend-item"><span aria-hidden="true" class="trend-legend-line"></span><strong>Trend · འགྱུར་བ།</strong><span>— connects saved measurements <span lang="bo" class="natfc-bo-added">— ཉར་བའི་ཚད་འཇལ་རྣམས་སྦྲེལ་བ།</span></span></span>
+<span class="trend-legend-item"><span aria-hidden="true" class="trend-legend-point"></span><strong>Reading · ཚད་འཇལ།</strong><span>— each recorded result <span lang="bo" class="natfc-bo-added">— ཟིན་ཐོར་བཀོད་པའི་གྲུབ་འབྲས་རེ་རེ།</span></span></span>
+<span class="trend-legend-item"><span aria-hidden="true" class="trend-legend-grid"></span><strong>Grid · རེའུ་མིག་ཐིག་རིས།</strong><span>— measurement scale <span lang="bo" class="natfc-bo-added">— ཚད་འཇལ་གྱི་ཚད་གཞི།</span></span></span>
+<span class="trend-legend-item"><strong>Latest · ཉེ་ཆར་གྱི།</strong><span>— most recent saved result <span lang="bo" class="natfc-bo-added">— ཉེ་ཆར་ཉར་བའི་གྲུབ་འབྲས།</span></span></span>
 </div>
 <div class="natfc-graph-selector">
   <label for="natfcGraphMetric">Explore your progress <span lang="bo" class="natfc-tibetan">རང་གི་འཕེལ་རྒྱས་ལ་གཟིགས།</span></label>
@@ -1240,12 +1240,12 @@ body.natfc-dashboard-mode .profile-panel {max-width:1100px;margin:16px auto;padd
     <option value="spo2">Blood oxygen (SpO₂) · ཁྲག་ནང་གི་དབྱང་རླུང་།</option>
     <option value="hemoglobin">Hemoglobin (Hb) · ཧེ་མོ་གྷོ་བིན།</option>
   </select>
-  <span class="natfc-graph-helper">Select a measurement to view its saved history. Each chart has its own units.</span>
+  <span class="natfc-graph-helper">Select a measurement to view its saved history. Each chart has its own units.<span lang="bo" class="natfc-bo-added">ཚད་འཇལ་ཞིག་བདམས་ཏེ་སྔོན་གྱི་ཟིན་ཐོ་ལ་གཟིགས། རི་མོ་སོ་སོར་རང་གི་ཚད་གཞི་ཡོད།</span></span>
 </div>
 <div class="profile-trend-charts" id="profileTrendCharts"></div>
 <div id="natfcBPGraph" aria-label="Blood pressure readings over time"></div>
-<p class="profile-medical-note">Reference ranges are for adults and are educational, not medical diagnoses or fitness clearance. One blood-pressure reading does not establish hypertension. HbA1c screening thresholds do not by themselves confirm diabetes. SpO₂ readings can be affected by altitude, circulation, device accuracy, skin pigmentation and other factors. Total cholesterol alone does not determine heart risk; HDL, LDL, triglycerides, and overall cardiovascular risk also matter. Hemoglobin (Hb) lab reference ranges vary by laboratory and physiology; the selected gender is not a substitute for clinical interpretation. If a value is unexpectedly low, repeat it and consider your symptoms. Seek prompt medical advice for persistently concerning readings; severe symptoms warrant emergency care.</p>
-<p class="profile-sources">Sources: <a href="https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings" rel="noopener" target="_blank">American Heart Association — BP</a> · <a href="https://www.cdc.gov/diabetes/diabetes-testing/prediabetes-a1c-test.html" rel="noopener" target="_blank">CDC — HbA1c</a> · <a href="https://www.fda.gov/consumers/consumer-updates/pulse-oximeter-basics" rel="noopener" target="_blank">FDA — pulse oximeters</a> · <a href="https://medlineplus.gov/ency/article/003645.htm" rel="noopener" target="_blank">MedlinePlus — Hemoglobin</a> · <a href="https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html" rel="noopener" target="_blank">CDC — adult BMI</a> · <a href="https://medlineplus.gov/ency/article/007813.htm" rel="noopener" target="_blank">MedlinePlus — Total cholesterol</a>.</p>
+<p class="profile-medical-note">Reference ranges are for adults and are educational, not medical diagnoses or fitness clearance. One blood-pressure reading does not establish hypertension. HbA1c screening thresholds do not by themselves confirm diabetes. SpO₂ readings can be affected by altitude, circulation, device accuracy, skin pigmentation and other factors. Total cholesterol alone does not determine heart risk; HDL, LDL, triglycerides, and overall cardiovascular risk also matter. Hemoglobin (Hb) lab reference ranges vary by laboratory and physiology; the selected gender is not a substitute for clinical interpretation. If a value is unexpectedly low, repeat it and consider your symptoms. Seek prompt medical advice for persistently concerning readings; severe symptoms warrant emergency care.<span lang="bo" class="natfc-bo-added">འདིར་བསྟན་པའི་ཚད་གཞི་རྣམས་མི་རྒན་པའི་སློབ་གསོའི་ཆེད་ཡིན་ལ། ནད་ངོས་འཛིན་ནམ་ལུས་རྩལ་བྱེད་ཆོག་པའི་ཆོག་མཆན་མིན། ཁྲག་ཤེད་ཐེངས་གཅིག་འཇལ་བ་ཙམ་གྱིས་ཁྲག་ཤེད་མཐོ་བའི་ནད་གཏན་འཁེལ་མི་ཐུབ། HbA1c ཚད་གཞི་ཙམ་གྱིས་གཅིན་སྙི་ནད་གཏན་འཁེལ་མི་ཐུབ། SpO₂ ནི་ས་མཐོ་དམན་དང་ཁྲག་རྒྱུན། འཇལ་ཆས་ཀྱི་ཞིབ་ཚད། པགས་པའི་མདོག་སོགས་ཀྱིས་ཤུགས་རྐྱེན་ཐེབས་སྲིད། ཁྲག་ཚིལ་བསྡོམས་འབོར་ཁོ་ནས་སྙིང་ནད་ཀྱི་ཉེན་ཁ་གཏན་འཁེལ་མི་ཐུབ། HDL དང་ LDL། ཏྲི་གླི་སེ་རའིཌ་དང་སྙིང་རྩའི་ཉེན་ཁ་སྤྱི་ཡོངས་ཀྱང་གལ་ཆེ། ཁྲག་གི་ཧེ་མོ་གློ་བིན་ཚད་གཞི་ཚོད་ལྟ་ཁང་དང་ལུས་ཁམས་ལྟར་འགྱུར་སྲིད། ཕོ་མོ་འདེམས་པ་ཙམ་གྱིས་སྨན་བཅོས་དཔྱད་ཞིབ་ཀྱི་ཚབ་མི་བྱེད། ཚད་འཇལ་མ་འདྲ་བའམ་ཧ་ཅང་དམའ་བ་ཞིག་བྱུང་ན་བསྐྱར་དུ་འཇལ་ཞིང་ནད་རྟགས་ལ་དོ་སྣང་བྱོས། སེམས་ཁྲལ་བྱ་དགོས་པའི་གྲངས་ཐང་མུ་མཐུད་ཡོད་ན་སྨན་པར་གྲོས་བསྟུན་ཞུས། ནད་རྟགས་ཚབས་ཆེན་ཡོད་ན་འཕྲལ་མར་སྨན་བཅོས་རོགས་རམ་ཞུས།</span></p>
+<p class="profile-sources">Sources · ཁུངས།: <a href="https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings" rel="noopener" target="_blank">American Heart Association — BP</a> · <a href="https://www.cdc.gov/diabetes/diabetes-testing/prediabetes-a1c-test.html" rel="noopener" target="_blank">CDC — HbA1c</a> · <a href="https://www.fda.gov/consumers/consumer-updates/pulse-oximeter-basics" rel="noopener" target="_blank">FDA — pulse oximeters</a> · <a href="https://medlineplus.gov/ency/article/003645.htm" rel="noopener" target="_blank">MedlinePlus — Hemoglobin</a> · <a href="https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html" rel="noopener" target="_blank">CDC — adult BMI</a> · <a href="https://medlineplus.gov/ency/article/007813.htm" rel="noopener" target="_blank">MedlinePlus — Total cholesterol</a>.</p>
 </section>
 </section><nav aria-label="App sections" class="tabs"><button class="tab active" data-tab="today">Today</button><button class="tab" data-tab="guide">Nutrition</button><button class="tab" data-tab="match">Match day</button><button class="tab" data-tab="recommend">Recommendations</button><button class="tab" data-tab="physical">Physical checks</button><button class="tab" data-tab="settings">Settings</button></nav>
 <section class="view active" id="today"><div class="grid"><div class="col12"><div class="row" style="flex-wrap:wrap"><div><h2 class="section-title">Today's overview</h2><p class="sub" id="dateText"></p></div><span class="pill" id="streakText">Every healthy choice counts</span></div></div><article class="card col4"><div class="row"><strong>💧 Water logged</strong><span class="tiny muted">Goal is editable</span></div><div class="kpi" id="waterMetric">0 <small>ml</small></div><div class="row tiny muted"><span>Daily progress</span><span id="waterGoalText"></span></div><div class="progress"><div class="fill" id="waterProgress"></div></div><div class="quick"><button class="secondary" data-water="250">+250 ml</button><button class="secondary" data-water="500">+500 ml</button></div></article><article class="card col4" style="display:none!important"><strong>🥗 Meals logged</strong><div class="kpi"><span id="mealMetric">0</span> <small>today</small></div><p class="tiny muted">Log your meals to see your daily nutrition record.</p></article><article class="card col4" style="display:none!important"><strong>💪 Protein logged</strong><div class="kpi" id="proteinMetric">0 <small>g</small></div><p class="tiny muted">Protein values are entered by you; the app does not calculate nutrients automatically from food names.</p><button class="secondary" data-goto="guide">Nutrition tips →</button></article><article class="card col7" style="display:none!important"><div class="row"><h2 class="section-title">Your food log</h2></div><p class="sub">Meals added today</p><div id="todayMeals"></div></article><article class="card col5"><h2 class="section-title">Today's 40+ checklist</h2><p class="sub">Small habits make a difference</p><div id="dailyChecks"></div><div class="notice">These suggestions are educational, not a diagnosis or a personalized eating plan. If you have kidney, heart, or metabolic conditions, or a fluid restriction, follow your clinician's guidance.</div></article></div></section>
@@ -1394,15 +1394,15 @@ function refreshBmiCard(){
   const last=loadHistory().at(-1);
   const prior=validNumber(last?.bmi);
   if(prior!==null)return;
-  if(chip){chip.textContent='Enter height and weight';chip.className='reading-label neutral';}
-  if(detail)detail.textContent='BMI is calculated from the weight and height fields above. Select the correct units, then enter both measurements.';
+  if(chip){chip.textContent='Enter height and weight';chip.className='reading-label neutral';natfcBoAppend(chip,'གཟུགས་ཚད་དང་ལྗིད་ཚད་འཇུག་རོགས།');}
+  if(detail){detail.textContent='BMI is calculated from the weight and height fields above. Select the correct units, then enter both measurements.';natfcBoAppend(detail,'BMI ནི་གཟུགས་ཚད་དང་ལྗིད་ཚད་ལས་རྩིས་བྱེད། ཚད་གཞི་འོས་འཚམ་བདམས་ནས་ཚད་གཉིས་ཀ་འཇུག་རོགས།');}
   return;
  }
  const cat=category('bmi',live);
  if(numLabel)numLabel.textContent=nice(live);
- if(chip){chip.textContent=cat[0]+' · Live';chip.className='reading-label '+cat[1];}
- const verdict=card.querySelector('.natfc-range-verdict');if(verdict){verdict.className='natfc-range-verdict '+cat[1];verdict.textContent=cat[1]==='ok'?'✓ WITHIN HEALTHY BMI RANGE':'! OUTSIDE HEALTHY BMI RANGE';}
- if(detail)detail.textContent=cat[2]+' This live value will be saved to the graph when you tap Submit.';
+ if(chip){chip.textContent=cat[0]+' · Live';chip.className='reading-label '+cat[1];natfcBoAppend(chip,natfcBoCategory('bmi',cat[0]));}
+ const verdict=card.querySelector('.natfc-range-verdict');if(verdict){verdict.className='natfc-range-verdict '+cat[1];verdict.textContent=cat[1]==='ok'?'✓ WITHIN HEALTHY BMI RANGE':'! OUTSIDE HEALTHY BMI RANGE';natfcBoAppend(verdict,natfcBoVerdict(cat[1],true));}
+ if(detail){detail.textContent=cat[2]+' This live value will be saved to the graph when you tap Submit.';natfcBoAppend(detail,natfcBoDetailFor(cat[2])+' Submit ལ་མནན་རྗེས་གྲངས་ཐང་འདི་རི་མོར་ཉར་བར་འགྱུར།');}
  card.dataset.tone=cat[1];
 }
 function loadHistory(){try{const a=JSON.parse(localStorage.getItem(historyKey)||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x==='object').slice(-60):[]}catch{return []}}
@@ -1433,8 +1433,8 @@ function category(metric,v,extra){
 function drawSvgChart(title,points,unit){
  const wrap=document.createElement('article');wrap.className='profile-trend-item';
  const h=document.createElement('h4');h.textContent=title;wrap.appendChild(h);
- const note=document.createElement('p');note.textContent='Saved readings (oldest → newest) · '+unit;wrap.appendChild(note);
- if(!points.length){const m=document.createElement('div');m.className='chart-empty';m.textContent='No readings saved yet.';wrap.appendChild(m);return wrap;}
+ const note=document.createElement('p');note.textContent='Saved readings (oldest → newest) · '+unit;natfcBoAppend(note,'ཉར་ཚགས་བྱས་པའི་ཚད་འཇལ། རྙིང་པ་ནས་གསར་པ།');wrap.appendChild(note);
+ if(!points.length){const m=document.createElement('div');m.className='chart-empty';m.textContent='No readings saved yet.';natfcBoAppend(m,'ད་དུང་ཚད་འཇལ་ཟིན་ཐོ་མེད།');wrap.appendChild(m);return wrap;}
  const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 340 166');svg.setAttribute('role','img');svg.setAttribute('aria-label',title+': '+points.length+' saved readings, latest '+nice(points[points.length-1].v)+' '+unit);
  const el=(tag,attrs,text)=>{const node=document.createElementNS(ns,tag);Object.entries(attrs||{}).forEach(([k,v])=>node.setAttribute(k,String(v)));if(text!==undefined)node.textContent=text;svg.appendChild(node);return node};
  const vals=points.map(p=>p.v),min0=Math.min(...vals),max0=Math.max(...vals),padding=Math.max((max0-min0)*0.16,Math.max(Math.abs(max0),1)*0.04),min=Math.max(0,min0-padding),max=max0+padding;
@@ -1478,9 +1478,9 @@ function renderNatfcResultCharts(history){
 function drawNatfcBPBars(history){
  const wrap=document.createElement('article');wrap.className='profile-trend-item natfc-bp-chart';
  const h=document.createElement('h4');h.textContent='🩺 Blood pressure history · ཁྲག་ཤེད་ཀྱི་ཟིན་ཐོ།';wrap.appendChild(h);
- const caption=document.createElement('p');caption.textContent='Systolic and diastolic readings · mmHg · latest 8 complete check-ins';wrap.appendChild(caption);
+ const caption=document.createElement('p');caption.textContent='Systolic and diastolic readings · mmHg · latest 8 complete check-ins';natfcBoAppend(caption,'ཁྲག་ཤེད་གོང་འོག་གི་ཚད་འཇལ། mmHg · ཉེ་ཆར་གྱི་ཟིན་ཐོ་ཆ་ཚང་༨');wrap.appendChild(caption);
  const rows=history.filter(p=>Number.isFinite(p.sys)&&Number.isFinite(p.dia)&&p.sys>p.dia).slice(-8);
- if(!rows.length){const empty=document.createElement('div');empty.className='chart-empty';empty.textContent='No paired blood-pressure readings saved yet.';wrap.appendChild(empty);return wrap;}
+ if(!rows.length){const empty=document.createElement('div');empty.className='chart-empty';empty.textContent='No paired blood-pressure readings saved yet.';natfcBoAppend(empty,'ད་དུང་ཁྲག་ཤེད་གོང་འོག་གཉིས་ཀའི་ཚད་འཇལ་ཉར་མེད།');wrap.appendChild(empty);return wrap;}
  const ns='http://www.w3.org/2000/svg';const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 480 240');svg.setAttribute('role','img');svg.setAttribute('aria-label','Grouped bar chart of '+rows.length+' blood pressure check-ins; navy bars systolic, teal bars diastolic.');
  const add=(tag,attrs,text,parent=svg)=>{const el=document.createElementNS(ns,tag);Object.entries(attrs||{}).forEach(([k,v])=>el.setAttribute(k,v));if(text!==undefined)el.textContent=text;parent.appendChild(el);return el};
  const max=Math.max(160,Math.ceil(Math.max(...rows.map(r=>r.sys))/20)*20),plotTop=24,plotBottom=187,plotHeight=plotBottom-plotTop;
@@ -1495,9 +1495,9 @@ function drawNatfcBPBars(history){
    }
    add('text',{x:center,y:206,'font-size':10,'text-anchor':'middle',fill:'#e5efff'},String(i+1));
  });
- add('text',{x:458,y:230,'text-anchor':'end','font-size':11,fill:'#e1ecfa'},'Check-ins (oldest → newest)');
+ add('text',{x:458,y:230,'text-anchor':'end','font-size':11,fill:'#e1ecfa'},'Check-ins (oldest → newest) · ཟིན་ཐོ་རྙིང་པ་ནས་གསར་པ།');
  wrap.appendChild(svg);
- const legend=document.createElement('div');legend.className='natfc-bp-legend';legend.innerHTML='<span><i class="natfc-sys-key"></i> Systolic</span><span><i class="natfc-dia-key"></i> Diastolic</span>';wrap.appendChild(legend);
+ const legend=document.createElement('div');legend.className='natfc-bp-legend';legend.innerHTML='<span><i class="natfc-sys-key"></i> Systolic · ཁྲག་ཤེད་གོང་ཚད།</span><span><i class="natfc-dia-key"></i> Diastolic · ཁྲག་ཤེད་འོག་ཚད།</span>';wrap.appendChild(legend);
  return wrap;
 }
 // English remains the primary medical text. Tibetan captions are concise supporting translations.
@@ -1511,6 +1511,36 @@ const natfcBoReferences={
  a1c:'སྤྱིར་བཏང་གི་ཚད། 5.7% ལས་དམའ།',hb:'ཚོད་ལྟ་ཁང་གི་ཚད་གཞི་ལ་གཟིགས།',
  cholesterol:'འདོད་པའི་ཚད། 200 mg/dL ལས་དམའ།',bmi:'མི་རྒན་པའི་ཚད་གཞི། 18.5–24.9'
 };
+
+const natfcBoDetails={
+ 'BMI is calculated automatically from height and weight. Enter both measurements and select the correct units; then tap Submit to add it to your chart.':'BMI ནི་གཟུགས་ཚད་དང་ལྗིད་ཚད་ལས་རང་འགུལ་གྱིས་རྩིས་བྱེད། ཚད་འཇལ་གཉིས་ཀ་དང་ཚད་གཞི་འོས་འཚམ་འཇུག་ནས་ Submit ལ་མནན་རོགས།',
+ 'Add this measurement above, then tap Submit.':'གོང་དུ་ཚད་འཇལ་འདི་བཀོད་ནས་ Submit ལ་མནན་རོགས།',
+ 'Adult BMI: under 18.5 is underweight; 18.5–24.9 healthy; 25–29.9 overweight; 30+ obesity. BMI is a screening tool.':'མི་རྒན་པའི་ BMI ཚད། 18.5 ལས་དམའ་ན་ལྗིད་ཚད་དམའ། 18.5–24.9 བདེ་ཐང་གི་ཚད། 25–29.9 ལྗིད་ཚད་མཐོ། 30 ཡན་ཚོ་དྲགས་པ། BMI ནི་སྔོན་བརྟག་གི་ཚད་གཞི་ཙམ་ཡིན།',
+ 'Adult reference: 18.5–24.9; under 18.5 underweight; 25–29.9 overweight; 30+ obesity.':'མི་རྒན་པའི་ཚད་གཞི། 18.5–24.9 བདེ་ཐང་། 18.5 ལས་དམའ་ན་ལྗིད་ཚད་དམའ། 25–29.9 མཐོ། 30 ཡན་ཚོ་དྲགས་པ།',
+ 'Adult BMI: 25–29.9 overweight; 18.5–24.9 healthy; 30+ obesity.':'BMI 25–29.9 ནི་ལྗིད་ཚད་མཐོ་བ། 18.5–24.9 བདེ་ཐང་། 30 ཡན་ཚོ་དྲགས་པ།',
+ 'Adult BMI: 30+ obesity; 18.5–24.9 healthy. BMI alone cannot assess fitness.':'BMI 30 ཡན་ནི་ཚོ་དྲགས་པའི་ཚད་ཡིན། 18.5–24.9 བདེ་ཐང་གི་ཚད། BMI ཁོ་ནས་ལུས་རྩལ་བྱེད་ནུས་གཏན་འཁེལ་མི་ཐུབ།',
+ 'FDA: most healthy individuals have SpO₂ of 95–100% at sea level. Readings may vary with altitude and health conditions.':'FDA ལྟར་ན། ས་མཚོའི་མཐོ་ཚད་ཙམ་དུ་མི་བདེ་ཐང་ཅན་མང་ཆེ་བའི་ SpO₂ 95–100% ཡིན། ས་མཐོ་དམན་དང་བདེ་ཐང་གནས་ཚུལ་ལྟར་འགྱུར་སྲིད།',
+ 'Typical SpO₂ is 95–100%. Repeat correctly and discuss persistent low readings promptly with a clinician.':'SpO₂ སྤྱིར་བཏང་ 95–100% ཡིན། བསྐྱར་དུ་ཡང་དག་པར་འཇལ་ནས། དམའ་བའི་གྲངས་ཐང་མུ་མཐུད་ཡོད་ན་སྨན་པར་གྲོས་བསྟུན་ཞུས།',
+ 'Typical SpO₂ is 95–100%. Repeat promptly; a persistently low reading merits prompt medical evaluation. Severe symptoms warrant emergency care.':'SpO₂ སྤྱིར་བཏང་ 95–100% ཡིན། འཕྲལ་དུ་བསྐྱར་འཇལ་བྱོས། དམའ་བ་མུ་མཐུད་ཡོད་ན་སྨན་བཅོས་ཞིབ་བཤེར་བྱ་དགོས། ནད་རྟགས་ཚབས་ཆེན་ཡོད་ན་འཕྲལ་མའི་སྨན་བཅོས་དགོས།',
+ 'CDC adult screening: below 5.7% normal; 5.7–6.4% prediabetes range; 6.5%+ diabetes range.':'CDC ཡི་མི་རྒན་པའི་སྔོན་བརྟག་ཚད། 5.7% ལས་དམའ་ན་སྤྱིར་བཏང་། 5.7–6.4% གཅིན་སྙི་སྔོན་ཚུལ། 6.5% ཡན་གཅིན་སྙི་ནད་ཀྱི་ཚད་ཁོངས།',
+ 'CDC: 5.7–6.4% prediabetes range. A laboratory test and clinical assessment are needed to interpret this result.':'CDC ལྟར་ན་ 5.7–6.4% ནི་གཅིན་སྙི་སྔོན་ཚུལ་གྱི་ཚད་ཁོངས་ཡིན། གྲུབ་འབྲས་འདི་འགྲེལ་བར་ཚོད་ལྟ་ཁང་གི་བརྟག་དཔྱད་དང་སྨན་པའི་དཔྱད་ཞིབ་དགོས།',
+ 'CDC: 6.5% or higher diabetes range. Confirmation and individual interpretation belong with a healthcare professional.':'CDC ལྟར་ན་ 6.5% ཡན་ནི་གཅིན་སྙི་ནད་ཀྱི་ཚད་ཁོངས་ཡིན། གཏན་འཁེལ་དང་མི་སྒེར་གྱི་གནས་ཚུལ་འགྲེལ་བར་སྨན་པར་གྲོས་བསྟུན་ཞུས།',
+ 'Hemoglobin (Hb) is different from HbA1c. MedlinePlus lists typical adult male 13.8–17.2 g/dL and female 12.1–15.1 g/dL. Your laboratory’s reference interval and clinical context take priority. Gender selection alone does not establish the appropriate physiological reference interval.':'ཧེ་མོ་གློ་བིན་ (Hb) དང་ HbA1c གཉིས་མི་འདྲ། MedlinePlus ལྟར་ན་མི་རྒན་པའི་ཕོར་ 13.8–17.2 g/dL དང་མོར་ 12.1–15.1 g/dL སྤྱིར་བཏང་གི་ཚད་ཡིན། རང་གི་ཚོད་ལྟ་ཁང་གི་ཚད་གཞི་དང་སྨན་བཅོས་གནས་ཚུལ་གཙོ་བོ་ཡིན། ཕོ་མོ་འདེམས་པ་ཙམ་གྱིས་ལུས་ཁམས་ཚད་གཞི་གཏན་འཁེལ་མི་ཐུབ།'
+};
+
+const natfcBoDetailsMore={
+ 'Desirable: below 200 mg/dL; borderline high: 200–239 mg/dL; high: 240 mg/dL and above. Total cholesterol is not a complete cardiovascular risk assessment.':'ཁྲག་ཚིལ་བསྡོམས་འབོར། 200 mg/dL ལས་དམའ་བ་འདོད་པའི་ཚད། 200–239 ནི་མཐོ་ཚད་མཚམས། 240 ཡན་ནི་མཐོ་བའི་ཚད། ཁྲག་ཚིལ་བསྡོམས་འབོར་ཁོ་ནས་སྙིང་རྩའི་ཉེན་ཁ་ཆ་ཚང་བ་མི་ཤེས།',
+ 'Blood pressure is below 120/80 mmHg in the normal resting range. Repeated readings and circumstances matter.':'ཁྲག་ཤེད་ 120/80 mmHg ལས་དམའ་ན་ངལ་གསོའི་སྤྱིར་བཏང་གི་ཚད་ཁོངས་ཡིན། ཐེངས་མང་པོ་འཇལ་བ་དང་གནས་ཚུལ་གལ་ཆེ།'
+};
+function natfcBoDetailFor(english){
+ if(natfcBoDetails[english]||natfcBoDetailsMore[english])return natfcBoDetails[english]||natfcBoDetailsMore[english];
+ if(english.startsWith('A total cholesterol below 200 mg/dL'))return 'ཁྲག་ཚིལ་བསྡོམས་འབོར་ 200 mg/dL ལས་དམའ་བ་ནི་མི་རྒན་པར་འདོད་པའི་ཚད་ཡིན། LDL དང་ HDL དང་ཏྲི་གླི་སེ་རའིཌ་ཀྱི་ཚད་འཇལ་ཆ་ཚང་དང་མི་སྒེར་གྱི་ཉེན་ཁར་ཡང་དོ་སྣང་དགོས།';
+ if(english.startsWith('Total cholesterol of 200–239 mg/dL'))return 'ཁྲག་ཚིལ་བསྡོམས་འབོར་ 200–239 mg/dL ནི་ཚད་མཐོ་བའི་མཚམས་ཡིན། ཁྲག་ཚིལ་བརྟག་དཔྱད་ཆ་ཚང་དང་སྙིང་རྩའི་ཉེན་ཁའི་སྐོར་སྨན་པར་གྲོས་བསྟུན་ཞུས།';
+ if(english.startsWith('Total cholesterol at or above 240 mg/dL'))return 'ཁྲག་ཚིལ་བསྡོམས་འབོར་ 240 mg/dL འམ་དེ་ལས་མཐོ་ན་ཚད་མཐོ་བ་ཡིན། ཁྲག་ཚིལ་བརྟག་དཔྱད་ཆ་ཚང་དང་སྙིང་རྩའི་ཉེན་ཁའི་སྐོར་སྨན་པར་གྲོས་བསྟུན་ཞུས།';
+ if(english.startsWith('Adult resting BP: normal <120'))return 'མི་རྒན་པའི་ངལ་གསོའི་ཁྲག་ཤེད། སྤྱིར་བཏང་། གོང་ 120 ལས་དམའ་དང་འོག་ 80 ལས་དམའ། ཅུང་མཐོ། གོང་ 120–129 དང་འོག་ 80 ལས་དམའ། རིམ་པ་༡ གོང་ 130–139 འམ་འོག་ 80–89། རིམ་པ་༢ གོང་ 140 ཡན་ནམ་འོག་ 90 ཡན། ཚད་མཐོ་བའི་རིམ་པ་ལྟར་དབྱེ་བ་ཕྱེ། ཐེངས་གཅིག་འཇལ་བས་ནད་གཏན་འཁེལ་མི་ཐུབ། གྲངས་ཐང་ཧ་ཅང་མཐོ་ན་བསྐྱར་འཇལ་དང་སྨན་པར་གྲོས་བསྟུན་ཞུས། ནད་རྟགས་ཚབས་ཆེན་ཡོད་ན་འཕྲལ་མའི་སྨན་བཅོས་དགོས།';
+ return '';
+}
+
 function natfcBoVerdict(tone,readingAvailable){
  if(!readingAvailable)return 'ཚད་འཇལ་ཆ་ཚང་མེད།';
  if(tone==='ok')return '✓ སྤྱིར་བཏང་གི་ཚད་གཞིའི་ནང་ཡོད།';
@@ -1547,7 +1577,7 @@ function showInsights(history){
  const section=$('profileInsights'),range=$('profileRangeCards'),charts=$('profileTrendCharts');range.replaceChildren();charts.replaceChildren();
  if(!history.length){section.hidden=true;return}section.hidden=false;
  const last=history[history.length-1];const when=new Date(last.at);
- $('profileSavedNotice').textContent=`Updated ${Number.isFinite(when.getTime())?when.toLocaleString():'recently'}  ·  ${history.length} saved ${history.length===1?'check-in':'check-ins'} on this device`;
+ $('profileSavedNotice').textContent=`Updated ${Number.isFinite(when.getTime())?when.toLocaleString():'recently'}  ·  ${history.length} saved ${history.length===1?'check-in':'check-ins'} on this device`;natfcBoAppend($('profileSavedNotice'),'གསར་བརྗེ་བྱས་པའི་དུས་ཚོད་དང་སྒྲིག་ཆས་འདིར་ཉར་བའི་ཟིན་ཐོ།');
  const genderLabel={male:'Male',female:'Female',nonbinary:'Non-binary',other:'Another identity',private:'Not specified'}[last.gender]||'Not specified';
  const entries=[
   {label:'Blood oxygen',icon:'🫁',val:last.spo2,unit:'%',key:'spo2',reference:'Typical at sea level: 95–100%'},
@@ -1599,12 +1629,12 @@ function showInsights(history){
     gauge.setAttribute('role','img');gauge.setAttribute('aria-label',label+': '+nice(val)+' '+unit+', display scale '+lo+' to '+hi+' '+unit);
     const ring=document.createElement('span');ring.className='natfc-gauge-ring';ring.style.setProperty('--gauge-amount',String(Math.round(fraction*100))+'%');
     const middle=document.createElement('span');middle.className='natfc-gauge-center';middle.textContent=nice(val);ring.appendChild(middle);
-    const rangeText=document.createElement('span');rangeText.className='natfc-gauge-caption';rangeText.textContent='Display scale '+lo+'–'+hi+' '+unit;
+    const rangeText=document.createElement('span');rangeText.className='natfc-gauge-caption';rangeText.textContent='Display scale '+lo+'–'+hi+' '+unit;natfcBoAppend(rangeText,'རི་མོའི་ཚད་གཞི།','natfc-scale-bo');
     gauge.append(ring,rangeText);card.appendChild(gauge);
   }
   const ref=document.createElement('div');ref.className='snapshot-reference';ref.textContent=reference;natfcBoAppend(ref,natfcBoReferences[key],'natfc-reference-bo');card.appendChild(ref);
   const detail=document.createElement('details'),sum=document.createElement('summary');sum.textContent='What this means · དོན་དག་གང་ཡིན།';detail.appendChild(sum);
-  const desc=document.createElement('p');desc.textContent=cat[2];detail.appendChild(desc);card.appendChild(detail);
+  const desc=document.createElement('p');desc.textContent=cat[2];natfcBoAppend(desc,natfcBoDetailFor(cat[2]),'natfc-detail-bo');detail.appendChild(desc);card.appendChild(detail);
   range.appendChild(card);
  }
  renderNatfcResultCharts(history);
@@ -3313,5 +3343,15 @@ function observe(){
 }
 })();
 </script>
+<style id="natfc-result-dashboard-bilingual-complete-2026">
+#profileInsights .natfc-detail-bo,#profileInsights .natfc-reference-bo,#profileInsights .natfc-category-bo,
+#profileInsights .natfc-verdict-bo,#profileInsights .natfc-scale-bo{display:block;line-height:1.65;white-space:normal;overflow-wrap:anywhere;font-family:"Noto Sans Tibetan","Kailasa","Microsoft Himalaya",sans-serif;letter-spacing:0}
+#profileInsights .natfc-detail-bo,#profileInsights .natfc-reference-bo{font-size:clamp(12px,1.5vw,15px);margin-top:7px;color:#ffe6ad}
+#profileInsights .natfc-category-bo,#profileInsights .natfc-verdict-bo{font-size:clamp(12px,1.35vw,14px);margin-top:4px;color:inherit}
+#profileInsights .profile-medical-note .natfc-bo-added{font-size:clamp(13px,1.7vw,15px);line-height:1.85}
+#profileInsights .profile-chart-head p,#profileInsights .natfc-graph-helper{line-height:1.7}
+#profileInsights .profile-range-card details p{line-height:1.8}
+@media(max-width:600px){#profileInsights .natfc-detail-bo,#profileInsights .natfc-reference-bo{font-size:13px}#profileInsights .natfc-bp-legend{flex-wrap:wrap}}
+</style>
 </body></html>
 
