@@ -3704,6 +3704,59 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
   trickBall.setAttribute('aria-hidden','true');
   trickBall.innerHTML='<span class="natfc-player-trick-ball-pattern">⚽</span>';
   orbit.appendChild(trickBall);
+  // Alternate silhouettes genuinely show the player from behind or overhead,
+  // rather than merely mirroring a front-facing face.
+  players.forEach(player=>{
+    const female=player.classList.contains('natfc-player--female');
+    const jersey=female?'#187a9c':'#226a92';
+    const skin=female?'#c58d65':'#bd835e';
+    const hair='#181b25';
+    const back=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    back.setAttribute('viewBox','0 0 130 222');back.classList.add('natfc-view-back');
+    back.setAttribute('aria-hidden','true');
+    back.innerHTML=`<ellipse cx="66" cy="209" rx="35" ry="5" fill="#020f20" opacity=".36"/>
+     <g class="natfc-leg-a"><path d="M50 138 L42 185" stroke="${skin}" stroke-width="13" stroke-linecap="round"/><path d="M42 166L40 196" stroke="#214665" stroke-width="12"/><path d="M37 193L18 206L48 205" fill="#eaf2fa"/></g>
+     <g class="natfc-leg-b"><path d="M78 139 L90 185" stroke="${skin}" stroke-width="13" stroke-linecap="round"/><path d="M90 167L94 197" stroke="#214665" stroke-width="12"/><path d="M89 198L111 207L86 207" fill="#eaf2fa"/></g>
+     <path d="M44 125L86 125L87 148L45 148Z" fill="#203b60"/>
+     <g class="natfc-arm-a"><path d="M45 83 L30 123" stroke="${skin}" stroke-width="12" stroke-linecap="round"/></g>
+     <g class="natfc-arm-b"><path d="M86 83 L104 122" stroke="${skin}" stroke-width="12" stroke-linecap="round"/></g>
+     <path d="M46 73Q65 65 84 73L90 132Q66 140 40 132Z" fill="${jersey}" stroke="#cde8fc" stroke-width="2"/>
+     <text x="65" y="107" font-size="24" font-weight="900" font-family="Arial" text-anchor="middle" fill="white">${female?'10':'9'}</text>
+     <path d="M57 58L57 74L74 74L74 58" fill="${skin}"/>
+     <ellipse cx="65" cy="43" rx="24" ry="29" fill="${skin}"/>
+     <path d="M41 47Q36 12 66 13Q95 12 90 47Q84 62 79 49L81 28Q63 21 47 30L46 50Z" fill="${hair}"/>`;
+    const overhead=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    overhead.setAttribute('viewBox','0 0 130 222');overhead.classList.add('natfc-view-top');
+    overhead.setAttribute('aria-hidden','true');
+    overhead.innerHTML=`<ellipse cx="65" cy="110" rx="49" ry="59" fill="#041c30" opacity=".2"/>
+     <g class="natfc-leg-a"><path d="M55 119L44 180" stroke="#24435f" stroke-width="15" stroke-linecap="round"/><path d="M44 177L33 194" stroke="#eaf2fa" stroke-width="12" stroke-linecap="round"/></g>
+     <g class="natfc-leg-b"><path d="M75 119L91 178" stroke="#24435f" stroke-width="15" stroke-linecap="round"/><path d="M91 176L99 192" stroke="#eaf2fa" stroke-width="12" stroke-linecap="round"/></g>
+     <g class="natfc-arm-a"><path d="M47 85L22 123" stroke="${skin}" stroke-width="14" stroke-linecap="round"/></g>
+     <g class="natfc-arm-b"><path d="M84 85L109 117" stroke="${skin}" stroke-width="14" stroke-linecap="round"/></g>
+     <ellipse cx="65" cy="107" rx="31" ry="44" fill="${jersey}" stroke="#c7e4f8" stroke-width="2"/>
+     <text x="65" y="115" fill="white" font-weight="900" font-size="18" text-anchor="middle">${female?'10':'9'}</text>
+     <ellipse cx="65" cy="53" rx="27" ry="26" fill="${hair}"/><path d="M43 57Q64 38 86 55L81 70Q65 78 48 69Z" fill="${skin}"/>`;
+    player.append(back,overhead);
+    player.dataset.facing='front';
+  });
+  function face(player,dx,dy){
+    if(!player)return;
+    const ax=Math.abs(dx),ay=Math.abs(dy);
+    player.dataset.facing=ax>=ay ? (dx>=0?'right':'left') : (dy>=0?'down':'up');
+  }
+  function showBallAtFeet(player,pt){
+    if(!player||!pt||!(gender.value==='male'||gender.value==='female'))return;
+    const height=player.getBoundingClientRect().height||32;
+    const width=player.getBoundingClientRect().width||19;
+    const facing=player.dataset.facing||'front';
+    const footX=pt.x+(facing==='left'?-1:1)*Math.max(5,width*.37);
+    const footY=pt.y+Math.max(7,height*.44);
+    trickBall.style.left=footX+'px';
+    trickBall.style.top=footY+'px';
+    trickBall.style.transform='translate(-50%,-50%)';
+    trickBall.classList.add('visible');
+  }
+
   function point(id){
     const field=document.getElementById(id)?.closest('.field');
     if(!field)return null;
@@ -3731,43 +3784,49 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
   }
   function reset(){
     stop();targetId=null;
-    if(gender.value==='male'||gender.value==='female')place(point(activeId),true);
+    if(gender.value==='male'||gender.value==='female'){
+      const pt=point(activeId);place(pt,true);
+      showBallAtFeet(selectedPlayer(),pt);
+    }
   }
-  // Feet -> knees -> head -> feet; a short dribble, juggling touches and header.
+  // During dribbling and foot juggling, keep the ball immediately beside the
+  // player's boots (not rising to the knees or head). A small header gesture
+  // may follow, but it does not lift the dribbling ball away from the feet.
   // No sound is played while the member is entering a health measurement.
   function playSkills(player,at,token){
     if(!player||!at||reduced.matches||token!==flightToken)return;
-    const footY=at.y+Math.max(11,player.getBoundingClientRect().height*.34);
-    const headY=at.y-Math.max(8,player.getBoundingClientRect().height*.38);
-    trickBall.style.left=(at.x+7)+'px';
+    const playerHeight=player.getBoundingClientRect().height;
+    // Player position is its center; the shoes are near the bottom of its SVG.
+    const footY=at.y+Math.max(10,playerHeight*.43);
+    const footX=at.x+Math.max(5,player.getBoundingClientRect().width*.30);
+    trickBall.style.left=footX+'px';
     trickBall.style.top=footY+'px';
     trickBall.classList.add('visible');
     player.classList.add('natfc-juggling');
-    const h=headY-footY;
+    // Keep every touch within ~6px horizontally and ~8px vertically of boots.
+    // Short touches give a dribbling / low-foot-juggling look on small screens.
     skillAnimation=trickBall.animate([
-      {transform:'translate(0,0) scale(1) rotate(0deg)',offset:0},
-      {transform:'translate(10px,-4px) scale(1) rotate(60deg)',offset:.16},
-      {transform:'translate(1px,-12px) scale(1) rotate(125deg)',offset:.34},
-      {transform:'translate(7px,-3px) scale(1) rotate(190deg)',offset:.49},
-      {transform:`translate(1px,${h}px) scale(.98) rotate(235deg)`,offset:.69},
-      {transform:`translate(13px,${h-7}px) scale(1) rotate(295deg)`,offset:.81},
-      {transform:'translate(3px,0) scale(1) rotate(380deg)',offset:1}
-    ],{duration:2500,easing:'ease-in-out',fill:'forwards'});
+      {transform:'translate(0,0) rotate(0deg)',offset:0},
+      {transform:'translate(5px,-2px) rotate(45deg)',offset:.16},
+      {transform:'translate(1px,-7px) rotate(95deg)',offset:.30},
+      {transform:'translate(-3px,-1px) rotate(145deg)',offset:.44},
+      {transform:'translate(2px,-8px) rotate(215deg)',offset:.61},
+      {transform:'translate(5px,-2px) rotate(275deg)',offset:.76},
+      {transform:'translate(0,0) rotate(360deg)',offset:1}
+    ],{duration:2300,easing:'ease-in-out',fill:'forwards'});
     const anim=skillAnimation;
-    // Heading gesture as the ball arrives at head height.
-    const headTimer=setTimeout(()=>{
-      if(token===flightToken&&skillAnimation===anim){
-        player.classList.remove('natfc-juggling');player.classList.add('natfc-heading');
-      }
-    },1700);
     anim.onfinish=()=>{
-      clearTimeout(headTimer);
       if(skillAnimation!==anim)return;
       skillAnimation=null;
-      trickBall.classList.remove('visible');
-      player.classList.remove('natfc-juggling','natfc-heading');
+      showBallAtFeet(player,at);
+      player.classList.remove('natfc-juggling');
+      // Optional subtle heading *gesture* after foot skills. The ball stays
+      // at the player's feet during the entire dribble/juggle sequence.
+      player.classList.add('natfc-heading');
+      setTimeout(()=>{
+        if(token===flightToken)player.classList.remove('natfc-heading');
+      },460);
     };
-    anim.oncancel=()=>clearTimeout(headTimer);
   }
   gender.addEventListener('input',reset);
   gender.addEventListener('change',reset);
@@ -3783,12 +3842,13 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
     const start=point(fromId),end=point(toId);
     if(!start||!end)return;
     place(start,true);
+    face(player,end.x-start.x,end.y-start.y);
     void player.offsetWidth;
     player.classList.add('natfc-kicking');
     kickTimer=setTimeout(()=>{
       if(token!==flightToken)return;
       player.classList.remove('natfc-kicking');
-      if(reduced.matches){place(end,true);activeId=toId;targetId=null;return;}
+      if(reduced.matches){place(end,true);activeId=toId;targetId=null;showBallAtFeet(player,end);return;}
       player.classList.add('natfc-walking');
       // Follow BEHIND the flying match ball throughout its 3-second journey.
       // The ball launches first and the player chases, never passing it.
@@ -3805,7 +3865,7 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
         if(elapsed<1)frame=requestAnimationFrame(chase);
         else{
           frame=0;place(end,true);player.classList.remove('natfc-walking');
-          activeId=toId;targetId=null;
+          activeId=toId;targetId=null;showBallAtFeet(player,end);
         }
       };
       frame=requestAnimationFrame(chase);
@@ -3820,10 +3880,10 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
     }
     activeId=targetId;targetId=null;
     // The original flying match ball is hidden by its owner at arrival.
-    if(player&&end)requestAnimationFrame(()=>playSkills(player,end,token));
+    if(player&&end){showBallAtFeet(player,end);requestAnimationFrame(()=>playSkills(player,end,token));}
   });
   window.addEventListener('resize',()=>{
-    if(selectedPlayer()&&!targetId)place(point(activeId),true);
+    if(selectedPlayer()&&!targetId){const pt=point(activeId);place(pt,true);showBallAtFeet(selectedPlayer(),pt);}
   },{passive:true});
   setTimeout(reset,120);
 })();
@@ -3849,15 +3909,44 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
 @keyframes natfc-foot-juggle{from{transform:rotate(-12deg)}to{transform:rotate(25deg)}}
 @keyframes natfc-head-nod{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px) rotate(-4deg)}}
 .natfc-player-trick-ball{
-  position:absolute;z-index:11;width:12px;height:12px;display:none;
+  position:absolute;z-index:11;width:9px;height:9px;display:none;
   pointer-events:none;transform:translate(-50%,-50%);
   filter:drop-shadow(0 1px 1px #04162d);
 }
 .natfc-player-trick-ball.visible{display:block;}
-.natfc-player-trick-ball-pattern{display:block;font-size:12px;line-height:1;}
+.natfc-player-trick-ball-pattern{display:block;font-size:9px;line-height:1;}
 @media(prefers-reduced-motion:reduce){
  .natfc-player-trick-ball{display:none!important;}
  .natfc-orbit-wrapper .natfc-player *{animation:none!important;}
+}
+</style>
+
+<style id="natfc-directional-footballer-and-stationary-ball">
+/* Directional running: left/right profile, overhead downhill, rear uphill. */
+.natfc-orbit-wrapper .natfc-player > svg{transition:transform .18s ease,filter .18s ease;transform-origin:center center;}
+.natfc-orbit-wrapper .natfc-player > svg.natfc-view-back,
+.natfc-orbit-wrapper .natfc-player > svg.natfc-view-top{
+  display:none;position:absolute;inset:0;width:100%;height:100%;overflow:visible;
+}
+.natfc-orbit-wrapper .natfc-player[data-facing="right"] > svg:first-child{
+  transform:perspective(150px) rotateY(-68deg) scaleX(1.6);
+}
+.natfc-orbit-wrapper .natfc-player[data-facing="left"] > svg:first-child{
+  transform:perspective(150px) rotateY(68deg) scaleX(1.6);
+}
+.natfc-orbit-wrapper .natfc-player[data-facing="up"] > svg:first-child,
+.natfc-orbit-wrapper .natfc-player[data-facing="down"] > svg:first-child{display:none;}
+.natfc-orbit-wrapper .natfc-player[data-facing="up"] > svg.natfc-view-back,
+.natfc-orbit-wrapper .natfc-player[data-facing="down"] > svg.natfc-view-top{display:block;}
+.natfc-orbit-wrapper .natfc-player.natfc-walking .natfc-leg-a,
+.natfc-orbit-wrapper .natfc-player.natfc-walking .natfc-leg-b{
+  animation-duration:.24s !important;
+}
+/* While stationary a single small soccer ball stays by the player's boots.
+   It disappears only while the original match ball is flying. */
+.natfc-player-trick-ball{z-index:18;}
+@media(prefers-reduced-motion:reduce){
+ .natfc-orbit-wrapper .natfc-player > svg{transition:none;}
 }
 </style>
 </body></html>
