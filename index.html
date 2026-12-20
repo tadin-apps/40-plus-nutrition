@@ -2065,6 +2065,7 @@ resetForm();renderHistory();
     function openAnswer() {
       if (current !== index || star.classList.contains('natfc-question-open')) return;
       star.classList.add('natfc-question-open');
+      document.dispatchEvent(new CustomEvent('natfc:question-open', {detail:{id:ids[index]}}));
       if (actions[index]) actions[index].hidden = false;
       star.removeAttribute('role');star.removeAttribute('tabindex');
       // The star is the question trigger; the native control supplies the answer.
@@ -3797,6 +3798,33 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
     // Previously unlocked steps can be collapsed to a marker; use the actual
     // interactive test box whenever it is visible rather than a hidden step.
     const shown=r.width>2&&r.height>2&&r.right>parent.left&&r.left<parent.right;
+    // Age is near the top of Earth. Anchor the athlete to the actual Age
+    // entry rather than a previous question's marker or the globe's bottom.
+    // The candidate remains OUTSIDE the complete Age question panel.
+    if(id==='playerAge' && shown && field.classList.contains('natfc-question-open')){
+      const input=field.querySelector('input,select');
+      const ir=input?.getBoundingClientRect();
+      if(ir && ir.width>2 && ir.height>2){
+        const entryY=ir.top-parent.top+ir.height*.5;
+        const fieldLeft=r.left-parent.left,fieldRight=r.right-parent.left;
+        const fieldTop=r.top-parent.top,fieldBottom=r.bottom-parent.top;
+        const safety=9;
+        const leftX=fieldLeft-halfW-safety,rightX=fieldRight+halfW+safety;
+        const opts=[];
+        if(leftX>=halfW)opts.push({x:leftX,y:entryY,score:0});
+        if(rightX<=parent.width-halfW)opts.push({x:rightX,y:entryY,score:1});
+        // If the pop-up spans the available width, stand just above it.
+        if(fieldTop-halfH-safety>=halfH)
+          opts.push({x:(fieldLeft+fieldRight)*.5,y:fieldTop-halfH-safety,score:2});
+        if(fieldBottom+halfH+safety<=parent.height-halfH)
+          opts.push({x:(fieldLeft+fieldRight)*.5,y:fieldBottom+halfH+safety,score:3});
+        if(opts.length){
+          opts.sort((a,b)=>a.score-b.score);
+          return {x:clamp(opts[0].x,halfW,parent.width-halfW),
+                  y:clamp(opts[0].y,halfH,parent.height-halfH)};
+        }
+      }
+    }
     if(shown){
       const x0=r.left-parent.left,x1=r.right-parent.left;
       const y0=r.top-parent.top,y1=r.bottom-parent.top;
@@ -3910,6 +3938,27 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
       },460);
     };
   }
+  // A star is initially just a tiny marker. Once its input actually opens,
+  // immediately bring the player beside that newly rendered control. This is
+  // especially important for Age, whose marker and input occupy very different
+  // screen positions. Do not interrupt a moving ball or spawn a second one.
+  document.addEventListener('natfc:question-open',event=>{
+    const id=event.detail?.id;
+    if(!order.includes(id)||document.body.classList.contains('natfc-dashboard-mode'))return;
+    const align=()=>{
+      if(targetId||orbit.classList.contains('natfc-ball-in-flight'))return;
+      activeId=id;
+      const athlete=selectedPlayer(),at=point(id);
+      if(!athlete||!at)return;
+      if(skillAnimation){skillAnimation.cancel();skillAnimation=null;}
+      athlete.classList.remove('natfc-juggling','natfc-heading');
+      place(at,true);
+      requestAnimationFrame(()=>showBallAtFeet(athlete,at));
+    };
+    requestAnimationFrame(align);
+    setTimeout(align,240);
+    setTimeout(align,1150);
+  });
   gender.addEventListener('input',reset);
   gender.addEventListener('change',reset);
   document.getElementById('clearPlayerProfile')?.addEventListener('click',()=>{
@@ -3933,8 +3982,9 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
     place(start,true);
     face(player,end.x-start.x,end.y-start.y);
     void player.offsetWidth;
-    if(mode==='dribble')player.classList.add('natfc-walking');
-    else player.classList.add('natfc-kicking');
+    // The runner is stationary until its position actually starts changing.
+    // A kick can animate the foot, but must not trigger a running cycle.
+    if(mode!=='dribble')player.classList.add('natfc-kicking');
     kickTimer=setTimeout(()=>{
       if(token!==flightToken)return;
       player.classList.remove('natfc-kicking');
@@ -3943,7 +3993,7 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
         orbit.classList.remove('natfc-ball-in-flight');
         showBallAtFeet(player,end);return;
       }
-      player.classList.add('natfc-walking');
+      // Do not turn on the running cycle until the chase starts moving.
       // The ball launches first; the runner waits until it has a clear lead,
       // then chases about 3x faster and reaches the test as the ball arrives.
       const began=performance.now();
@@ -3951,6 +4001,11 @@ button .natfc-bo-added{font-size:1em;line-height:1.5;font-weight:700;}
         if(token!==flightToken)return;
         const elapsed=Math.min(1,(now-began)/(mode==='dribble'?940:830));
         const eased=elapsed*elapsed*(3-2*elapsed);
+        // The walking/running pose belongs ONLY to actively moving frames.
+        if(elapsed>0 && elapsed<1 && Math.hypot(end.x-start.x,end.y-start.y)>2)
+          player.classList.add('natfc-walking');
+        else
+          player.classList.remove('natfc-walking');
         const behind=Math.max(0,1-eased)*10;
         const dx=end.x-start.x,dy=end.y-start.y;
         const length=Math.hypot(dx,dy)||1;
@@ -4349,6 +4404,19 @@ body:not(.natfc-dashboard-mode) .natfc-orbit-wrapper .natfc-player-trick-ball.vi
   .natfc-orbit-wrapper .natfc-player.natfc-walking .natfc-leg-b,
   .natfc-orbit-wrapper .natfc-player.natfc-walking .natfc-arm-a,
   .natfc-orbit-wrapper .natfc-player.natfc-walking .natfc-arm-b {animation:none!important;}
+}
+</style>
+<style id="natfc-run-only-during-movement">
+/* A stationary field-side player stands normally at each health test.
+   Only the JS chase loop adds natfc-walking while the position is changing. */
+body:not(.natfc-dashboard-mode) .natfc-orbit-wrapper .natfc-player .natfc-player-body {
+  animation:none !important;
+}
+body:not(.natfc-dashboard-mode) .natfc-orbit-wrapper .natfc-player:not(.natfc-walking):not(.natfc-kicking) .natfc-leg-a,
+body:not(.natfc-dashboard-mode) .natfc-orbit-wrapper .natfc-player:not(.natfc-walking):not(.natfc-kicking) .natfc-leg-b,
+body:not(.natfc-dashboard-mode) .natfc-orbit-wrapper .natfc-player:not(.natfc-walking):not(.natfc-kicking) .natfc-arm-a,
+body:not(.natfc-dashboard-mode) .natfc-orbit-wrapper .natfc-player:not(.natfc-walking):not(.natfc-kicking) .natfc-arm-b {
+  animation:none !important;
 }
 </style>
 </body></html>
